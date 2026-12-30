@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Tour45 App Icon">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#17382b" />
+      <stop offset="65%" stop-color="#0d1b15" />
+      <stop offset="100%" stop-color="#08100d" />
+    </radialGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#ca8a04" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect width="512" height="512" fill="url(#bgGlow)" />
+
+  
+  <circle cx="256" cy="256" r="184" fill="none" stroke="#1e3a2f" stroke-width="14" />
+  
+  <path d="M 256 72 A 184 184 0 1 1 72 256" fill="none" stroke="url(#emeraldGrad)" stroke-width="14" stroke-linecap="round" />
+
+  
+  <line x1="256" y1="88" x2="256" y2="104" stroke="#6ee7b7" stroke-width="5" stroke-linecap="round" opacity="0.65" />
+  <line x1="424" y1="256" x2="408" y2="256" stroke="#6ee7b7" stroke-width="5" stroke-linecap="round" opacity="0.65" />
+  <line x1="256" y1="424" x2="256" y2="408" stroke="#6ee7b7" stroke-width="5" stroke-linecap="round" opacity="0.65" />
+  <line x1="88" y1="256" x2="104" y2="256" stroke="#eab308" stroke-width="6" stroke-linecap="round" />
+
+  
+  <path d="M 232 138 L 232 276" stroke="#f1f5f9" stroke-width="12" stroke-linecap="round" />
+  <path d="M 236 140 L 328 176 L 236 212 Z" fill="url(#goldGrad)" />
+  
+  <ellipse cx="232" cy="280" rx="44" ry="12" fill="#064e3b" stroke="#34d399" stroke-width="5" />
+  
+  <circle cx="304" cy="264" r="14" fill="#f8fafc" />
+  <circle cx="299" cy="259" r="3" fill="#cbd5e1" />
+
+  
+  <text x="256" y="366" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="88" font-weight="800" letter-spacing="-2" fill="#f8fafc">T<tspan fill="#34d399">45</tspan></text>
+</svg>
