@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tour45-cache-v1';
+const CACHE_NAME = 'tour45-cache-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
