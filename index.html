@@ -1081,10 +1081,6 @@
     </div>
   </div>
 
-  <!-- ==================== MAIN APPLICATION MODULE ==================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
   <!-- ==================== MAIN APPLICATION SCRIPT ==================== -->
   <script>
     // =========================================================================
@@ -5732,10 +5728,18 @@ function doPost(e) {
   <!-- ==================== SERVICE WORKER REGISTRATION ==================== -->
   <script>
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+      let swRefreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (swRefreshing) return;
+        swRefreshing = true;
+        window.location.reload();
+      });
+
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js', { scope: './' })
           .then((reg) => {
             console.log('Tour45 SW registered:', reg.scope);
+            reg.update();
           })
           .catch((err) => {
             console.warn('Tour45 SW registration failed:', err);
