@@ -532,6 +532,22 @@
               <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Short Game</div>
             </div>
           </div>
+
+          <!-- Weekly Stacked Golf Activity Chart (Rounds vs. Practice Mix) -->
+          <div class="pt-1 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-700">Weekly Activity Mix</span>
+              <span id="golfWeeklyMeta" class="text-[11px] font-semibold text-slate-400">Last 8 wks</span>
+            </div>
+            <div class="relative h-44 w-full">
+              <canvas id="golfWeeklyChartCanvas"></canvas>
+              <div id="golfWeeklyChartEmpty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center px-4 bg-slate-50/80 rounded-xl border border-dashed border-slate-200">
+                <i data-lucide="flag" class="w-6 h-6 text-slate-300 mb-1.5"></i>
+                <p class="text-xs font-bold text-slate-600">No golf sessions in this window</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Check off range, rounds, putting, or short game in the Life tab.</p>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Drinking Habits Analytics Card (Modeled on Buddy Drink Data) -->
@@ -547,10 +563,10 @@
               </div>
             </div>
 
-            <!-- Avg vs Total Toggle for Day-of-Week Chart -->
+            <!-- By Day vs Weekly Trend View Toggle -->
             <div class="flex items-center gap-1 bg-slate-100 rounded-xl p-1">
-              <button type="button" data-drink-mode="avg" class="drink-mode-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all">Avg/Day</button>
-              <button type="button" data-drink-mode="total" class="drink-mode-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all">Total</button>
+              <button type="button" data-drink-view="weekday" class="drink-view-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all">By Day</button>
+              <button type="button" data-drink-view="weekly" class="drink-view-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all">Weekly</button>
             </div>
           </div>
 
@@ -570,11 +586,18 @@
             </div>
           </div>
 
-          <!-- By Day of Week Bar Chart (Sun -> Sat) -->
+          <!-- Drink Chart Header + Dynamic Mode/Trend Controls -->
           <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-700">By Day of Week (Sun–Sat)</span>
-              <span id="statDrinksPeakDay" class="text-[11px] font-semibold text-slate-400"></span>
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span id="drinksChartTitle" class="text-xs font-bold text-slate-700">By Day of Week (Sun–Sat)</span>
+                <span id="statDrinksPeakDay" class="block text-[11px] font-semibold text-slate-400"></span>
+              </div>
+              <!-- Avg vs Total Sub-Toggle (Visible in By Day view) -->
+              <div id="drinkWeekdayModeToggle" class="flex items-center gap-1 bg-slate-100 rounded-lg p-0.5 shrink-0">
+                <button type="button" data-drink-mode="avg" class="drink-mode-btn h-6 px-2 rounded-md text-[10px] font-bold transition-all">Avg/Day</button>
+                <button type="button" data-drink-mode="total" class="drink-mode-btn h-6 px-2 rounded-md text-[10px] font-bold transition-all">Total</button>
+              </div>
             </div>
             <div class="relative h-48 w-full">
               <canvas id="drinksWeekdayChartCanvas"></canvas>
@@ -588,6 +611,35 @@
 
           <!-- Compact Sun–Sat Breakdown Row (Mirrors Buddy Drink Data) -->
           <div id="drinksWeekdayGrid" class="grid grid-cols-7 gap-1 text-center"></div>
+        </div>
+      </div>
+
+      <!-- SHARED 8-WEEK CONSISTENCY & HEATMAP GRID (WORKOUTS | GOLF | DRINKS) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-4 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-extrabold text-slate-900">8-Week Consistency Grid</h2>
+            <p id="consistencySubtitle" class="text-xs text-slate-500">Monday through Sunday workout streak tracker</p>
+          </div>
+          <span id="consistencyEightWeekCount" class="text-xs font-bold text-forest-700 tabular-nums shrink-0">0 sessions</span>
+        </div>
+
+        <!-- 3-Way Layer Toggle -->
+        <div class="grid grid-cols-3 gap-1 bg-slate-100 rounded-xl p-1">
+          <button type="button" data-consistency-layer="workouts" class="consistency-layer-btn h-8 rounded-lg text-xs font-bold transition-all">Workouts</button>
+          <button type="button" data-consistency-layer="golf" class="consistency-layer-btn h-8 rounded-lg text-xs font-bold transition-all">Golf</button>
+          <button type="button" data-consistency-layer="drinks" class="consistency-layer-btn h-8 rounded-lg text-xs font-bold transition-all">Drinks</button>
+        </div>
+
+        <div class="overflow-x-auto pb-1">
+          <div id="consistencyGrid" class="min-w-[290px]"></div>
+        </div>
+
+        <!-- Compact Layer Legend -->
+        <div id="consistencyLegend" class="flex flex-wrap items-center justify-center gap-3 text-[10px] font-semibold text-slate-500"></div>
+
+        <div id="consistencyTooltip" class="text-xs font-medium text-slate-500 bg-slate-50 rounded-xl px-3 py-2">
+          Tap any tile to view date & session details.
         </div>
       </div>
 
@@ -704,23 +756,6 @@
             </button>
           </div>
         </form>
-      </div>
-
-      <!-- 8-Week Consistency Grid -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-extrabold text-slate-900">8-Week Consistency Grid</h2>
-            <p class="text-xs text-slate-500">Monday through Sunday workout streak tracker</p>
-          </div>
-          <span id="consistencyEightWeekCount" class="text-xs font-bold text-forest-700 tabular-nums shrink-0">0 sessions</span>
-        </div>
-        <div class="overflow-x-auto pb-1">
-          <div id="consistencyGrid" class="min-w-[290px]"></div>
-        </div>
-        <div id="consistencyTooltip" class="text-xs font-medium text-slate-500 bg-slate-50 rounded-xl px-3 py-2">
-          Tap any tile to view date & session details.
-        </div>
       </div>
 
       <!-- Strength Progression Chart -->
@@ -1564,7 +1599,9 @@ function doPost(e) {
       lifeDraft: null,
       progressSectionFilter: 'all', // 'all' | 'fitness' | 'lifestyle'
       lifeAnalyticsRange: '30d', // '30d' | '90d' | 'ytd' | 'all'
+      drinkChartView: 'weekday', // 'weekday' | 'weekly'
       drinkChartMode: 'avg', // 'avg' | 'total'
+      consistencyLayer: 'workouts', // 'workouts' | 'golf' | 'drinks'
 
       // Expandable log sections
       timerDrawerOpen: false,
@@ -1616,6 +1653,7 @@ function doPost(e) {
       strengthChart: null,
       bodyweightChart: null,
       drinksWeekdayChart: null,
+      golfWeeklyChart: null,
 
       // Confirm Modal callback
       pendingConfirmFn: null,
@@ -4050,15 +4088,35 @@ function doPost(e) {
       const today = new Date();
       const todayISO = toISO(today);
       const thisMonday = getStartOfWeekMonday(today);
+      const layer = state.consistencyLayer || 'workouts';
 
-      const byDate = new Map();
+      // Update layer toggle pill styling
+      document.querySelectorAll('.consistency-layer-btn').forEach(btn => {
+        const active = btn.dataset.consistencyLayer === layer;
+        btn.className = `consistency-layer-btn h-8 rounded-lg text-xs font-bold transition-all ${
+          active ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+        }`;
+      });
+
+      const workoutsByDate = new Map();
       state.workouts.forEach(w => {
-        if (!byDate.has(w.date)) byDate.set(w.date, []);
-        byDate.get(w.date).push(w);
+        if (!workoutsByDate.has(w.date)) workoutsByDate.set(w.date, []);
+        workoutsByDate.get(w.date).push(w);
+      });
+
+      const lifeByDate = new Map();
+      state.dailyLogs.forEach(l => {
+        lifeByDate.set(l.date, l);
       });
 
       const weeks = [];
-      let count8Wk = 0;
+      let workoutSessions8Wk = 0;
+      let golfActiveDays8Wk = 0;
+      let golfRounds8Wk = 0;
+      let drinkTotal8Wk = 0;
+      let drinkLogged8Wk = 0;
+      let drinkDry8Wk = 0;
+
       for (let wOff = 7; wOff >= 0; wOff--) {
         const wkStart = new Date(thisMonday);
         wkStart.setDate(thisMonday.getDate() - wOff * 7);
@@ -4067,11 +4125,56 @@ function doPost(e) {
           const dt = new Date(wkStart);
           dt.setDate(wkStart.getDate() + d);
           const iso = toISO(dt);
-          const logged = byDate.get(iso) || [];
-          if (logged.length) count8Wk += logged.length;
-          days.push({ iso, logged, isToday: iso === todayISO, isFuture: iso > todayISO });
+          const wLogged = workoutsByDate.get(iso) || [];
+          const lEntry = lifeByDate.get(iso) || null;
+          if (wLogged.length) workoutSessions8Wk += wLogged.length;
+
+          if (lEntry) {
+            const g = lEntry.golf || {};
+            if (g.fullRange || g.roundPlayed || g.putting || g.shortGame) golfActiveDays8Wk++;
+            if (g.roundPlayed) golfRounds8Wk++;
+            if (lEntry.drinks !== null && lEntry.drinks !== undefined && lEntry.drinks !== '') {
+              const dr = Number(lEntry.drinks) || 0;
+              drinkTotal8Wk += dr;
+              drinkLogged8Wk++;
+              if (dr === 0) drinkDry8Wk++;
+            }
+          }
+
+          days.push({ iso, wLogged, lEntry, isToday: iso === todayISO, isFuture: iso > todayISO });
         }
         weeks.push({ label: formatShortDate(toISO(wkStart)), days });
+      }
+
+      const subtitleEl = document.getElementById('consistencySubtitle');
+      const countEl = document.getElementById('consistencyEightWeekCount');
+      const legendEl = document.getElementById('consistencyLegend');
+
+      if (layer === 'workouts') {
+        subtitleEl.textContent = 'Monday through Sunday workout streak tracker';
+        countEl.textContent = `${workoutSessions8Wk} session${workoutSessions8Wk === 1 ? '' : 's'} in 8 wks`;
+        legendEl.innerHTML = `
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-forest-600"></span>Workout (D1–D4)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-200"></span>Rest</span>
+        `;
+      } else if (layer === 'golf') {
+        subtitleEl.textContent = 'Rounds & practice touches over the last 8 weeks';
+        countEl.textContent = `${golfActiveDays8Wk} golf day${golfActiveDays8Wk === 1 ? '' : 's'} (${golfRounds8Wk} rd${golfRounds8Wk === 1 ? '' : 's'})`;
+        legendEl.innerHTML = `
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-forest-700"></span>Round Played</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-forest-100 border border-forest-300"></span>Practice Only</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-200"></span>None</span>
+        `;
+      } else {
+        subtitleEl.textContent = 'Daily drink heatmap modeled on Buddy Drink Data';
+        const dryPct = drinkLogged8Wk > 0 ? Math.round((drinkDry8Wk / drinkLogged8Wk) * 100) : 0;
+        countEl.textContent = drinkLogged8Wk > 0 ? `${drinkTotal8Wk} drinks • ${dryPct}% dry` : 'No drink logs in 8 wks';
+        legendEl.innerHTML = `
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-forest-600"></span>0 (Dry)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-200 border border-amber-300"></span>1–2</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-600"></span>3+</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-200"></span>Unlogged</span>
+        `;
       }
 
       const headers = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
@@ -4082,19 +4185,59 @@ function doPost(e) {
           ${weeks.map(wk => `
             <div class="text-[10px] font-semibold text-slate-400 tabular-nums text-right pr-1">${wk.label}</div>
             ${wk.days.map(day => {
-              const hasLog = day.logged.length > 0;
-              const info = hasLog
-                ? `${formatDisplayDate(day.iso)} — ${day.logged.map(x => x.dayCode || 'Day ' + x.dayId).join(', ')}`
-                : `${formatDisplayDate(day.iso)} — Rest / Active Recovery`;
+              let tileClasses = day.isFuture
+                ? 'bg-slate-50 border border-dashed border-slate-200 text-slate-300'
+                : 'bg-slate-100 hover:bg-slate-200 text-slate-400';
+              let tileText = '';
+              let info = '';
+
+              if (layer === 'workouts') {
+                const hasLog = day.wLogged.length > 0;
+                if (hasLog) {
+                  tileClasses = 'bg-forest-600 text-white hover:bg-forest-700';
+                  tileText = 'D' + day.wLogged[0].dayId;
+                  info = `${formatDisplayDate(day.iso)} — ${day.wLogged.map(x => x.dayCode || 'Day ' + x.dayId).join(', ')}`;
+                } else {
+                  info = `${formatDisplayDate(day.iso)} — Rest / Active Recovery`;
+                }
+              } else if (layer === 'golf') {
+                const g = day.lEntry?.golf || {};
+                const activeActs = GOLF_ACTIVITIES.filter(a => g[a.key]);
+                if (activeActs.length > 0) {
+                  if (g.roundPlayed) {
+                    tileClasses = 'bg-forest-700 text-white hover:bg-forest-800';
+                    tileText = activeActs.length > 1 ? 'R+' : 'R';
+                  } else {
+                    tileClasses = 'bg-forest-100 border border-forest-300 text-forest-900 hover:bg-forest-200';
+                    tileText = activeActs.length === 1 ? activeActs[0].short.slice(0, 1) : String(activeActs.length);
+                  }
+                  info = `${formatDisplayDate(day.iso)} — ${activeActs.map(a => a.label).join(', ')}`;
+                } else {
+                  info = `${formatDisplayDate(day.iso)} — No golf logged`;
+                }
+              } else {
+                const hasDrinks = day.lEntry && day.lEntry.drinks !== null && day.lEntry.drinks !== undefined && day.lEntry.drinks !== '';
+                if (hasDrinks) {
+                  const dr = Number(day.lEntry.drinks) || 0;
+                  tileText = String(dr);
+                  if (dr === 0) {
+                    tileClasses = 'bg-forest-600 text-white hover:bg-forest-700';
+                    info = `${formatDisplayDate(day.iso)} — 0 drinks (Dry day)`;
+                  } else if (dr <= 2) {
+                    tileClasses = 'bg-amber-200 border border-amber-300 text-amber-950 hover:bg-amber-300';
+                    info = `${formatDisplayDate(day.iso)} — ${dr} drink${dr === 1 ? '' : 's'}${day.lEntry.notes ? ' (' + day.lEntry.notes + ')' : ''}`;
+                  } else {
+                    tileClasses = 'bg-amber-600 text-white hover:bg-amber-700';
+                    info = `${formatDisplayDate(day.iso)} — ${dr} drinks${day.lEntry.notes ? ' (' + day.lEntry.notes + ')' : ''}`;
+                  }
+                } else {
+                  info = `${formatDisplayDate(day.iso)} — Drinks not logged`;
+                }
+              }
+
               return `
-                <button type="button" data-cal-info="${escapeHtml(info)}" class="h-8 rounded-lg text-[10px] font-extrabold flex items-center justify-center transition-all active:scale-95 ${
-                  hasLog
-                    ? 'bg-forest-600 text-white hover:bg-forest-700'
-                    : day.isFuture
-                      ? 'bg-slate-50 border border-dashed border-slate-200 text-slate-300'
-                      : 'bg-slate-100 hover:bg-slate-200 text-slate-400'
-                } ${day.isToday ? 'ring-2 ring-slate-900 ring-offset-1' : ''}">
-                  ${hasLog ? 'D' + day.logged[0].dayId : ''}
+                <button type="button" data-cal-info="${escapeHtml(info)}" class="h-8 rounded-lg text-[10px] font-extrabold flex items-center justify-center transition-all active:scale-95 ${tileClasses} ${day.isToday ? 'ring-2 ring-slate-900 ring-offset-1' : ''}">
+                  ${tileText}
                 </button>
               `;
             }).join('')}
@@ -4102,7 +4245,6 @@ function doPost(e) {
         </div>
       `;
 
-      document.getElementById('consistencyEightWeekCount').textContent = `${count8Wk} session${count8Wk === 1 ? '' : 's'} in 8 wks`;
       grid.querySelectorAll('[data-cal-info]').forEach(btn => {
         btn.addEventListener('click', () => {
           document.getElementById('consistencyTooltip').textContent = btn.dataset.calInfo;
@@ -4304,6 +4446,149 @@ function doPost(e) {
       return state.dailyLogs.filter(item => item.date >= cutoffISO && item.date <= todayISO);
     }
 
+    // Build chronological Monday-start week buckets for weekly golf & drink trend charts
+    function getWeeklyWindowBuckets() {
+      const today = new Date();
+      const thisMonday = getStartOfWeekMonday(today);
+      let numWeeks = 8;
+
+      if (state.lifeAnalyticsRange === '90d') {
+        numWeeks = 12;
+      } else if (state.lifeAnalyticsRange === 'ytd') {
+        const jan1 = new Date(today.getFullYear(), 0, 1);
+        const diffWks = Math.ceil((thisMonday - getStartOfWeekMonday(jan1)) / (7 * 86400000)) + 1;
+        numWeeks = Math.min(16, Math.max(8, diffWks));
+      } else if (state.lifeAnalyticsRange === 'all' && state.dailyLogs.length > 0) {
+        const earliestISO = state.dailyLogs.reduce((min, cur) => (cur.date < min ? cur.date : min), state.dailyLogs[0].date);
+        const [ey, em, ed] = earliestISO.split('-').map(Number);
+        const diffWks = Math.ceil((thisMonday - getStartOfWeekMonday(new Date(ey, em - 1, ed))) / (7 * 86400000)) + 1;
+        numWeeks = Math.min(16, Math.max(8, diffWks));
+      }
+
+      const weeks = [];
+      for (let wOff = numWeeks - 1; wOff >= 0; wOff--) {
+        const start = new Date(thisMonday);
+        start.setDate(thisMonday.getDate() - wOff * 7);
+        const startISO = toISO(start);
+        const end = new Date(start);
+        end.setDate(start.getDate() + 6);
+        weeks.push({
+          startISO,
+          endISO: toISO(end),
+          label: formatShortDate(startISO),
+          rounds: 0,
+          fullRange: 0,
+          putting: 0,
+          shortGame: 0,
+          drinksTotal: 0,
+          drinkDays: 0,
+        });
+      }
+      return weeks;
+    }
+
+    function renderGolfWeeklyChart() {
+      const weeks = getWeeklyWindowBuckets();
+      const weekMap = new Map(weeks.map(w => [w.startISO, w]));
+
+      state.dailyLogs.forEach(item => {
+        if (!item.date || !item.golf) return;
+        const [y, m, d] = item.date.split('-').map(Number);
+        const wkISO = toISO(getStartOfWeekMonday(new Date(y, m - 1, d)));
+        const bucket = weekMap.get(wkISO);
+        if (!bucket) return;
+        if (item.golf.roundPlayed) bucket.rounds++;
+        if (item.golf.fullRange) bucket.fullRange++;
+        if (item.golf.putting) bucket.putting++;
+        if (item.golf.shortGame) bucket.shortGame++;
+      });
+
+      const totalTouches = weeks.reduce((s, w) => s + w.rounds + w.fullRange + w.putting + w.shortGame, 0);
+      document.getElementById('golfWeeklyMeta').textContent = `Last ${weeks.length} wks • ${totalTouches} total`;
+
+      const canvas = document.getElementById('golfWeeklyChartCanvas');
+      const emptyEl = document.getElementById('golfWeeklyChartEmpty');
+
+      if (state.golfWeeklyChart) {
+        state.golfWeeklyChart.destroy();
+        state.golfWeeklyChart = null;
+      }
+
+      if (totalTouches === 0) {
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      state.golfWeeklyChart = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: weeks.map(w => w.label),
+          datasets: [
+            {
+              label: 'Rounds',
+              data: weeks.map(w => w.rounds),
+              backgroundColor: '#143F2D',
+              borderRadius: 4,
+              maxBarThickness: 22,
+            },
+            {
+              label: 'Full Range',
+              data: weeks.map(w => w.fullRange),
+              backgroundColor: '#2E7D5B',
+              borderRadius: 4,
+              maxBarThickness: 22,
+            },
+            {
+              label: 'Putting',
+              data: weeks.map(w => w.putting),
+              backgroundColor: '#D97706',
+              borderRadius: 4,
+              maxBarThickness: 22,
+            },
+            {
+              label: 'Short Game',
+              data: weeks.map(w => w.shortGame),
+              backgroundColor: '#64748B',
+              borderRadius: 4,
+              maxBarThickness: 22,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'start',
+              labels: {
+                usePointStyle: true,
+                boxWidth: 7,
+                padding: 10,
+                font: { family: 'Inter', size: 10, weight: '600' },
+                color: '#475569',
+              },
+            },
+          },
+          scales: {
+            x: {
+              stacked: true,
+              grid: { display: false },
+              ticks: { color: '#64748B', font: { size: 10 } },
+            },
+            y: {
+              stacked: true,
+              beginAtZero: true,
+              grid: { color: '#F1F5F9' },
+              ticks: { stepSize: 1, precision: 0, color: '#64748B', font: { size: 10 } },
+            },
+          },
+        },
+      });
+    }
+
     function renderLifestyleProgressSection() {
       // Section filter visibility & active pill states
       document.querySelectorAll('.progress-filter-btn').forEach(btn => {
@@ -4331,16 +4616,23 @@ function doPost(e) {
         }`;
       });
 
+      document.querySelectorAll('.drink-view-btn').forEach(btn => {
+        const active = btn.dataset.drinkView === state.drinkChartView;
+        btn.className = `drink-view-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all ${
+          active ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+        }`;
+      });
+
       document.querySelectorAll('.drink-mode-btn').forEach(btn => {
         const active = btn.dataset.drinkMode === state.drinkChartMode;
-        btn.className = `drink-mode-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all ${
+        btn.className = `drink-mode-btn h-6 px-2 rounded-md text-[10px] font-bold transition-all ${
           active ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
         }`;
       });
 
       const logs = getFilteredDailyLogs();
 
-      // 1. Golf Activity Totals
+      // 1. Golf Activity Totals + Weekly Stacked Bar Chart
       let fullRangeCount = 0;
       let roundsCount = 0;
       let puttingCount = 0;
@@ -4361,8 +4653,9 @@ function doPost(e) {
       document.getElementById('statGolfRounds').textContent = String(roundsCount);
       document.getElementById('statGolfPutting').textContent = String(puttingCount);
       document.getElementById('statGolfShortGame').textContent = String(shortGameCount);
+      renderGolfWeeklyChart();
 
-      // 2. Drinking Habits Analytics (Total, Avg/Day, Dry Days, By Day of Week Sun–Sat)
+      // 2. Drinking Habits Analytics (Total, Avg/Day, Dry Days)
       const drinkLogs = logs.filter(item => item.drinks !== null && item.drinks !== undefined && item.drinks !== '');
       const totalDrinks = drinkLogs.reduce((sum, item) => sum + Number(item.drinks || 0), 0);
       const loggedDays = drinkLogs.length;
@@ -4376,7 +4669,141 @@ function doPost(e) {
       document.getElementById('statDrinksDryPct').textContent = dryPct !== null ? `${dryPct}%` : '—';
       document.getElementById('statDrinksDrySub').textContent = loggedDays > 0 ? `${dryDays}/${loggedDays} Dry` : 'Dry Days';
 
-      // Aggregate by Day of Week (0=Sun ... 6=Sat, matching Buddy Drink Data)
+      const canvas = document.getElementById('drinksWeekdayChartCanvas');
+      const emptyEl = document.getElementById('drinksWeekdayChartEmpty');
+      const titleEl = document.getElementById('drinksChartTitle');
+      const peakEl = document.getElementById('statDrinksPeakDay');
+      const modeToggleEl = document.getElementById('drinkWeekdayModeToggle');
+      const gridEl = document.getElementById('drinksWeekdayGrid');
+
+      if (state.drinksWeekdayChart) {
+        state.drinksWeekdayChart.destroy();
+        state.drinksWeekdayChart = null;
+      }
+
+      if (state.drinkChartView === 'weekly') {
+        // Weekly Total Bars + 4-Week Rolling Average Line
+        modeToggleEl.classList.add('hidden');
+        gridEl.classList.add('hidden');
+
+        // Build all historical week totals so 4-week rolling avg stays accurate at window start
+        const allWeekTotals = new Map();
+        state.dailyLogs.forEach(item => {
+          if (item.drinks === null || item.drinks === undefined || item.drinks === '') return;
+          const [y, m, d] = item.date.split('-').map(Number);
+          const wkISO = toISO(getStartOfWeekMonday(new Date(y, m - 1, d)));
+          if (!allWeekTotals.has(wkISO)) allWeekTotals.set(wkISO, { total: 0, days: 0 });
+          const rec = allWeekTotals.get(wkISO);
+          rec.total += Number(item.drinks) || 0;
+          rec.days += 1;
+        });
+
+        const weeks = getWeeklyWindowBuckets();
+        let anyLoggedInWindow = false;
+        const barTotals = [];
+        const rollingAvgs = [];
+
+        weeks.forEach(wk => {
+          const rec = allWeekTotals.get(wk.startISO);
+          if (rec && rec.days > 0) {
+            anyLoggedInWindow = true;
+            wk.drinksTotal = rec.total;
+            wk.drinkDays = rec.days;
+            barTotals.push(rec.total);
+          } else {
+            barTotals.push(0);
+          }
+
+          // Trailing 4-week average over logged weeks (including up to 3 prior weeks before wk)
+          const [wy, wm, wd] = wk.startISO.split('-').map(Number);
+          const wkDate = new Date(wy, wm - 1, wd);
+          let sum4 = 0;
+          let count4 = 0;
+          for (let back = 0; back < 4; back++) {
+            const p = new Date(wkDate);
+            p.setDate(wkDate.getDate() - back * 7);
+            const pRec = allWeekTotals.get(toISO(p));
+            if (pRec && pRec.days > 0) {
+              sum4 += pRec.total;
+              count4++;
+            }
+          }
+          rollingAvgs.push(count4 > 0 ? Number((sum4 / count4).toFixed(1)) : null);
+        });
+
+        titleEl.textContent = `Weekly Trend (${weeks.length} Wks) & 4-Wk Avg`;
+        const latestRolling = [...rollingAvgs].reverse().find(v => v !== null);
+        peakEl.textContent = latestRolling !== undefined ? `Current 4-wk pace: ${latestRolling} drinks/wk` : '';
+
+        if (!anyLoggedInWindow) {
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+
+        state.drinksWeekdayChart = new Chart(canvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: weeks.map(w => w.label),
+            datasets: [
+              {
+                type: 'bar',
+                label: 'Weekly Drinks',
+                data: barTotals,
+                backgroundColor: 'rgba(217, 119, 6, 0.78)',
+                borderRadius: 6,
+                maxBarThickness: 24,
+                order: 2,
+              },
+              {
+                type: 'line',
+                label: '4-Wk Rolling Avg',
+                data: rollingAvgs,
+                borderColor: '#1B523B',
+                backgroundColor: '#1B523B',
+                borderWidth: 2.5,
+                pointRadius: 3,
+                pointBackgroundColor: '#1B523B',
+                tension: 0.35,
+                spanGaps: true,
+                order: 1,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'top',
+                align: 'start',
+                labels: {
+                  usePointStyle: true,
+                  boxWidth: 8,
+                  font: { family: 'Inter', size: 10, weight: '600' },
+                  color: '#475569',
+                },
+              },
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: '#64748B', font: { size: 10 } } },
+              y: {
+                beginAtZero: true,
+                grid: { color: '#F1F5F9' },
+                ticks: { color: '#64748B', font: { size: 10 } },
+              },
+            },
+          },
+        });
+        return;
+      }
+
+      // Weekday View (Sun–Sat modeled on Buddy Drink Data)
+      modeToggleEl.classList.remove('hidden');
+      gridEl.classList.remove('hidden');
+      titleEl.textContent = 'By Day of Week (Sun–Sat)';
+
       const buckets = Array.from({ length: 7 }, (_, i) => ({
         dow: i,
         label: WEEKDAY_LABELS[i],
@@ -4395,7 +4822,6 @@ function doPost(e) {
         b.avg = b.days > 0 ? Number((b.total / b.days).toFixed(2)) : 0;
       });
 
-      const peakEl = document.getElementById('statDrinksPeakDay');
       if (totalDrinks > 0) {
         const peak = buckets.reduce((best, cur) => (cur.avg > best.avg ? cur : best), buckets[0]);
         peakEl.textContent = `Highest: ${peak.label} (${peak.avg.toFixed(1)} avg)`;
@@ -4404,7 +4830,6 @@ function doPost(e) {
       }
 
       // Render Compact Sun–Sat Breakdown Tiles
-      const gridEl = document.getElementById('drinksWeekdayGrid');
       const maxMetric = Math.max(...buckets.map(b => (state.drinkChartMode === 'avg' ? b.avg : b.total)), 0);
       gridEl.innerHTML = buckets.map(b => {
         const metricVal = state.drinkChartMode === 'avg' ? b.avg : b.total;
@@ -4419,15 +4844,6 @@ function doPost(e) {
           </div>
         `;
       }).join('');
-
-      // Render Sun–Sat Chart.js Bar Chart
-      const canvas = document.getElementById('drinksWeekdayChartCanvas');
-      const emptyEl = document.getElementById('drinksWeekdayChartEmpty');
-
-      if (state.drinksWeekdayChart) {
-        state.drinksWeekdayChart.destroy();
-        state.drinksWeekdayChart = null;
-      }
 
       if (loggedDays === 0) {
         emptyEl.classList.remove('hidden');
@@ -5006,31 +5422,31 @@ function doPost(e) {
         }
       }
 
-      // Seed 30 days of realistic Golf & Drinks sample data (Sun-Sat patterns)
+      // Seed 8 weeks (56 days) of realistic Golf & Drinks sample data for trends & heatmap
       const sampleDrinksByDow = [
-        [0, 1, 2, 0, 3], // Sun
-        [0, 0, 0, 0, 0], // Mon
-        [0, 0, 0, 1, 0], // Tue
-        [0, 0, 1, 0, 0], // Wed
-        [0, 1, 0, 2, 0], // Thu
-        [2, 3, 2, 1, 3], // Fri
-        [3, 4, 2, 3, 2], // Sat
+        [2, 1, 2, 0, 1, 0, 1, 0], // Sun
+        [0, 0, 0, 0, 0, 0, 0, 0], // Mon
+        [0, 1, 0, 0, 0, 0, 0, 0], // Tue
+        [1, 0, 1, 0, 0, 1, 0, 0], // Wed
+        [2, 1, 0, 1, 0, 1, 0, 0], // Thu
+        [3, 3, 2, 3, 2, 2, 1, 2], // Fri
+        [4, 3, 4, 2, 3, 2, 2, 2], // Sat
       ];
-      for (let dOff = 29; dOff >= 0; dOff--) {
+      for (let dOff = 55; dOff >= 0; dOff--) {
         const dt = new Date(today);
         dt.setDate(today.getDate() - dOff);
         const dateISO = toISO(dt);
         if (state.dailyLogs.some(x => x.date === dateISO && !x.isDemo)) continue;
         const dow = dt.getDay();
-        const wkIdx = Math.floor((29 - dOff) / 7) % 5;
+        const wkIdx = Math.min(7, Math.floor((55 - dOff) / 7));
         await persistDailyLog({
           id: dateISO,
           date: dateISO,
           golf: {
-            fullRange: dow === 2 || dow === 4,
-            roundPlayed: dow === 6 || (dow === 0 && wkIdx % 2 === 0),
-            putting: dow === 1 || dow === 3 || dow === 5,
-            shortGame: dow === 3 || (dow === 0 && wkIdx % 2 === 1),
+            fullRange: dow === 2 || (dow === 4 && wkIdx % 2 === 0),
+            roundPlayed: dow === 6 || (dow === 0 && wkIdx % 2 === 1),
+            putting: dow === 1 || dow === 3 || (dow === 5 && wkIdx >= 3),
+            shortGame: dow === 4 || (dow === 0 && wkIdx % 2 === 0),
           },
           drinks: sampleDrinksByDow[dow][wkIdx],
           notes: '',
@@ -5039,7 +5455,7 @@ function doPost(e) {
           updatedAt: dt.getTime(),
         });
       }
-      showToast('6-week sample data loaded!');
+      showToast('Sample progression & 8-week trends loaded!');
     }
 
     async function clearDemoData() {
@@ -5300,6 +5716,11 @@ function doPost(e) {
       document.querySelectorAll('.progress-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.progressSectionFilter = btn.dataset.progressFilter;
+          if (state.progressSectionFilter === 'lifestyle' && state.consistencyLayer === 'workouts') {
+            state.consistencyLayer = 'drinks';
+          } else if (state.progressSectionFilter === 'fitness') {
+            state.consistencyLayer = 'workouts';
+          }
           renderProgressTab();
         });
       });
@@ -5312,10 +5733,26 @@ function doPost(e) {
         });
       });
 
+      document.querySelectorAll('.drink-view-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.drinkChartView = btn.dataset.drinkView;
+          renderLifestyleProgressSection();
+          lucide.createIcons();
+        });
+      });
+
       document.querySelectorAll('.drink-mode-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.drinkChartMode = btn.dataset.drinkMode;
           renderLifestyleProgressSection();
+          lucide.createIcons();
+        });
+      });
+
+      document.querySelectorAll('.consistency-layer-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.consistencyLayer = btn.dataset.consistencyLayer;
+          renderConsistencyGrid();
           lucide.createIcons();
         });
       });
