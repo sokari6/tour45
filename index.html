@@ -369,8 +369,230 @@
       </div>
     </section>
 
+    <!-- ==================== TAB 1B: LIFE (GOLF & DRINKS) ==================== -->
+    <section id="tab-life" class="hidden space-y-4">
+
+      <!-- Date Stepper Card (Fast Yesterday/Today Navigation) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Daily Check-In</span>
+            <h1 id="lifeDateFriendlyTitle" class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 mt-0.5">Today</h1>
+          </div>
+          <button id="lifeJumpTodayBtn" type="button" class="h-8 px-3 rounded-xl bg-forest-50 hover:bg-forest-100 border border-forest-100 text-forest-800 text-xs font-bold active:scale-95 transition-all">
+            Today
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="lifePrevDayBtn" type="button" class="w-11 h-11 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 active:scale-95 transition-all" aria-label="Previous day">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <div class="flex-1">
+            <label for="lifeDateInput" class="sr-only">Check-In Date</label>
+            <input id="lifeDateInput" type="date" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50 text-center text-sm font-extrabold text-slate-900 focus:outline-none focus:border-forest-600" />
+          </div>
+          <button id="lifeNextDayBtn" type="button" class="w-11 h-11 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 active:scale-95 transition-all" aria-label="Next day">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 1: Golf Activities (Multi-Select Checkboxes) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center shrink-0">
+              <i data-lucide="flag" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <h2 class="text-sm font-extrabold text-slate-900">Golf Activity</h2>
+              <p class="text-xs text-slate-500">Check any sessions completed on this day</p>
+            </div>
+          </div>
+          <span id="lifeGolfCountBadge" class="text-[11px] font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">0/4</span>
+        </div>
+        <div id="lifeGolfChecklist" class="p-3.5 space-y-2"></div>
+      </div>
+
+      <!-- Card 2: Drinking Habits (Quick-Tap Pills + Stepper) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+              <i data-lucide="wine" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <h2 class="text-sm font-extrabold text-slate-900">Drinks</h2>
+              <p class="text-xs text-slate-500">Tap 0 for a dry day or pick your count</p>
+            </div>
+          </div>
+          <span id="lifeDrinksStatusBadge" class="text-[11px] font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">Not Set</span>
+        </div>
+
+        <div class="p-4 space-y-3.5">
+          <!-- 1-Tap Quick Count Pills (0 through 5) -->
+          <div id="lifeDrinkQuickPills" class="grid grid-cols-6 gap-1.5"></div>
+
+          <!-- Precision Counter Stepper -->
+          <div class="flex items-center gap-2.5">
+            <button id="lifeDrinkMinusBtn" type="button" class="w-12 h-12 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 active:scale-95 text-slate-700 text-xl font-extrabold flex items-center justify-center select-none shrink-0" aria-label="Decrease drinks">−</button>
+            <div class="flex-1 h-12 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center gap-1.5">
+              <span id="lifeDrinkCountValue" class="text-xl font-extrabold tabular-nums text-slate-900">—</span>
+              <span id="lifeDrinkCountUnit" class="text-xs font-semibold text-slate-400">drinks</span>
+            </div>
+            <button id="lifeDrinkPlusBtn" type="button" class="w-12 h-12 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 active:scale-95 text-slate-700 text-xl font-extrabold flex items-center justify-center select-none shrink-0" aria-label="Increase drinks">+</button>
+          </div>
+
+          <!-- Optional Note + Clear Drink Entry -->
+          <div class="flex items-center gap-2">
+            <input id="lifeNotesInput" type="text" placeholder="Optional note (e.g. course round, dinner out)" class="flex-1 h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-forest-600" />
+            <button id="lifeClearDrinksBtn" type="button" class="h-10 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-500 text-xs font-bold shrink-0 transition-colors" title="Clear drink count">
+              Clear
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Save Day CTA -->
+      <button id="saveLifeEntryBtn" type="button" class="w-full min-h-[52px] py-3.5 px-4 rounded-2xl bg-forest-700 hover:bg-forest-800 active:scale-[0.99] text-white font-extrabold text-base shadow-md shadow-forest-900/15 flex items-center justify-center gap-2 transition-all">
+        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+        <span>Save & Sync Daily Check-In</span>
+      </button>
+
+      <!-- Last 7 Days Quick Glance Strip (Tap Any Day to View/Edit) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-extrabold text-slate-800">Last 7 Days</h3>
+          <span class="text-[11px] font-medium text-slate-400">Tap any day to edit</span>
+        </div>
+        <div id="lifeRecentSevenGrid" class="grid grid-cols-7 gap-1.5"></div>
+        <div class="flex items-center justify-center gap-4 pt-1 text-[10px] font-semibold text-slate-400">
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-forest-600"></span>Golf Logged</span>
+          <span class="inline-flex items-center gap-1"><span class="font-extrabold text-slate-600">0</span>Dry Day</span>
+          <span class="inline-flex items-center gap-1"><span class="font-extrabold text-amber-600">1+</span>Drinks</span>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== TAB 2: PROGRESS ==================== -->
     <section id="tab-progress" class="hidden space-y-4">
+
+      <!-- Compact Progress Section Switcher (Mobile Quick Jump) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-1.5 grid grid-cols-3 gap-1">
+        <button type="button" data-progress-filter="all" class="progress-filter-btn h-9 rounded-xl text-xs font-bold transition-all">All</button>
+        <button type="button" data-progress-filter="fitness" class="progress-filter-btn h-9 rounded-xl text-xs font-bold transition-all">Fitness</button>
+        <button type="button" data-progress-filter="lifestyle" class="progress-filter-btn h-9 rounded-xl text-xs font-bold transition-all">Golf & Drinks</button>
+      </div>
+
+      <!-- LIFESTYLE ANALYTICS GROUP (GOLF + BUDDY DRINK DATA MODEL) -->
+      <div id="progressLifestyleGroup" class="space-y-4">
+
+        <!-- Timeframe Selector Banner -->
+        <div class="flex items-center justify-between gap-2 px-0.5">
+          <div>
+            <h2 class="text-sm font-extrabold text-slate-900">Golf & Drinking Habits</h2>
+            <p id="lifeAnalyticsSubtitle" class="text-xs text-slate-500">Last 30 days</p>
+          </div>
+          <div class="flex items-center gap-1 bg-white border border-slate-200/80 rounded-xl p-1">
+            <button type="button" data-life-range="30d" class="life-range-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all">30D</button>
+            <button type="button" data-life-range="90d" class="life-range-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all">90D</button>
+            <button type="button" data-life-range="ytd" class="life-range-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all">YTD</button>
+            <button type="button" data-life-range="all" class="life-range-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all">All</button>
+          </div>
+        </div>
+
+        <!-- Golf Activity Summary Card -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-lg bg-forest-50 text-forest-700 flex items-center justify-center">
+                <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+              </div>
+              <h3 class="text-sm font-extrabold text-slate-900">Golf Sessions</h3>
+            </div>
+            <span id="statGolfTotalDays" class="text-xs font-bold text-forest-700 bg-forest-50 border border-forest-100 px-2.5 py-0.5 rounded-full tabular-nums">0 active days</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3">
+              <div id="statGolfFullRange" class="text-xl font-extrabold tabular-nums text-slate-900">0</div>
+              <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Full Range</div>
+            </div>
+            <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3">
+              <div id="statGolfRounds" class="text-xl font-extrabold tabular-nums text-forest-800">0</div>
+              <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Rounds Played</div>
+            </div>
+            <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3">
+              <div id="statGolfPutting" class="text-xl font-extrabold tabular-nums text-slate-900">0</div>
+              <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Putting</div>
+            </div>
+            <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3">
+              <div id="statGolfShortGame" class="text-xl font-extrabold tabular-nums text-slate-900">0</div>
+              <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Short Game</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drinking Habits Analytics Card (Modeled on Buddy Drink Data) -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center">
+                <i data-lucide="wine" class="w-3.5 h-3.5"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-900">Drinking Habits</h3>
+                <p id="statDrinkLoggedDaysMeta" class="text-[11px] text-slate-500">0 days logged</p>
+              </div>
+            </div>
+
+            <!-- Avg vs Total Toggle for Day-of-Week Chart -->
+            <div class="flex items-center gap-1 bg-slate-100 rounded-xl p-1">
+              <button type="button" data-drink-mode="avg" class="drink-mode-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all">Avg/Day</button>
+              <button type="button" data-drink-mode="total" class="drink-mode-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all">Total</button>
+            </div>
+          </div>
+
+          <!-- 3 Drink KPIs: Total, Average / Day, Dry Days -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3 text-center">
+              <div id="statDrinksTotal" class="text-xl sm:text-2xl font-extrabold tabular-nums text-slate-900">0</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">Total Drinks</div>
+            </div>
+            <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3 text-center">
+              <div id="statDrinksAvg" class="text-xl sm:text-2xl font-extrabold tabular-nums text-slate-900">0.0</div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">Avg / Day</div>
+            </div>
+            <div class="bg-forest-50/70 rounded-xl border border-forest-100 p-3 text-center">
+              <div id="statDrinksDryPct" class="text-xl sm:text-2xl font-extrabold tabular-nums text-forest-800">—</div>
+              <div id="statDrinksDrySub" class="text-[10px] font-bold uppercase tracking-wider text-forest-700 mt-0.5">Dry Days</div>
+            </div>
+          </div>
+
+          <!-- By Day of Week Bar Chart (Sun -> Sat) -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700">By Day of Week (Sun–Sat)</span>
+              <span id="statDrinksPeakDay" class="text-[11px] font-semibold text-slate-400"></span>
+            </div>
+            <div class="relative h-48 w-full">
+              <canvas id="drinksWeekdayChartCanvas"></canvas>
+              <div id="drinksWeekdayChartEmpty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center px-4 bg-slate-50/80 rounded-xl border border-dashed border-slate-200">
+                <i data-lucide="bar-chart-3" class="w-6 h-6 text-slate-300 mb-1.5"></i>
+                <p class="text-xs font-bold text-slate-600">No drink entries logged in this range</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Log daily counts in the Life tab (including 0 for dry days).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Sun–Sat Breakdown Row (Mirrors Buddy Drink Data) -->
+          <div id="drinksWeekdayGrid" class="grid grid-cols-7 gap-1 text-center"></div>
+        </div>
+      </div>
+
+      <!-- FITNESS ANALYTICS GROUP -->
+      <div id="progressFitnessGroup" class="space-y-4">
 
       <!-- Weekly Consistency KPI Cards -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -537,6 +759,8 @@
         </div>
       </div>
 
+      </div>
+
       <!-- Sample Data Controls -->
       <div class="bg-white rounded-2xl border border-slate-200/80 p-4 flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -583,6 +807,18 @@
         </div>
         <div id="bwHistoryTableWrapper" class="overflow-x-auto"></div>
       </div>
+
+      <!-- Golf & Drinks Daily History Table -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+        <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-extrabold text-slate-900">Golf & Drinks Log</h2>
+            <p class="text-xs text-slate-500">Tap any date to edit in the Life tab</p>
+          </div>
+          <span id="lifeHistoryCount" class="text-xs font-bold text-slate-400 tabular-nums">0 days</span>
+        </div>
+        <div id="lifeHistoryTableWrapper" class="overflow-x-auto"></div>
+      </div>
     </section>
 
     <!-- ==================== TAB 4: GOOGLE SHEETS SYNC ==================== -->
@@ -597,7 +833,7 @@
               <span>2-Way Google Sheets Database</span>
             </div>
             <h2 class="text-lg font-extrabold tracking-tight">Your Permanent Tour45 Log</h2>
-            <p class="text-xs sm:text-sm text-forest-100/90 leading-relaxed">Push workouts straight to your Drive spreadsheet and pull your full training history back on any device.</p>
+            <p class="text-xs sm:text-sm text-forest-100/90 leading-relaxed">Push workouts, weigh-ins, and daily golf & drink check-ins straight to your Drive spreadsheet and pull your full history back on any device.</p>
           </div>
         </div>
 
@@ -667,7 +903,7 @@
             </li>
             <li class="flex items-start gap-2.5">
               <span class="w-6 h-6 rounded-full bg-forest-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">3</span>
-              <span>Tap <strong>Copy Apps Script Code</strong> below, paste it into <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">Code.gs</code>, click <strong>Save</strong>, then click <strong>Deploy → New deployment → Web app</strong>. Set <em>Execute as: Me</em> and <em>Who has access: Anyone</em>, then click <strong>Deploy</strong>.</span>
+              <span>Tap <strong>Copy Apps Script Code</strong> below, paste it into <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">Code.gs</code>, and click <strong>Save</strong>. <em>Updating an existing setup?</em> Click <strong>Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy</strong> so your existing <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs">/exec</code> URL stays the same. <em>First time?</em> Click <strong>Deploy → New deployment → Web app</strong> (<em>Execute as: Me</em>, <em>Who has access: Anyone</em>).</span>
             </li>
             <li class="flex items-start gap-2.5">
               <span class="w-6 h-6 rounded-full bg-forest-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">4</span>
@@ -715,22 +951,26 @@
 
   </main>
 
-  <!-- ==================== BOTTOM 4-TAB NAVIGATION BAR ==================== -->
-  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200/90 px-2 py-1.5" aria-label="Primary Navigation">
-    <div class="max-w-lg mx-auto grid grid-cols-4 gap-1">
-      <button type="button" data-nav="log" class="nav-tab-btn min-h-[48px] flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition-all">
+  <!-- ==================== BOTTOM 5-TAB NAVIGATION BAR ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200/90 px-1.5 py-1.5" aria-label="Primary Navigation">
+    <div class="max-w-lg mx-auto grid grid-cols-5 gap-0.5">
+      <button type="button" data-nav="log" class="nav-tab-btn min-h-[48px] flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] sm:text-[11px] font-bold transition-all">
         <i data-lucide="dumbbell" class="w-5 h-5 mb-0.5"></i>
         <span>Log</span>
       </button>
-      <button type="button" data-nav="progress" class="nav-tab-btn min-h-[48px] flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition-all">
+      <button type="button" data-nav="life" class="nav-tab-btn min-h-[48px] flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] sm:text-[11px] font-bold transition-all">
+        <i data-lucide="calendar-check" class="w-5 h-5 mb-0.5"></i>
+        <span>Life</span>
+      </button>
+      <button type="button" data-nav="progress" class="nav-tab-btn min-h-[48px] flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] sm:text-[11px] font-bold transition-all">
         <i data-lucide="trending-up" class="w-5 h-5 mb-0.5"></i>
         <span>Progress</span>
       </button>
-      <button type="button" data-nav="history" class="nav-tab-btn min-h-[48px] flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition-all">
+      <button type="button" data-nav="history" class="nav-tab-btn min-h-[48px] flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] sm:text-[11px] font-bold transition-all">
         <i data-lucide="calendar-clock" class="w-5 h-5 mb-0.5"></i>
         <span>History</span>
       </button>
-      <button type="button" data-nav="sheets" class="nav-tab-btn min-h-[48px] flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition-all relative">
+      <button type="button" data-nav="sheets" class="nav-tab-btn min-h-[48px] flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] sm:text-[11px] font-bold transition-all relative">
         <i data-lucide="sheet" class="w-5 h-5 mb-0.5"></i>
         <span>Sheets</span>
         <span id="navSheetsDot" class="hidden absolute top-1.5 right-1/4 w-2 h-2 rounded-full bg-amber-500"></span>
@@ -1059,11 +1299,22 @@
       { id: 'dispersion', label: 'Dispersion', baseline: '20 yds', placeholder: '20 yds' },
     ];
 
+    const GOLF_ACTIVITIES = [
+      { key: 'fullRange', label: 'Full Range Session', desc: 'Full swing ball-striking practice', short: 'Range' },
+      { key: 'roundPlayed', label: 'Round Played (Golfed)', desc: 'Logged a day on the course', short: 'Round' },
+      { key: 'putting', label: 'Putting Session', desc: 'Dedicated putting & start-line work', short: 'Putt' },
+      { key: 'shortGame', label: 'Strict Short Game Session', desc: 'Chipping, pitching & wedge play', short: 'Short' },
+    ];
+
+    const WEEKDAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const WEEKDAY_SHORT = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+
     const LOCAL_KEYS = {
       sheetsUrl: 'tour45_sheets_webapp_url_v1',
       lastSynced: 'tour45_sheets_last_synced_v1',
       workouts: 'tour45_workouts_cache_v1',
       weighins: 'tour45_weighins_cache_v1',
+      dailyLogs: 'tour45_daily_logs_cache_v1',
       draft: 'tour45_active_draft_v1',
       benchmarks: 'tour45_oxfit_uneekor_benchmarks_v1',
     };
@@ -1072,10 +1323,11 @@
     // 2. PRODUCTION-READY GOOGLE APPS SCRIPT (Code.gs) FOR 2-WAY SYNC
     // =========================================================================
     const APPS_SCRIPT_CODE = `/**
- * Tour45 Golf Fitness Tracker — 2-Way Google Sheets Web App API
+ * Tour45 Golf Fitness & Lifestyle Tracker — 2-Way Google Sheets Web App API
  * Tabs:
  *  - Workout_Log: Session_ID, Date, Day_Code, Day_Name, Duration_Min, Mobility_Done, Block, Exercise, Set_Num, Weight_Lbs, Reps, RPE, Est_1RM, Notes
  *  - Bodyweight_Log: Date, Weight_Lbs, Daily_Steps, Notes
+ *  - Lifestyle_Log: Date, Weekday, Full_Range, Round_Played, Putting, Short_Game, Drinks, Notes
  */
 
 const WORKOUT_HEADERS = [
@@ -1085,6 +1337,11 @@ const WORKOUT_HEADERS = [
 ];
 
 const BODYWEIGHT_HEADERS = ['Date', 'Weight_Lbs', 'Daily_Steps', 'Notes'];
+
+const LIFESTYLE_HEADERS = [
+  'Date', 'Weekday', 'Full_Range', 'Round_Played',
+  'Putting', 'Short_Game', 'Drinks', 'Notes'
+];
 
 function getOrCreateSheet_(ss, name, headers) {
   let sheet = ss.getSheetByName(name);
@@ -1135,14 +1392,17 @@ function doGet(e) {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const wSheet = getOrCreateSheet_(ss, 'Workout_Log', WORKOUT_HEADERS);
     const bSheet = getOrCreateSheet_(ss, 'Bodyweight_Log', BODYWEIGHT_HEADERS);
+    const lSheet = getOrCreateSheet_(ss, 'Lifestyle_Log', LIFESTYLE_HEADERS);
 
     const workoutRows = sheetToObjects_(wSheet, WORKOUT_HEADERS);
     const bodyweightRows = sheetToObjects_(bSheet, BODYWEIGHT_HEADERS);
+    const lifestyleRows = sheetToObjects_(lSheet, LIFESTYLE_HEADERS);
 
     return jsonResponse_({
       ok: true,
       workoutRows: workoutRows,
-      bodyweightRows: bodyweightRows
+      bodyweightRows: bodyweightRows,
+      lifestyleRows: lifestyleRows
     });
   } catch (err) {
     return jsonResponse_({ ok: false, error: err.message });
@@ -1154,13 +1414,15 @@ function doPost(e) {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const wSheet = getOrCreateSheet_(ss, 'Workout_Log', WORKOUT_HEADERS);
     const bSheet = getOrCreateSheet_(ss, 'Bodyweight_Log', BODYWEIGHT_HEADERS);
+    const lSheet = getOrCreateSheet_(ss, 'Lifestyle_Log', LIFESTYLE_HEADERS);
 
     const rawBody = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
     const payload = JSON.parse(rawBody);
     const incomingWorkouts = Array.isArray(payload.workoutRows) ? payload.workoutRows : [];
     const incomingBodyweight = Array.isArray(payload.bodyweightRows) ? payload.bodyweightRows : [];
+    const incomingLifestyle = Array.isArray(payload.lifestyleRows) ? payload.lifestyleRows : [];
 
-    // Collect existing Session_IDs to prevent duplicate workout pushes
+    // 1. Append new Workout_Log rows (deduplicated by Session_ID)
     const existingSessionIds = {};
     if (wSheet.getLastRow() > 1) {
       const ids = wSheet.getRange(2, 1, wSheet.getLastRow() - 1, 1).getValues();
@@ -1198,7 +1460,7 @@ function doPost(e) {
         .setValues(newWorkoutRows);
     }
 
-    // Collect existing Date + Weight_Lbs keys to prevent duplicate weigh-in pushes
+    // 2. Append new Bodyweight_Log rows (deduplicated by Date + Weight_Lbs)
     const existingBwKeys = {};
     if (bSheet.getLastRow() > 1) {
       const bwVals = bSheet.getRange(2, 1, bSheet.getLastRow() - 1, 2).getValues();
@@ -1230,10 +1492,56 @@ function doPost(e) {
         .setValues(newBwRows);
     }
 
+    // 3. Upsert Lifestyle_Log rows by Date (updates in-place if edited later in the day)
+    const existingLifeRowByDate = {};
+    if (lSheet.getLastRow() > 1) {
+      const lDates = lSheet.getRange(2, 1, lSheet.getLastRow() - 1, 1).getValues();
+      for (var n = 0; n < lDates.length; n++) {
+        const dKey = formatDateCell_(lDates[n][0]);
+        if (dKey) existingLifeRowByDate[dKey] = n + 2; // 1-based sheet row
+      }
+    }
+
+    const newLifeRows = [];
+    const pendingNewIndexByDate = {};
+    var updatedLifestyle = 0;
+
+    for (var p = 0; p < incomingLifestyle.length; p++) {
+      const lf = incomingLifestyle[p];
+      const dt = String(lf.Date || '').trim();
+      if (!dt) continue;
+      const rowArr = [
+        dt,
+        String(lf.Weekday || ''),
+        lf.Full_Range ? 1 : 0,
+        lf.Round_Played ? 1 : 0,
+        lf.Putting ? 1 : 0,
+        lf.Short_Game ? 1 : 0,
+        lf.Drinks === '' || lf.Drinks === null || lf.Drinks === undefined ? '' : Number(lf.Drinks),
+        String(lf.Notes || '')
+      ];
+
+      if (existingLifeRowByDate[dt]) {
+        lSheet.getRange(existingLifeRowByDate[dt], 1, 1, LIFESTYLE_HEADERS.length).setValues([rowArr]);
+        updatedLifestyle++;
+      } else if (pendingNewIndexByDate[dt] !== undefined) {
+        newLifeRows[pendingNewIndexByDate[dt]] = rowArr;
+      } else {
+        pendingNewIndexByDate[dt] = newLifeRows.length;
+        newLifeRows.push(rowArr);
+      }
+    }
+
+    if (newLifeRows.length > 0) {
+      lSheet.getRange(lSheet.getLastRow() + 1, 1, newLifeRows.length, LIFESTYLE_HEADERS.length)
+        .setValues(newLifeRows);
+    }
+
     return jsonResponse_({
       ok: true,
       addedWorkouts: newWorkoutRows.length,
-      addedBodyweight: newBwRows.length
+      addedBodyweight: newBwRows.length,
+      syncedLifestyle: newLifeRows.length + updatedLifestyle
     });
   } catch (err) {
     return jsonResponse_({ ok: false, error: err.message });
@@ -1244,12 +1552,19 @@ function doPost(e) {
     // 3. APPLICATION STATE
     // =========================================================================
     const state = {
-      activeTab: 'log', // 'log' | 'progress' | 'history' | 'sheets'
+      activeTab: 'log', // 'log' | 'life' | 'progress' | 'history' | 'sheets'
       activeDayId: 1,
       hasManuallySelectedDay: false,
       historyFilter: 'all',
       expandedHistoryIds: new Set(),
       selectedChartLiftId: 'trap_bar_deadlift',
+
+      // Lifestyle (Golf & Drinks) UI State
+      lifeSelectedDate: '',
+      lifeDraft: null,
+      progressSectionFilter: 'all', // 'all' | 'fitness' | 'lifestyle'
+      lifeAnalyticsRange: '30d', // '30d' | '90d' | 'ytd' | 'all'
+      drinkChartMode: 'avg', // 'avg' | 'total'
 
       // Expandable log sections
       timerDrawerOpen: false,
@@ -1276,6 +1591,7 @@ function doPost(e) {
       // Collections (sorted in JS memory)
       workouts: [],
       weighins: [],
+      dailyLogs: [],
       benchmarks: {},
 
       // Active Workout Draft & Last Saved Workout (for summary modal copy)
@@ -1299,6 +1615,7 @@ function doPost(e) {
       // Chart instances
       strengthChart: null,
       bodyweightChart: null,
+      drinksWeekdayChart: null,
 
       // Confirm Modal callback
       pendingConfirmFn: null,
@@ -1346,6 +1663,17 @@ function doPost(e) {
       const [y, m, d] = isoDate.split('-').map(Number);
       const dt = new Date(y, m - 1, d);
       return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+
+    function shiftISO(isoDate, deltaDays) {
+      const [y, m, d] = (isoDate || getTodayISO()).split('-').map(Number);
+      const dt = new Date(y, m - 1, d + deltaDays);
+      return toISO(dt);
+    }
+
+    function getWeekdayIndex(isoDate) {
+      const [y, m, d] = (isoDate || getTodayISO()).split('-').map(Number);
+      return new Date(y, m - 1, d).getDay(); // 0 = Sun ... 6 = Sat
     }
 
     function escapeHtml(str) {
@@ -1405,6 +1733,13 @@ function doPost(e) {
             state.weighins = parsedB;
           }
         }
+        const savedL = localStorage.getItem(LOCAL_KEYS.dailyLogs);
+        if (savedL) {
+          const parsedL = JSON.parse(savedL);
+          if (Array.isArray(parsedL) && parsedL.length > 0) {
+            state.dailyLogs = parsedL;
+          }
+        }
 
         const savedBm = localStorage.getItem(LOCAL_KEYS.benchmarks);
         state.benchmarks = { ...getDefaultBenchmarks(), ...(savedBm ? JSON.parse(savedBm) : {}) };
@@ -1422,6 +1757,7 @@ function doPost(e) {
         if (state.lastSyncedAt) localStorage.setItem(LOCAL_KEYS.lastSynced, String(state.lastSyncedAt));
         localStorage.setItem(LOCAL_KEYS.workouts, JSON.stringify(state.workouts));
         localStorage.setItem(LOCAL_KEYS.weighins, JSON.stringify(state.weighins));
+        localStorage.setItem(LOCAL_KEYS.dailyLogs, JSON.stringify(state.dailyLogs));
         localStorage.setItem(LOCAL_KEYS.benchmarks, JSON.stringify(state.benchmarks));
       } catch (e) {
         console.warn('Local cache write skipped:', e);
@@ -1585,6 +1921,7 @@ function doPost(e) {
         const uid = state.user.uid;
         const workoutsRef = collection(state.db, 'artifacts', state.appId, 'users', uid, 'workouts');
         const weighinsRef = collection(state.db, 'artifacts', state.appId, 'users', uid, 'weighins');
+        const dailyLogsRef = collection(state.db, 'artifacts', state.appId, 'users', uid, 'dailyLogs');
         const settingsRef = doc(state.db, 'artifacts', state.appId, 'users', uid, 'settings', 'sheets');
 
         onSnapshot(
@@ -1615,6 +1952,21 @@ function doPost(e) {
             onDataUpdated();
           },
           (err) => console.error('Weigh-ins listener error:', err)
+        );
+
+        onSnapshot(
+          dailyLogsRef,
+          (snap) => {
+            const list = [];
+            snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+            if (list.length > 0 || state.dailyLogs.length === 0) {
+              list.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+              state.dailyLogs = list;
+              saveLocalCache();
+            }
+            onDataUpdated();
+          },
+          (err) => console.error('Daily logs listener error:', err)
         );
 
         onSnapshot(
@@ -1741,16 +2093,67 @@ function doPost(e) {
       }
     }
 
+    async function persistDailyLog(entry) {
+      const dateISO = normalizeDateISO(entry.date);
+      const docId = entry.id || dateISO;
+      const drinksVal = entry.drinks === '' || entry.drinks === null || entry.drinks === undefined
+        ? null
+        : Math.max(0, Math.floor(Number(entry.drinks) || 0));
+
+      const record = {
+        id: docId,
+        date: dateISO,
+        golf: {
+          fullRange: Boolean(entry.golf?.fullRange),
+          roundPlayed: Boolean(entry.golf?.roundPlayed),
+          putting: Boolean(entry.golf?.putting),
+          shortGame: Boolean(entry.golf?.shortGame),
+        },
+        drinks: drinksVal,
+        notes: String(entry.notes || '').trim(),
+        syncedToSheet: Boolean(entry.syncedToSheet),
+        isDemo: Boolean(entry.isDemo),
+        updatedAt: entry.updatedAt || Date.now(),
+      };
+
+      const idx = state.dailyLogs.findIndex(item => item.id === docId || item.date === dateISO);
+      if (idx >= 0) state.dailyLogs[idx] = record;
+      else state.dailyLogs.unshift(record);
+      state.dailyLogs.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      saveLocalCache();
+
+      if (state.isCloudMode && state.db && state.user) {
+        const uid = state.user.uid;
+        await setDoc(doc(state.db, 'artifacts', state.appId, 'users', uid, 'dailyLogs', docId), record);
+      } else {
+        onDataUpdated();
+      }
+      return record;
+    }
+
+    async function removeDailyLog(docId) {
+      state.dailyLogs = state.dailyLogs.filter(item => item.id !== docId);
+      saveLocalCache();
+      if (state.isCloudMode && state.db && state.user) {
+        const uid = state.user.uid;
+        await deleteDoc(doc(state.db, 'artifacts', state.appId, 'users', uid, 'dailyLogs', docId));
+      } else {
+        onDataUpdated();
+      }
+    }
+
     // =========================================================================
     // 6. DIRECT 2-WAY GOOGLE SHEETS SYNC ENGINE
     // =========================================================================
     function getPendingCounts() {
       const pendingWorkouts = state.workouts.filter(w => !w.isDemo && !w.syncedToSheet);
       const pendingWeighins = state.weighins.filter(b => !b.isDemo && !b.syncedToSheet);
+      const pendingLifestyle = state.dailyLogs.filter(l => !l.isDemo && !l.syncedToSheet);
       return {
         workouts: pendingWorkouts,
         weighins: pendingWeighins,
-        total: pendingWorkouts.length + pendingWeighins.length,
+        lifestyle: pendingLifestyle,
+        total: pendingWorkouts.length + pendingWeighins.length + pendingLifestyle.length,
       };
     }
 
@@ -2050,15 +2453,64 @@ function doPost(e) {
       return workouts;
     }
 
-    // Push specific or all pending workouts & weigh-ins via text/plain POST (avoids CORS preflight)
-    async function pushToGoogleSheets(workoutsToPush, weighinsToPush, silent = false) {
+    // Flatten a Tour45 daily check-in into a Lifestyle_Log sheet row
+    function dailyLogToSheetRow(l) {
+      return {
+        Date: l.date,
+        Weekday: WEEKDAY_LABELS[getWeekdayIndex(l.date)],
+        Full_Range: l.golf?.fullRange ? 1 : 0,
+        Round_Played: l.golf?.roundPlayed ? 1 : 0,
+        Putting: l.golf?.putting ? 1 : 0,
+        Short_Game: l.golf?.shortGame ? 1 : 0,
+        Drinks: l.drinks === null || l.drinks === undefined ? '' : Number(l.drinks),
+        Notes: l.notes || '',
+      };
+    }
+
+    function parseSheetBool(val) {
+      if (val === true || val === 1) return true;
+      const s = String(val ?? '').trim().toLowerCase();
+      return s === '1' || s === 'true' || s === 'yes' || s === 'x' || s === 'y';
+    }
+
+    // Reconstruct Tour45 dailyLogs from pulled Lifestyle_Log rows
+    function sheetRowsToDailyLogs(lifestyleRows) {
+      return (lifestyleRows || [])
+        .filter(r => r.Date)
+        .map(r => {
+          const dateISO = normalizeDateISO(r.Date);
+          const rawDrinks = r.Drinks;
+          const drinks = rawDrinks === '' || rawDrinks === null || rawDrinks === undefined
+            ? null
+            : Math.max(0, Math.floor(Number(rawDrinks) || 0));
+          return {
+            id: dateISO,
+            date: dateISO,
+            golf: {
+              fullRange: parseSheetBool(r.Full_Range),
+              roundPlayed: parseSheetBool(r.Round_Played),
+              putting: parseSheetBool(r.Putting),
+              shortGame: parseSheetBool(r.Short_Game),
+            },
+            drinks,
+            notes: String(r.Notes || '').trim(),
+            syncedToSheet: true,
+            isDemo: false,
+            updatedAt: new Date(dateISO + 'T12:00:00').getTime(),
+          };
+        });
+    }
+
+    // Push specific or all pending workouts, weigh-ins & daily lifestyle check-ins via text/plain POST (avoids CORS preflight)
+    async function pushToGoogleSheets(workoutsToPush, weighinsToPush, lifestyleToPush = [], silent = false) {
       if (!state.sheetsWebAppUrl) return { ok: false, reason: 'no_url' };
       const realWorkouts = (workoutsToPush || []).filter(w => !w.isDemo);
       const realWeighins = (weighinsToPush || []).filter(b => !b.isDemo);
+      const realLifestyle = (lifestyleToPush || []).filter(l => !l.isDemo);
 
-      if (realWorkouts.length === 0 && realWeighins.length === 0) {
+      if (realWorkouts.length === 0 && realWeighins.length === 0 && realLifestyle.length === 0) {
         if (!silent) showToast('Everything is already synced to Google Sheets!');
-        return { ok: true, addedWorkouts: 0, addedBodyweight: 0 };
+        return { ok: true, addedWorkouts: 0, addedBodyweight: 0, syncedLifestyle: 0 };
       }
 
       const payload = {
@@ -2069,6 +2521,7 @@ function doPost(e) {
           Daily_Steps: b.steps === '' ? '' : Number(b.steps),
           Notes: b.notes || '',
         })),
+        lifestyleRows: realLifestyle.map(dailyLogToSheetRow),
       };
 
       state.isSyncing = true;
@@ -2091,16 +2544,32 @@ function doPost(e) {
         for (const b of realWeighins) {
           await persistWeighIn({ ...b, syncedToSheet: true });
         }
+        // Only mark daily logs synced if the deployed Apps Script supports Lifestyle_Log
+        const scriptSupportsLifestyle = typeof json.syncedLifestyle === 'number';
+        if (scriptSupportsLifestyle) {
+          for (const l of realLifestyle) {
+            await persistDailyLog({ ...l, syncedToSheet: true });
+          }
+        }
         await persistSettings(state.sheetsWebAppUrl, Date.now());
 
         if (!silent) {
-          showToast(`Synced to Google Sheets! (+${json.addedWorkouts} workout rows, +${json.addedBodyweight} weigh-ins)`);
-          showSyncDiagnostic(
-            `Push succeeded: ${json.addedWorkouts} workout set rows and ${json.addedBodyweight} bodyweight entries appended to your sheet.`,
-            'success'
-          );
+          if (realLifestyle.length > 0 && !scriptSupportsLifestyle) {
+            showToast('Update Code.gs in Google Sheets to sync Golf & Drinks.', 'warn');
+            showSyncDiagnostic(
+              'Workouts & weigh-ins synced, but your deployed Apps Script does not have Lifestyle_Log yet. Copy the updated Code.gs below and redeploy a New version.',
+              'error'
+            );
+          } else {
+            const lfCount = json.syncedLifestyle || 0;
+            showToast(`Synced to Google Sheets! (+${json.addedWorkouts} workout, +${json.addedBodyweight} BW, ${lfCount} life)`);
+            showSyncDiagnostic(
+              `Push succeeded: ${json.addedWorkouts} workout rows, ${json.addedBodyweight} weigh-ins, and ${lfCount} golf/drink check-in${lfCount === 1 ? '' : 's'} synced.`,
+              'success'
+            );
+          }
         }
-        return json;
+        return { ...json, lifestyleSynced: scriptSupportsLifestyle };
       } catch (err) {
         console.error('Google Sheets push error:', err);
         if (!silent) {
@@ -2141,6 +2610,7 @@ function doPost(e) {
             syncedToSheet: true,
             isDemo: false,
           }));
+        const pulledLifestyle = sheetRowsToDailyLogs(json.lifestyleRows || []);
 
         if (!testOnly) {
           for (const w of pulledWorkouts) {
@@ -2149,12 +2619,15 @@ function doPost(e) {
           for (const bw of pulledBw) {
             await persistWeighIn(bw);
           }
+          for (const lf of pulledLifestyle) {
+            await persistDailyLog(lf);
+          }
         }
 
         await persistSettings(state.sheetsWebAppUrl, Date.now());
         const summary = testOnly
-          ? `Connection verified! Found ${pulledWorkouts.length} sessions & ${pulledBw.length} weigh-ins in your Sheet.`
-          : `Pulled ${pulledWorkouts.length} sessions & ${pulledBw.length} weigh-ins from Google Sheets!`;
+          ? `Connection verified! Found ${pulledWorkouts.length} sessions, ${pulledBw.length} weigh-ins & ${pulledLifestyle.length} daily check-ins.`
+          : `Pulled ${pulledWorkouts.length} sessions, ${pulledBw.length} weigh-ins & ${pulledLifestyle.length} daily check-ins!`;
 
         showToast(summary);
         showSyncDiagnostic(summary, 'success');
@@ -3238,7 +3711,7 @@ function doPost(e) {
 
         let syncedOk = false;
         if (state.sheetsWebAppUrl) {
-          const pushRes = await pushToGoogleSheets([saved], [], true);
+          const pushRes = await pushToGoogleSheets([saved], [], [], true);
           syncedOk = Boolean(pushRes && pushRes.ok);
         }
 
@@ -3278,6 +3751,214 @@ function doPost(e) {
         btn.disabled = false;
         btn.classList.remove('opacity-75');
       }
+    }
+
+    // =========================================================================
+    // 10B. TAB 1B: LIFE (DAILY GOLF CHECKBOXES & DRINKS ENTRY)
+    // =========================================================================
+    function buildLifeDraftForDate(dateISO) {
+      const normalized = normalizeDateISO(dateISO || getTodayISO());
+      const existing = state.dailyLogs.find(item => item.date === normalized);
+      if (existing) {
+        return {
+          date: normalized,
+          golf: {
+            fullRange: Boolean(existing.golf?.fullRange),
+            roundPlayed: Boolean(existing.golf?.roundPlayed),
+            putting: Boolean(existing.golf?.putting),
+            shortGame: Boolean(existing.golf?.shortGame),
+          },
+          drinks: existing.drinks === null || existing.drinks === undefined ? null : Number(existing.drinks),
+          notes: existing.notes || '',
+        };
+      }
+      return {
+        date: normalized,
+        golf: { fullRange: false, roundPlayed: false, putting: false, shortGame: false },
+        drinks: null,
+        notes: '',
+      };
+    }
+
+    function selectLifeDate(dateISO) {
+      state.lifeSelectedDate = normalizeDateISO(dateISO || getTodayISO());
+      state.lifeDraft = buildLifeDraftForDate(state.lifeSelectedDate);
+      renderLifeTab();
+    }
+
+    function renderLifeRecentStrip() {
+      const grid = document.getElementById('lifeRecentSevenGrid');
+      if (!grid) return;
+      const todayISO = getTodayISO();
+      const byDate = new Map(state.dailyLogs.map(item => [item.date, item]));
+
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const iso = shiftISO(todayISO, -i);
+        const rec = byDate.get(iso);
+        const hasGolf = rec && GOLF_ACTIVITIES.some(a => rec.golf?.[a.key]);
+        const drinks = rec && rec.drinks !== null && rec.drinks !== undefined ? Number(rec.drinks) : null;
+        const dow = getWeekdayIndex(iso);
+        days.push({ iso, hasGolf, drinks, dow, isSelected: iso === state.lifeSelectedDate, isToday: iso === todayISO });
+      }
+
+      grid.innerHTML = days.map(d => {
+        const drinkLabel = d.drinks === null ? '—' : String(d.drinks);
+        const drinkClass = d.drinks === null
+          ? 'text-slate-300'
+          : d.drinks === 0
+            ? 'text-forest-700'
+            : 'text-amber-700';
+
+        return `
+          <button type="button" data-life-quick-date="${d.iso}" class="py-2 px-1 rounded-xl border text-center flex flex-col items-center justify-center gap-1 transition-all active:scale-95 ${
+            d.isSelected
+              ? 'bg-forest-700 border-forest-700 text-white shadow-xs'
+              : 'bg-slate-50 border-slate-200/80 hover:bg-slate-100 text-slate-700'
+          }">
+            <span class="text-[10px] font-bold ${d.isSelected ? 'text-forest-200' : 'text-slate-400'}">${WEEKDAY_SHORT[d.dow]}</span>
+            <span class="text-xs font-extrabold tabular-nums ${d.isSelected ? 'text-white' : drinkClass}">${drinkLabel}</span>
+            <span class="w-1.5 h-1.5 rounded-full ${
+              d.hasGolf
+                ? (d.isSelected ? 'bg-forest-200' : 'bg-forest-600')
+                : 'bg-transparent'
+            }"></span>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-life-quick-date]').forEach(btn => {
+        btn.addEventListener('click', () => selectLifeDate(btn.dataset.lifeQuickDate));
+      });
+    }
+
+    function renderLifeTab() {
+      if (!state.lifeSelectedDate) state.lifeSelectedDate = getTodayISO();
+      if (!state.lifeDraft || state.lifeDraft.date !== state.lifeSelectedDate) {
+        state.lifeDraft = buildLifeDraftForDate(state.lifeSelectedDate);
+      }
+
+      const todayISO = getTodayISO();
+      const yestISO = shiftISO(todayISO, -1);
+      const dateISO = state.lifeSelectedDate;
+      const friendlyPrefix = dateISO === todayISO ? 'Today • ' : dateISO === yestISO ? 'Yesterday • ' : '';
+      document.getElementById('lifeDateFriendlyTitle').textContent = `${friendlyPrefix}${formatDisplayDate(dateISO)}`;
+      document.getElementById('lifeDateInput').value = dateISO;
+      document.getElementById('lifeNotesInput').value = state.lifeDraft.notes || '';
+
+      // 1. Golf Multi-Select Checklist
+      const golfCount = GOLF_ACTIVITIES.filter(a => state.lifeDraft.golf[a.key]).length;
+      const golfBadge = document.getElementById('lifeGolfCountBadge');
+      golfBadge.textContent = `${golfCount}/4`;
+      golfBadge.className = `text-[11px] font-bold tabular-nums px-2.5 py-0.5 rounded-full shrink-0 ${
+        golfCount > 0 ? 'bg-forest-100 text-forest-800' : 'bg-slate-100 text-slate-600'
+      }`;
+
+      const checklistEl = document.getElementById('lifeGolfChecklist');
+      checklistEl.innerHTML = GOLF_ACTIVITIES.map(act => {
+        const checked = Boolean(state.lifeDraft.golf[act.key]);
+        return `
+          <button type="button" data-life-golf="${act.key}" class="w-full min-h-[52px] flex items-center gap-3 p-3 rounded-xl border text-left transition-all active:scale-[0.99] ${
+            checked ? 'bg-forest-50/80 border-forest-200' : 'bg-slate-50/60 border-slate-200/70 hover:bg-slate-50'
+          }">
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+              checked ? 'bg-forest-700 text-white' : 'bg-white border border-slate-300 text-transparent'
+            }">
+              <i data-lucide="check" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+            </span>
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-bold leading-snug ${checked ? 'text-forest-900' : 'text-slate-800'}">${act.label}</div>
+              <div class="text-[11px] text-slate-500 truncate">${act.desc}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      checklistEl.querySelectorAll('[data-life-golf]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.lifeGolf;
+          state.lifeDraft.golf[key] = !state.lifeDraft.golf[key];
+          renderLifeTab();
+        });
+      });
+
+      // 2. Drinking Habits Entry
+      const drinks = state.lifeDraft.drinks;
+      const drinksBadge = document.getElementById('lifeDrinksStatusBadge');
+      if (drinks === null) {
+        drinksBadge.textContent = 'Not Set';
+        drinksBadge.className = 'text-[11px] font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 shrink-0';
+      } else if (drinks === 0) {
+        drinksBadge.textContent = 'Dry Day (0)';
+        drinksBadge.className = 'text-[11px] font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-forest-100 text-forest-800 shrink-0';
+      } else {
+        drinksBadge.textContent = `${drinks} Drink${drinks === 1 ? '' : 's'}`;
+        drinksBadge.className = 'text-[11px] font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0';
+      }
+
+      document.getElementById('lifeDrinkCountValue').textContent = drinks === null ? '—' : String(drinks);
+      document.getElementById('lifeDrinkCountUnit').textContent = drinks === 1 ? 'drink' : 'drinks';
+
+      const quickValues = [0, 1, 2, 3, 4, 5];
+      const pillsEl = document.getElementById('lifeDrinkQuickPills');
+      pillsEl.innerHTML = quickValues.map(val => {
+        const isActive = drinks === val;
+        const activeStyle = val === 0
+          ? 'bg-forest-700 border-forest-700 text-white shadow-xs'
+          : 'bg-amber-600 border-amber-600 text-white shadow-xs';
+        return `
+          <button type="button" data-life-drink-pill="${val}" class="h-11 rounded-xl border text-sm font-extrabold tabular-nums transition-all active:scale-95 ${
+            isActive ? activeStyle : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+          }">${val === 0 ? '0' : val}</button>
+        `;
+      }).join('');
+
+      pillsEl.querySelectorAll('[data-life-drink-pill]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.lifeDraft.drinks = Number(btn.dataset.lifeDrinkPill);
+          renderLifeTab();
+        });
+      });
+
+      renderLifeRecentStrip();
+      lucide.createIcons();
+    }
+
+    async function handleSaveLifeEntry() {
+      if (!state.lifeDraft) return;
+      const d = state.lifeDraft;
+      const hasGolf = GOLF_ACTIVITIES.some(a => d.golf[a.key]);
+      const hasDrinks = d.drinks !== null && d.drinks !== undefined;
+      const saved = await persistDailyLog({
+        id: d.date,
+        date: d.date,
+        golf: d.golf,
+        drinks: d.drinks,
+        notes: d.notes,
+        syncedToSheet: false,
+        isDemo: false,
+      });
+
+      const golfCount = GOLF_ACTIVITIES.filter(a => d.golf[a.key]).length;
+      const summaryParts = [];
+      if (golfCount > 0) summaryParts.push(`${golfCount} golf`);
+      if (hasDrinks) summaryParts.push(d.drinks === 0 ? '0 drinks (dry)' : `${d.drinks} drink${d.drinks === 1 ? '' : 's'}`);
+      const detailStr = summaryParts.join(' • ') || 'Note saved';
+
+      if (state.sheetsWebAppUrl) {
+        const res = await pushToGoogleSheets([], [], [saved], true);
+        if (res && res.ok && res.lifestyleSynced) {
+          showToast(`Saved & synced ${formatShortDate(d.date)}: ${detailStr}`);
+        } else if (res && res.ok && !res.lifestyleSynced) {
+          showToast('Saved locally — redeploy Code.gs in Sheets tab to sync Life.', 'warn');
+        } else {
+          showToast(`Saved ${formatShortDate(d.date)} locally (sync pending)`, 'warn');
+        }
+      } else {
+        showToast(`Saved ${formatShortDate(d.date)}: ${detailStr}`);
+      }
+
+      renderLifeTab();
     }
 
     // =========================================================================
@@ -3610,6 +4291,191 @@ function doPost(e) {
       });
     }
 
+    function getFilteredDailyLogs() {
+      const todayISO = getTodayISO();
+      const range = state.lifeAnalyticsRange;
+      if (range === 'all') return [...state.dailyLogs];
+
+      let cutoffISO = '1970-01-01';
+      if (range === '30d') cutoffISO = shiftISO(todayISO, -29);
+      else if (range === '90d') cutoffISO = shiftISO(todayISO, -89);
+      else if (range === 'ytd') cutoffISO = `${todayISO.slice(0, 4)}-01-01`;
+
+      return state.dailyLogs.filter(item => item.date >= cutoffISO && item.date <= todayISO);
+    }
+
+    function renderLifestyleProgressSection() {
+      // Section filter visibility & active pill states
+      document.querySelectorAll('.progress-filter-btn').forEach(btn => {
+        const active = btn.dataset.progressFilter === state.progressSectionFilter;
+        btn.className = `progress-filter-btn h-9 rounded-xl text-xs font-bold transition-all ${
+          active ? 'bg-forest-700 text-white shadow-xs' : 'text-slate-500 hover:bg-slate-100'
+        }`;
+      });
+      document.getElementById('progressFitnessGroup').classList.toggle('hidden', state.progressSectionFilter === 'lifestyle');
+      document.getElementById('progressLifestyleGroup').classList.toggle('hidden', state.progressSectionFilter === 'fitness');
+
+      // Timeframe range pills
+      const rangeLabels = {
+        '30d': 'Last 30 days',
+        '90d': 'Last 90 days',
+        'ytd': `Year to date (${getTodayISO().slice(0, 4)})`,
+        'all': 'All logged days',
+      };
+      document.getElementById('lifeAnalyticsSubtitle').textContent = rangeLabels[state.lifeAnalyticsRange] || 'Last 30 days';
+
+      document.querySelectorAll('.life-range-btn').forEach(btn => {
+        const active = btn.dataset.lifeRange === state.lifeAnalyticsRange;
+        btn.className = `life-range-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all ${
+          active ? 'bg-forest-700 text-white' : 'text-slate-500 hover:bg-slate-100'
+        }`;
+      });
+
+      document.querySelectorAll('.drink-mode-btn').forEach(btn => {
+        const active = btn.dataset.drinkMode === state.drinkChartMode;
+        btn.className = `drink-mode-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all ${
+          active ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+        }`;
+      });
+
+      const logs = getFilteredDailyLogs();
+
+      // 1. Golf Activity Totals
+      let fullRangeCount = 0;
+      let roundsCount = 0;
+      let puttingCount = 0;
+      let shortGameCount = 0;
+      let activeGolfDays = 0;
+
+      logs.forEach(item => {
+        const g = item.golf || {};
+        if (g.fullRange) fullRangeCount++;
+        if (g.roundPlayed) roundsCount++;
+        if (g.putting) puttingCount++;
+        if (g.shortGame) shortGameCount++;
+        if (g.fullRange || g.roundPlayed || g.putting || g.shortGame) activeGolfDays++;
+      });
+
+      document.getElementById('statGolfTotalDays').textContent = `${activeGolfDays} active day${activeGolfDays === 1 ? '' : 's'}`;
+      document.getElementById('statGolfFullRange').textContent = String(fullRangeCount);
+      document.getElementById('statGolfRounds').textContent = String(roundsCount);
+      document.getElementById('statGolfPutting').textContent = String(puttingCount);
+      document.getElementById('statGolfShortGame').textContent = String(shortGameCount);
+
+      // 2. Drinking Habits Analytics (Total, Avg/Day, Dry Days, By Day of Week Sun–Sat)
+      const drinkLogs = logs.filter(item => item.drinks !== null && item.drinks !== undefined && item.drinks !== '');
+      const totalDrinks = drinkLogs.reduce((sum, item) => sum + Number(item.drinks || 0), 0);
+      const loggedDays = drinkLogs.length;
+      const avgPerDay = loggedDays > 0 ? totalDrinks / loggedDays : 0;
+      const dryDays = drinkLogs.filter(item => Number(item.drinks) === 0).length;
+      const dryPct = loggedDays > 0 ? Math.round((dryDays / loggedDays) * 100) : null;
+
+      document.getElementById('statDrinkLoggedDaysMeta').textContent = `${loggedDays} day${loggedDays === 1 ? '' : 's'} logged`;
+      document.getElementById('statDrinksTotal').textContent = String(totalDrinks);
+      document.getElementById('statDrinksAvg').textContent = loggedDays > 0 ? avgPerDay.toFixed(1) : '0.0';
+      document.getElementById('statDrinksDryPct').textContent = dryPct !== null ? `${dryPct}%` : '—';
+      document.getElementById('statDrinksDrySub').textContent = loggedDays > 0 ? `${dryDays}/${loggedDays} Dry` : 'Dry Days';
+
+      // Aggregate by Day of Week (0=Sun ... 6=Sat, matching Buddy Drink Data)
+      const buckets = Array.from({ length: 7 }, (_, i) => ({
+        dow: i,
+        label: WEEKDAY_LABELS[i],
+        short: WEEKDAY_SHORT[i],
+        total: 0,
+        days: 0,
+        avg: 0,
+      }));
+
+      drinkLogs.forEach(item => {
+        const dow = getWeekdayIndex(item.date);
+        buckets[dow].total += Number(item.drinks || 0);
+        buckets[dow].days += 1;
+      });
+      buckets.forEach(b => {
+        b.avg = b.days > 0 ? Number((b.total / b.days).toFixed(2)) : 0;
+      });
+
+      const peakEl = document.getElementById('statDrinksPeakDay');
+      if (totalDrinks > 0) {
+        const peak = buckets.reduce((best, cur) => (cur.avg > best.avg ? cur : best), buckets[0]);
+        peakEl.textContent = `Highest: ${peak.label} (${peak.avg.toFixed(1)} avg)`;
+      } else {
+        peakEl.textContent = '';
+      }
+
+      // Render Compact Sun–Sat Breakdown Tiles
+      const gridEl = document.getElementById('drinksWeekdayGrid');
+      const maxMetric = Math.max(...buckets.map(b => (state.drinkChartMode === 'avg' ? b.avg : b.total)), 0);
+      gridEl.innerHTML = buckets.map(b => {
+        const metricVal = state.drinkChartMode === 'avg' ? b.avg : b.total;
+        const isPeak = maxMetric > 0 && metricVal === maxMetric;
+        return `
+          <div class="rounded-xl border py-2 px-1 ${
+            isPeak ? 'bg-amber-50 border-amber-200' : 'bg-slate-50 border-slate-200/70'
+          }">
+            <div class="text-[10px] font-bold ${isPeak ? 'text-amber-700' : 'text-slate-400'}">${b.short}</div>
+            <div class="text-xs font-extrabold tabular-nums mt-0.5 ${isPeak ? 'text-amber-900' : 'text-slate-800'}">${b.avg.toFixed(1)}</div>
+            <div class="text-[9px] font-semibold tabular-nums text-slate-400">${b.total} tot</div>
+          </div>
+        `;
+      }).join('');
+
+      // Render Sun–Sat Chart.js Bar Chart
+      const canvas = document.getElementById('drinksWeekdayChartCanvas');
+      const emptyEl = document.getElementById('drinksWeekdayChartEmpty');
+
+      if (state.drinksWeekdayChart) {
+        state.drinksWeekdayChart.destroy();
+        state.drinksWeekdayChart = null;
+      }
+
+      if (loggedDays === 0) {
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      const dataPoints = buckets.map(b => (state.drinkChartMode === 'avg' ? b.avg : b.total));
+      const barColors = dataPoints.map(v => (maxMetric > 0 && v === maxMetric ? '#D97706' : '#1B523B'));
+
+      state.drinksWeekdayChart = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: buckets.map(b => b.label),
+          datasets: [{
+            label: state.drinkChartMode === 'avg' ? 'Avg Drinks' : 'Total Drinks',
+            data: dataPoints,
+            backgroundColor: barColors,
+            borderRadius: 8,
+            maxBarThickness: 32,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const b = buckets[ctx.dataIndex];
+                  return `Avg: ${b.avg.toFixed(1)}/day • Total: ${b.total} (${b.days}d)`;
+                },
+              },
+            },
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#64748B', font: { size: 11, weight: '600' } } },
+            y: {
+              beginAtZero: true,
+              grid: { color: '#F1F5F9' },
+              ticks: { color: '#64748B', font: { size: 11 } },
+            },
+          },
+        },
+      });
+    }
+
     function renderProgressTab() {
       const m = calculateMetrics();
       document.getElementById('statWeekCount').textContent = String(m.workoutsThisWeek);
@@ -3636,9 +4502,10 @@ function doPost(e) {
         document.getElementById('bwDateInput').value = getTodayISO();
       }
 
-      const hasDemo = state.workouts.some(w => w.isDemo) || state.weighins.some(b => b.isDemo);
+      const hasDemo = state.workouts.some(w => w.isDemo) || state.weighins.some(b => b.isDemo) || state.dailyLogs.some(l => l.isDemo);
       document.getElementById('clearDemoBtn').classList.toggle('hidden', !hasDemo);
 
+      renderLifestyleProgressSection();
       renderBenchmarksCard();
       renderConsistencyGrid();
       renderStrengthChart();
@@ -3844,6 +4711,89 @@ function doPost(e) {
         });
       }
 
+      // Golf & Drinks Daily Log Table
+      const lifeWrapper = document.getElementById('lifeHistoryTableWrapper');
+      const lifeDesc = [...state.dailyLogs].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      document.getElementById('lifeHistoryCount').textContent = `${lifeDesc.length} day${lifeDesc.length === 1 ? '' : 's'}`;
+
+      if (lifeDesc.length === 0) {
+        lifeWrapper.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">No golf or drink check-ins logged yet. Use the Life tab to add today.</div>`;
+      } else {
+        lifeWrapper.innerHTML = `
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-100 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <th class="py-2.5 px-3">Date</th>
+                <th class="py-2.5 px-3">Golf</th>
+                <th class="py-2.5 px-3">Drinks</th>
+                <th class="py-2.5 px-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${lifeDesc.map(item => {
+                const golfPills = GOLF_ACTIVITIES
+                  .filter(a => item.golf?.[a.key])
+                  .map(a => `<span class="inline-block px-1.5 py-0.5 rounded-md bg-forest-50 border border-forest-200 text-forest-800 text-[10px] font-bold">${a.short}</span>`)
+                  .join(' ');
+                const drinksPill = item.drinks === null || item.drinks === undefined
+                  ? '<span class="text-slate-300 font-bold">—</span>'
+                  : Number(item.drinks) === 0
+                    ? '<span class="px-2 py-0.5 rounded-full bg-forest-50 text-forest-700 text-[10px] font-extrabold tabular-nums">0 (Dry)</span>'
+                    : `<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[10px] font-extrabold tabular-nums">${item.drinks}</span>`;
+                return `
+                  <tr class="hover:bg-slate-50/70">
+                    <td class="py-2.5 px-3 whitespace-nowrap">
+                      <button type="button" data-edit-life="${item.date}" class="text-left group">
+                        <div class="font-bold text-slate-800 group-hover:text-forest-700">${formatShortDate(item.date)}</div>
+                        <div class="text-[10px] font-semibold text-slate-400">
+                          ${WEEKDAY_LABELS[getWeekdayIndex(item.date)]} • ${
+                            item.isDemo
+                              ? '<span class="text-slate-400">Sample</span>'
+                              : item.syncedToSheet
+                                ? '<span class="text-forest-700">Synced</span>'
+                                : '<span class="text-amber-600">Local</span>'
+                          }
+                        </div>
+                      </button>
+                    </td>
+                    <td class="py-2.5 px-3">
+                      <div class="flex flex-wrap gap-1">${golfPills || '<span class="text-slate-300">—</span>'}</div>
+                    </td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${drinksPill}</td>
+                    <td class="py-2.5 px-3 text-right whitespace-nowrap">
+                      <button type="button" data-edit-life="${item.date}" class="p-2 rounded-lg text-slate-400 hover:text-forest-700 hover:bg-forest-50 transition-colors" aria-label="Edit day">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                      </button>
+                      <button type="button" data-delete-life="${item.id}" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors" aria-label="Delete day">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+
+        lifeWrapper.querySelectorAll('[data-edit-life]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.lifeSelectedDate = btn.dataset.editLife;
+            state.lifeDraft = buildLifeDraftForDate(state.lifeSelectedDate);
+            switchTab('life');
+          });
+        });
+
+        lifeWrapper.querySelectorAll('[data-delete-life]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.deleteLife;
+            openConfirmModal('Delete Daily Check-In?', 'Remove this golf and drinks log entry?', 'Delete', async () => {
+              await removeDailyLog(id);
+              showToast('Daily check-in deleted');
+            });
+          });
+        });
+      }
+
       lucide.createIcons();
     }
 
@@ -3865,12 +4815,13 @@ function doPost(e) {
     function exportBackupJSON() {
       const snapshot = {
         app: 'Tour45',
-        version: 3,
+        version: 4,
         exportedAt: new Date().toISOString(),
         sheetsWebAppUrl: state.sheetsWebAppUrl,
         benchmarks: state.benchmarks,
         workouts: state.workouts.filter(w => !w.isDemo),
         weighins: state.weighins.filter(b => !b.isDemo),
+        dailyLogs: state.dailyLogs.filter(l => !l.isDemo),
       };
       downloadBlob(JSON.stringify(snapshot, null, 2), `tour45-backup-${getTodayISO()}.json`, 'application/json');
       showToast('JSON backup downloaded!');
@@ -3881,7 +4832,7 @@ function doPost(e) {
       try {
         const text = await file.text();
         const data = JSON.parse(text);
-        if (!Array.isArray(data.workouts) && !Array.isArray(data.weighins)) {
+        if (!Array.isArray(data.workouts) && !Array.isArray(data.weighins) && !Array.isArray(data.dailyLogs)) {
           throw new Error('Invalid Tour45 backup file');
         }
         if (data.benchmarks) {
@@ -3902,7 +4853,12 @@ function doPost(e) {
           await persistWeighIn(b);
           bCount++;
         }
-        showToast(`Restored ${wCount} workouts & ${bCount} weigh-ins!`);
+        let lCount = 0;
+        for (const l of data.dailyLogs || []) {
+          await persistDailyLog(l);
+          lCount++;
+        }
+        showToast(`Restored ${wCount} workouts, ${bCount} weigh-ins & ${lCount} daily logs!`);
       } catch (err) {
         console.error('Restore error:', err);
         showToast('Could not read JSON backup file.', 'error');
@@ -3910,7 +4866,7 @@ function doPost(e) {
     }
 
     function exportAllCSV() {
-      if (!state.workouts.length && !state.weighins.length) {
+      if (!state.workouts.length && !state.weighins.length && !state.dailyLogs.length) {
         showToast('No logged data to export yet.', 'warn');
         return;
       }
@@ -3929,6 +4885,23 @@ function doPost(e) {
         lines.push(['Date', 'Weight_Lbs', 'Daily_Steps', 'Notes'].map(esc).join(','));
         state.weighins.forEach(b => {
           lines.push([b.date, b.weight, b.steps, b.notes].map(esc).join(','));
+        });
+      }
+
+      if (state.dailyLogs.length) {
+        lines.push('');
+        lines.push(['Date', 'Weekday', 'Full_Range', 'Round_Played', 'Putting', 'Short_Game', 'Drinks', 'Notes'].map(esc).join(','));
+        state.dailyLogs.forEach(l => {
+          lines.push([
+            l.date,
+            WEEKDAY_LABELS[getWeekdayIndex(l.date)],
+            l.golf?.fullRange ? 1 : 0,
+            l.golf?.roundPlayed ? 1 : 0,
+            l.golf?.putting ? 1 : 0,
+            l.golf?.shortGame ? 1 : 0,
+            l.drinks === null || l.drinks === undefined ? '' : l.drinks,
+            l.notes || '',
+          ].map(esc).join(','));
         });
       }
 
@@ -4032,14 +5005,50 @@ function doPost(e) {
           });
         }
       }
+
+      // Seed 30 days of realistic Golf & Drinks sample data (Sun-Sat patterns)
+      const sampleDrinksByDow = [
+        [0, 1, 2, 0, 3], // Sun
+        [0, 0, 0, 0, 0], // Mon
+        [0, 0, 0, 1, 0], // Tue
+        [0, 0, 1, 0, 0], // Wed
+        [0, 1, 0, 2, 0], // Thu
+        [2, 3, 2, 1, 3], // Fri
+        [3, 4, 2, 3, 2], // Sat
+      ];
+      for (let dOff = 29; dOff >= 0; dOff--) {
+        const dt = new Date(today);
+        dt.setDate(today.getDate() - dOff);
+        const dateISO = toISO(dt);
+        if (state.dailyLogs.some(x => x.date === dateISO && !x.isDemo)) continue;
+        const dow = dt.getDay();
+        const wkIdx = Math.floor((29 - dOff) / 7) % 5;
+        await persistDailyLog({
+          id: dateISO,
+          date: dateISO,
+          golf: {
+            fullRange: dow === 2 || dow === 4,
+            roundPlayed: dow === 6 || (dow === 0 && wkIdx % 2 === 0),
+            putting: dow === 1 || dow === 3 || dow === 5,
+            shortGame: dow === 3 || (dow === 0 && wkIdx % 2 === 1),
+          },
+          drinks: sampleDrinksByDow[dow][wkIdx],
+          notes: '',
+          syncedToSheet: false,
+          isDemo: true,
+          updatedAt: dt.getTime(),
+        });
+      }
       showToast('6-week sample data loaded!');
     }
 
     async function clearDemoData() {
       const demoW = state.workouts.filter(w => w.isDemo);
       const demoB = state.weighins.filter(b => b.isDemo);
+      const demoL = state.dailyLogs.filter(l => l.isDemo);
       for (const w of demoW) await removeWorkout(w.id);
       for (const b of demoB) await removeWeighIn(b.id);
+      for (const l of demoL) await removeDailyLog(l.id);
       showToast('Sample data cleared');
     }
 
@@ -4048,18 +5057,19 @@ function doPost(e) {
     // =========================================================================
     function switchTab(tab) {
       state.activeTab = tab;
-      ['log', 'progress', 'history', 'sheets'].forEach(t => {
+      ['log', 'life', 'progress', 'history', 'sheets'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
       });
 
       document.querySelectorAll('.nav-tab-btn').forEach(btn => {
         const active = btn.dataset.nav === tab;
-        btn.className = `nav-tab-btn min-h-[48px] flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition-all relative ${
+        btn.className = `nav-tab-btn min-h-[48px] flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] sm:text-[11px] font-bold transition-all relative ${
           active ? 'text-forest-700 bg-forest-50' : 'text-slate-400 hover:text-slate-700'
         }`;
       });
 
       if (tab === 'log') renderLogTab();
+      if (tab === 'life') renderLifeTab();
       if (tab === 'progress') renderProgressTab();
       if (tab === 'history') renderHistoryTab();
       if (tab === 'sheets') updateSheetsStatusUI();
@@ -4077,6 +5087,7 @@ function doPost(e) {
       }
       updateSheetsStatusUI();
       if (state.activeTab === 'log') renderLogTab();
+      if (state.activeTab === 'life') renderLifeTab();
       if (state.activeTab === 'progress') renderProgressTab();
       if (state.activeTab === 'history') renderHistoryTab();
     }
@@ -4250,7 +5261,65 @@ function doPost(e) {
         if (fn) await fn();
       });
 
+      // Life Tab Events (Golf Checkboxes & Daily Drinks)
+      document.getElementById('lifePrevDayBtn').addEventListener('click', () => {
+        selectLifeDate(shiftISO(state.lifeSelectedDate || getTodayISO(), -1));
+      });
+      document.getElementById('lifeNextDayBtn').addEventListener('click', () => {
+        selectLifeDate(shiftISO(state.lifeSelectedDate || getTodayISO(), 1));
+      });
+      document.getElementById('lifeJumpTodayBtn').addEventListener('click', () => {
+        selectLifeDate(getTodayISO());
+      });
+      document.getElementById('lifeDateInput').addEventListener('change', e => {
+        if (e.target.value) selectLifeDate(e.target.value);
+      });
+      document.getElementById('lifeDrinkMinusBtn').addEventListener('click', () => {
+        if (!state.lifeDraft) return;
+        const cur = state.lifeDraft.drinks === null ? 0 : Number(state.lifeDraft.drinks);
+        state.lifeDraft.drinks = Math.max(0, cur - 1);
+        renderLifeTab();
+      });
+      document.getElementById('lifeDrinkPlusBtn').addEventListener('click', () => {
+        if (!state.lifeDraft) return;
+        const cur = state.lifeDraft.drinks === null ? 0 : Number(state.lifeDraft.drinks);
+        state.lifeDraft.drinks = Math.min(30, cur + 1);
+        renderLifeTab();
+      });
+      document.getElementById('lifeClearDrinksBtn').addEventListener('click', () => {
+        if (!state.lifeDraft) return;
+        state.lifeDraft.drinks = null;
+        renderLifeTab();
+      });
+      document.getElementById('lifeNotesInput').addEventListener('input', e => {
+        if (state.lifeDraft) state.lifeDraft.notes = e.target.value;
+      });
+      document.getElementById('saveLifeEntryBtn').addEventListener('click', handleSaveLifeEntry);
+
       // Progress Tab Events
+      document.querySelectorAll('.progress-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.progressSectionFilter = btn.dataset.progressFilter;
+          renderProgressTab();
+        });
+      });
+
+      document.querySelectorAll('.life-range-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.lifeAnalyticsRange = btn.dataset.lifeRange;
+          renderLifestyleProgressSection();
+          lucide.createIcons();
+        });
+      });
+
+      document.querySelectorAll('.drink-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.drinkChartMode = btn.dataset.drinkMode;
+          renderLifestyleProgressSection();
+          lucide.createIcons();
+        });
+      });
+
       document.getElementById('resetBenchmarksBtn').addEventListener('click', async () => {
         state.benchmarks = getDefaultBenchmarks();
         await persistBenchmarks();
@@ -4289,7 +5358,7 @@ function doPost(e) {
         document.getElementById('bwNotesInput').value = '';
 
         if (state.sheetsWebAppUrl) {
-          const res = await pushToGoogleSheets([], [saved], true);
+          const res = await pushToGoogleSheets([], [saved], [], true);
           showToast(res && res.ok ? `Logged ${wt} lbs & synced to Google Sheets!` : `Logged ${wt} lbs locally (sync pending)`, res && res.ok ? 'success' : 'warn');
         } else {
           showToast(`Logged ${wt} lbs locally — ready to sync`);
@@ -4349,7 +5418,7 @@ function doPost(e) {
           return;
         }
         const pending = getPendingCounts();
-        await pushToGoogleSheets(pending.workouts, pending.weighins, false);
+        await pushToGoogleSheets(pending.workouts, pending.weighins, pending.lifestyle, false);
       });
 
       // Portability Buttons
@@ -4373,6 +5442,8 @@ function doPost(e) {
         state.activeDayId = startDay;
         state.draft = buildDraftForDay(startDay);
       }
+      state.lifeSelectedDate = getTodayISO();
+      state.lifeDraft = buildLifeDraftForDate(state.lifeSelectedDate);
       bindGlobalEvents();
       selectIntervalPreset('rest90', false);
       renderSessionClock();
@@ -4385,7 +5456,7 @@ function doPost(e) {
 
   <!-- ==================== SERVICE WORKER REGISTRATION ==================== -->
   <script>
-    if ('serviceWorker' in navigator) {
+    if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js', { scope: './' })
           .then((reg) => {
