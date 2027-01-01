@@ -478,321 +478,440 @@
     <!-- ==================== TAB 2: PROGRESS ==================== -->
     <section id="tab-progress" class="hidden space-y-4">
 
-      <!-- Compact Progress Section Switcher (Mobile Quick Jump) -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 p-1.5 grid grid-cols-3 gap-1">
-        <button type="button" data-progress-filter="all" class="progress-filter-btn h-9 rounded-xl text-xs font-bold transition-all">All</button>
-        <button type="button" data-progress-filter="fitness" class="progress-filter-btn h-9 rounded-xl text-xs font-bold transition-all">Fitness</button>
-        <button type="button" data-progress-filter="lifestyle" class="progress-filter-btn h-9 rounded-xl text-xs font-bold transition-all">Golf & Drinks</button>
+      <!-- Global Progress Controls: Category Filter + Global Timeframe (30D/60D/90D/All) + Expand/Collapse -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-3 space-y-2.5">
+        <!-- Row 1: Category Filter -->
+        <div class="grid grid-cols-3 gap-1 bg-slate-100 rounded-xl p-1">
+          <button type="button" data-progress-filter="all" class="progress-filter-btn h-8 rounded-lg text-xs font-bold transition-all">All</button>
+          <button type="button" data-progress-filter="fitness" class="progress-filter-btn h-8 rounded-lg text-xs font-bold transition-all">Fitness</button>
+          <button type="button" data-progress-filter="lifestyle" class="progress-filter-btn h-8 rounded-lg text-xs font-bold transition-all">Golf & Drinks</button>
+        </div>
+
+        <!-- Row 2: Global 30D / 60D / 90D / All Selector + Expand/Collapse All -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+          <div class="flex items-center gap-1 bg-slate-100 rounded-xl p-1">
+            <button type="button" data-progress-range="30d" class="progress-range-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all">30D</button>
+            <button type="button" data-progress-range="60d" class="progress-range-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all">60D</button>
+            <button type="button" data-progress-range="90d" class="progress-range-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all">90D</button>
+            <button type="button" data-progress-range="all" class="progress-range-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all">All</button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span id="progressRangeSubtitle" class="text-[11px] font-semibold text-slate-400 hidden sm:inline">Last 30 days</span>
+            <button id="expandAllProgressBtn" type="button" class="h-7 px-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[10px] font-bold active:scale-95 transition-all">Expand All</button>
+            <button id="collapseAllProgressBtn" type="button" class="h-7 px-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[10px] font-bold active:scale-95 transition-all">Collapse All</button>
+          </div>
+        </div>
       </div>
 
       <!-- LIFESTYLE ANALYTICS GROUP (GOLF + BUDDY DRINK DATA MODEL) -->
       <div id="progressLifestyleGroup" class="space-y-4">
 
-        <!-- Timeframe Selector Banner -->
-        <div class="flex items-center justify-between gap-2 px-0.5">
-          <div>
-            <h2 class="text-sm font-extrabold text-slate-900">Golf & Drinking Habits</h2>
-            <p id="lifeAnalyticsSubtitle" class="text-xs text-slate-500">Last 30 days</p>
-          </div>
-          <div class="flex items-center gap-1 bg-white border border-slate-200/80 rounded-xl p-1">
-            <button type="button" data-life-range="30d" class="life-range-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all">30D</button>
-            <button type="button" data-life-range="90d" class="life-range-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all">90D</button>
-            <button type="button" data-life-range="ytd" class="life-range-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all">YTD</button>
-            <button type="button" data-life-range="all" class="life-range-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all">All</button>
-          </div>
-        </div>
-
-        <!-- Golf Activity Summary Card -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-lg bg-forest-50 text-forest-700 flex items-center justify-center">
-                <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+        <!-- COLLAPSIBLE GROUP 1: Golf Sessions -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+          <button type="button" data-toggle-progress-group="golf" class="w-full px-4 py-3 min-h-[58px] flex items-center justify-between gap-2 text-left hover:bg-slate-50/70 transition-colors">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center shrink-0">
+                <i data-lucide="flag" class="w-4 h-4"></i>
               </div>
-              <h3 class="text-sm font-extrabold text-slate-900">Golf Sessions</h3>
-            </div>
-            <span id="statGolfTotalDays" class="text-xs font-bold text-forest-700 bg-forest-50 border border-forest-100 px-2.5 py-0.5 rounded-full tabular-nums">0 active days</span>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3">
-              <div id="statGolfFullRange" class="text-xl font-extrabold tabular-nums text-slate-900">0</div>
-              <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Full Range</div>
-            </div>
-            <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3">
-              <div id="statGolfRounds" class="text-xl font-extrabold tabular-nums text-forest-800">0</div>
-              <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Rounds Played</div>
-            </div>
-            <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3">
-              <div id="statGolfPutting" class="text-xl font-extrabold tabular-nums text-slate-900">0</div>
-              <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Putting</div>
-            </div>
-            <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3">
-              <div id="statGolfShortGame" class="text-xl font-extrabold tabular-nums text-slate-900">0</div>
-              <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Short Game</div>
-            </div>
-          </div>
-
-          <!-- Weekly Stacked Golf Activity Chart (Rounds vs. Practice Mix) -->
-          <div class="pt-1 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-slate-700">Weekly Activity Mix</span>
-              <span id="golfWeeklyMeta" class="text-[11px] font-semibold text-slate-400">Last 8 wks</span>
-            </div>
-            <div class="relative h-44 w-full">
-              <canvas id="golfWeeklyChartCanvas"></canvas>
-              <div id="golfWeeklyChartEmpty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center px-4 bg-slate-50/80 rounded-xl border border-dashed border-slate-200">
-                <i data-lucide="flag" class="w-6 h-6 text-slate-300 mb-1.5"></i>
-                <p class="text-xs font-bold text-slate-600">No golf sessions in this window</p>
-                <p class="text-[11px] text-slate-400 mt-0.5">Check off range, rounds, putting, or short game in the Life tab.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Drinking Habits Analytics Card (Modeled on Buddy Drink Data) -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <div class="w-7 h-7 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center">
-                <i data-lucide="wine" class="w-3.5 h-3.5"></i>
-              </div>
-              <div>
-                <h3 class="text-sm font-extrabold text-slate-900">Drinking Habits</h3>
-                <p id="statDrinkLoggedDaysMeta" class="text-[11px] text-slate-500">0 days logged</p>
-              </div>
-            </div>
-
-            <!-- By Day vs Weekly Trend View Toggle -->
-            <div class="flex items-center gap-1 bg-slate-100 rounded-xl p-1">
-              <button type="button" data-drink-view="weekday" class="drink-view-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all">By Day</button>
-              <button type="button" data-drink-view="weekly" class="drink-view-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all">Weekly</button>
-            </div>
-          </div>
-
-          <!-- 3 Drink KPIs: Total, Average / Day, Dry Days -->
-          <div class="grid grid-cols-3 gap-2">
-            <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3 text-center">
-              <div id="statDrinksTotal" class="text-xl sm:text-2xl font-extrabold tabular-nums text-slate-900">0</div>
-              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">Total Drinks</div>
-            </div>
-            <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3 text-center">
-              <div id="statDrinksAvg" class="text-xl sm:text-2xl font-extrabold tabular-nums text-slate-900">0.0</div>
-              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">Avg / Day</div>
-            </div>
-            <div class="bg-forest-50/70 rounded-xl border border-forest-100 p-3 text-center">
-              <div id="statDrinksDryPct" class="text-xl sm:text-2xl font-extrabold tabular-nums text-forest-800">—</div>
-              <div id="statDrinksDrySub" class="text-[10px] font-bold uppercase tracking-wider text-forest-700 mt-0.5">Dry Days</div>
-            </div>
-          </div>
-
-          <!-- Drink Chart Header + Dynamic Mode/Trend Controls -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <span id="drinksChartTitle" class="text-xs font-bold text-slate-700">By Day of Week (Sun–Sat)</span>
-                <span id="statDrinksPeakDay" class="block text-[11px] font-semibold text-slate-400"></span>
-              </div>
-              <!-- Avg vs Total Sub-Toggle (Visible in By Day view) -->
-              <div id="drinkWeekdayModeToggle" class="flex items-center gap-1 bg-slate-100 rounded-lg p-0.5 shrink-0">
-                <button type="button" data-drink-mode="avg" class="drink-mode-btn h-6 px-2 rounded-md text-[10px] font-bold transition-all">Avg/Day</button>
-                <button type="button" data-drink-mode="total" class="drink-mode-btn h-6 px-2 rounded-md text-[10px] font-bold transition-all">Total</button>
+                <h3 class="text-sm font-extrabold text-slate-900">Golf Sessions</h3>
+                <p id="golfGroupRangeSub" class="text-[11px] text-slate-500 truncate">Last 30 days</p>
               </div>
             </div>
-            <div class="relative h-48 w-full">
-              <canvas id="drinksWeekdayChartCanvas"></canvas>
-              <div id="drinksWeekdayChartEmpty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center px-4 bg-slate-50/80 rounded-xl border border-dashed border-slate-200">
-                <i data-lucide="bar-chart-3" class="w-6 h-6 text-slate-300 mb-1.5"></i>
-                <p class="text-xs font-bold text-slate-600">No drink entries logged in this range</p>
-                <p class="text-[11px] text-slate-400 mt-0.5">Log daily counts in the Life tab (including 0 for dry days).</p>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="statGolfTotalDays" class="text-[11px] font-bold text-forest-700 bg-forest-50 border border-forest-100 px-2.5 py-0.5 rounded-full tabular-nums">0 active days</span>
+              <i data-progress-chevron="golf" data-lucide="chevron-down" class="w-4 h-4 text-slate-400 accordion-chevron rotate-180"></i>
+            </div>
+          </button>
+
+          <div id="progBody-golf" class="px-4 pb-4 pt-3 border-t border-slate-100 space-y-3 accordion-body">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3">
+                <div id="statGolfFullRange" class="text-xl font-extrabold tabular-nums text-slate-900">0</div>
+                <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Full Range</div>
+              </div>
+              <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3">
+                <div id="statGolfRounds" class="text-xl font-extrabold tabular-nums text-forest-800">0</div>
+                <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Rounds Played</div>
+              </div>
+              <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3">
+                <div id="statGolfPutting" class="text-xl font-extrabold tabular-nums text-slate-900">0</div>
+                <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Putting</div>
+              </div>
+              <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3">
+                <div id="statGolfShortGame" class="text-xl font-extrabold tabular-nums text-slate-900">0</div>
+                <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Short Game</div>
+              </div>
+            </div>
+
+            <!-- Weekly Stacked Golf Activity Chart (Rounds vs. Practice Mix) -->
+            <div class="pt-1 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-700">Weekly Activity Mix</span>
+                <span id="golfWeeklyMeta" class="text-[11px] font-semibold text-slate-400">Last 5 wks</span>
+              </div>
+              <div class="relative h-44 w-full">
+                <canvas id="golfWeeklyChartCanvas"></canvas>
+                <div id="golfWeeklyChartEmpty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center px-4 bg-slate-50/80 rounded-xl border border-dashed border-slate-200">
+                  <i data-lucide="flag" class="w-6 h-6 text-slate-300 mb-1.5"></i>
+                  <p class="text-xs font-bold text-slate-600">No golf sessions in this window</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Check off range, rounds, putting, or short game in the Life tab.</p>
+                </div>
               </div>
             </div>
           </div>
+        </div>
 
-          <!-- Compact Sun–Sat Breakdown Row (Mirrors Buddy Drink Data) -->
-          <div id="drinksWeekdayGrid" class="grid grid-cols-7 gap-1 text-center"></div>
+        <!-- COLLAPSIBLE GROUP 2: Drinking Habits -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+          <button type="button" data-toggle-progress-group="drinks" class="w-full px-4 py-3 min-h-[58px] flex items-center justify-between gap-2 text-left hover:bg-slate-50/70 transition-colors">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+                <i data-lucide="wine" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <h3 class="text-sm font-extrabold text-slate-900">Drinking Habits</h3>
+                <p id="statDrinkLoggedDaysMeta" class="text-[11px] text-slate-500 truncate">0 days logged</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="drinksHeaderPill" class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full tabular-nums">0 total</span>
+              <i data-progress-chevron="drinks" data-lucide="chevron-down" class="w-4 h-4 text-slate-400 accordion-chevron rotate-180"></i>
+            </div>
+          </button>
+
+          <div id="progBody-drinks" class="px-4 pb-4 pt-3 border-t border-slate-100 space-y-4 accordion-body">
+            <!-- 3 Drink KPIs: Total, Average / Day, Dry Days -->
+            <div class="grid grid-cols-3 gap-2">
+              <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3 text-center">
+                <div id="statDrinksTotal" class="text-xl sm:text-2xl font-extrabold tabular-nums text-slate-900">0</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">Total Drinks</div>
+              </div>
+              <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3 text-center">
+                <div id="statDrinksAvg" class="text-xl sm:text-2xl font-extrabold tabular-nums text-slate-900">0.0</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">Avg / Day</div>
+              </div>
+              <div class="bg-forest-50/70 rounded-xl border border-forest-100 p-3 text-center">
+                <div id="statDrinksDryPct" class="text-xl sm:text-2xl font-extrabold tabular-nums text-forest-800">—</div>
+                <div id="statDrinksDrySub" class="text-[10px] font-bold uppercase tracking-wider text-forest-700 mt-0.5">Dry Days</div>
+              </div>
+            </div>
+
+            <!-- Drink Chart Controls + Chart -->
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span id="drinksChartTitle" class="text-xs font-bold text-slate-700">By Day of Week (Sun–Sat)</span>
+                  <span id="statDrinksPeakDay" class="block text-[11px] font-semibold text-slate-400"></span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <!-- By Day vs Weekly Trend View Toggle -->
+                  <div class="flex items-center gap-1 bg-slate-100 rounded-lg p-0.5">
+                    <button type="button" data-drink-view="weekday" class="drink-view-btn h-6 px-2 rounded-md text-[10px] font-bold transition-all">By Day</button>
+                    <button type="button" data-drink-view="weekly" class="drink-view-btn h-6 px-2 rounded-md text-[10px] font-bold transition-all">Weekly</button>
+                  </div>
+                  <!-- Avg vs Total Sub-Toggle (Visible in By Day view) -->
+                  <div id="drinkWeekdayModeToggle" class="flex items-center gap-1 bg-slate-100 rounded-lg p-0.5">
+                    <button type="button" data-drink-mode="avg" class="drink-mode-btn h-6 px-2 rounded-md text-[10px] font-bold transition-all">Avg</button>
+                    <button type="button" data-drink-mode="total" class="drink-mode-btn h-6 px-2 rounded-md text-[10px] font-bold transition-all">Total</button>
+                  </div>
+                </div>
+              </div>
+              <div class="relative h-48 w-full">
+                <canvas id="drinksWeekdayChartCanvas"></canvas>
+                <div id="drinksWeekdayChartEmpty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center px-4 bg-slate-50/80 rounded-xl border border-dashed border-slate-200">
+                  <i data-lucide="bar-chart-3" class="w-6 h-6 text-slate-300 mb-1.5"></i>
+                  <p class="text-xs font-bold text-slate-600">No drink entries logged in this range</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Log daily counts in the Life tab (including 0 for dry days).</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compact Sun–Sat Breakdown Row (Mirrors Buddy Drink Data) -->
+            <div id="drinksWeekdayGrid" class="grid grid-cols-7 gap-1 text-center"></div>
+          </div>
         </div>
       </div>
 
-      <!-- SHARED 8-WEEK CONSISTENCY & HEATMAP GRID (WORKOUTS | GOLF | DRINKS) -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 p-4 space-y-3">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-extrabold text-slate-900">8-Week Consistency Grid</h2>
-            <p id="consistencySubtitle" class="text-xs text-slate-500">Monday through Sunday workout streak tracker</p>
+      <!-- COLLAPSIBLE GROUP 3: CONSISTENCY & FULL-YEAR HEATMAP (WORKOUTS | GOLF | DRINKS) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+        <button type="button" data-toggle-progress-group="heatmap" class="w-full px-4 py-3 min-h-[58px] flex items-center justify-between gap-2 text-left hover:bg-slate-50/70 transition-colors">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+              <i data-lucide="calendar-days" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <h2 id="consistencyTitle" class="text-sm font-extrabold text-slate-900">Consistency & Heatmap</h2>
+              <p id="consistencySubtitle" class="text-[11px] text-slate-500 truncate">Monday through Sunday workout streak tracker</p>
+            </div>
           </div>
-          <span id="consistencyEightWeekCount" class="text-xs font-bold text-forest-700 tabular-nums shrink-0">0 sessions</span>
-        </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="consistencyEightWeekCount" class="text-[11px] font-bold text-forest-700 bg-forest-50 border border-forest-100 px-2.5 py-0.5 rounded-full tabular-nums">0 sessions</span>
+            <i data-progress-chevron="heatmap" data-lucide="chevron-down" class="w-4 h-4 text-slate-400 accordion-chevron rotate-180"></i>
+          </div>
+        </button>
 
-        <!-- 3-Way Layer Toggle -->
-        <div class="grid grid-cols-3 gap-1 bg-slate-100 rounded-xl p-1">
-          <button type="button" data-consistency-layer="workouts" class="consistency-layer-btn h-8 rounded-lg text-xs font-bold transition-all">Workouts</button>
-          <button type="button" data-consistency-layer="golf" class="consistency-layer-btn h-8 rounded-lg text-xs font-bold transition-all">Golf</button>
-          <button type="button" data-consistency-layer="drinks" class="consistency-layer-btn h-8 rounded-lg text-xs font-bold transition-all">Drinks</button>
-        </div>
+        <div id="progBody-heatmap" class="px-4 pb-4 pt-3 border-t border-slate-100 space-y-3 accordion-body">
+          <!-- Controls Row: 3-Way Layer Toggle + Range vs Full Year Switcher -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="grid grid-cols-3 gap-1 bg-slate-100 rounded-xl p-1 flex-1">
+              <button type="button" data-consistency-layer="workouts" class="consistency-layer-btn h-8 rounded-lg text-xs font-bold transition-all">Workouts</button>
+              <button type="button" data-consistency-layer="golf" class="consistency-layer-btn h-8 rounded-lg text-xs font-bold transition-all">Golf</button>
+              <button type="button" data-consistency-layer="drinks" class="consistency-layer-btn h-8 rounded-lg text-xs font-bold transition-all">Drinks</button>
+            </div>
 
-        <div class="overflow-x-auto pb-1">
-          <div id="consistencyGrid" class="min-w-[290px]"></div>
-        </div>
+            <div class="flex items-center justify-between sm:justify-end gap-2">
+              <div class="grid grid-cols-2 gap-1 bg-slate-100 rounded-xl p-1">
+                <button type="button" data-consistency-scope="range" class="consistency-scope-btn h-8 px-2.5 rounded-lg text-[11px] font-bold transition-all">Range</button>
+                <button type="button" data-consistency-scope="year" class="consistency-scope-btn h-8 px-2.5 rounded-lg text-[11px] font-bold transition-all">Full Year</button>
+              </div>
 
-        <!-- Compact Layer Legend -->
-        <div id="consistencyLegend" class="flex flex-wrap items-center justify-center gap-3 text-[10px] font-semibold text-slate-500"></div>
+              <!-- Year Stepper (Visible in Full Year mode) -->
+              <div id="heatmapYearControls" class="hidden flex items-center gap-1 bg-slate-100 rounded-xl p-1">
+                <button id="heatmapPrevYearBtn" type="button" class="w-7 h-7 rounded-lg hover:bg-white text-slate-600 flex items-center justify-center transition-colors" aria-label="Previous year">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <span id="heatmapYearLabel" class="text-xs font-extrabold tabular-nums text-slate-900 px-1.5">2027</span>
+                <button id="heatmapNextYearBtn" type="button" class="w-7 h-7 rounded-lg hover:bg-white text-slate-600 flex items-center justify-center transition-colors" aria-label="Next year">
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
 
-        <div id="consistencyTooltip" class="text-xs font-medium text-slate-500 bg-slate-50 rounded-xl px-3 py-2">
-          Tap any tile to view date & session details.
+          <div class="overflow-x-auto pb-1">
+            <div id="consistencyGrid" class="min-w-[290px]"></div>
+          </div>
+
+          <!-- Compact Layer Legend -->
+          <div id="consistencyLegend" class="flex flex-wrap items-center justify-center gap-3 text-[10px] font-semibold text-slate-500"></div>
+
+          <div id="consistencyTooltip" class="text-xs font-medium text-slate-500 bg-slate-50 rounded-xl px-3 py-2">
+            Tap any tile to view date & session details.
+          </div>
         </div>
       </div>
 
       <!-- FITNESS ANALYTICS GROUP -->
       <div id="progressFitnessGroup" class="space-y-4">
 
-      <!-- Weekly Consistency KPI Cards -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-slate-500">This Week</span>
-            <i data-lucide="target" class="w-4 h-4 text-forest-600"></i>
-          </div>
-          <div class="mt-2">
-            <div class="flex items-baseline gap-1">
-              <span id="statWeekCount" class="text-2xl font-extrabold tabular-nums text-slate-900">0</span>
-              <span class="text-xs font-bold text-slate-400">/ 4</span>
+        <!-- COLLAPSIBLE GROUP 4: Fitness Overview KPIs -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+          <button type="button" data-toggle-progress-group="fitnessKpis" class="w-full px-4 py-3 min-h-[58px] flex items-center justify-between gap-2 text-left hover:bg-slate-50/70 transition-colors">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center shrink-0">
+                <i data-lucide="activity" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <h2 class="text-sm font-extrabold text-slate-900">Fitness Overview</h2>
+                <p id="fitnessKpisRangeSub" class="text-[11px] text-slate-500 truncate">Last 30 days</p>
+              </div>
             </div>
-            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-2">
-              <div id="statWeekBar" class="h-full bg-forest-600 rounded-full transition-all duration-500" style="width: 0%;"></div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="fitnessKpisHeaderPill" class="text-[11px] font-bold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-full tabular-nums">0 logged</span>
+              <i data-progress-chevron="fitnessKpis" data-lucide="chevron-down" class="w-4 h-4 text-slate-400 accordion-chevron rotate-180"></i>
             </div>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-slate-500">Active Streak</span>
-            <i data-lucide="flame" class="w-4 h-4 text-amber-500"></i>
-          </div>
-          <div class="mt-2">
-            <div class="flex items-baseline gap-1">
-              <span id="statStreak" class="text-2xl font-extrabold tabular-nums text-slate-900">0</span>
-              <span class="text-xs font-bold text-slate-400">wks</span>
-            </div>
-            <p class="text-[11px] text-slate-400 mt-1">Consecutive weeks</p>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-slate-500">Total Workouts</span>
-            <i data-lucide="award" class="w-4 h-4 text-forest-600"></i>
-          </div>
-          <div class="mt-2">
-            <div class="flex items-baseline gap-1">
-              <span id="statTotalWorkouts" class="text-2xl font-extrabold tabular-nums text-slate-900">0</span>
-              <span class="text-xs font-bold text-slate-400">logged</span>
-            </div>
-            <p id="statAvgDuration" class="text-[11px] text-slate-400 mt-1">Avg: —</p>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-slate-500">Bodyweight</span>
-            <i data-lucide="scale" class="w-4 h-4 text-slate-500"></i>
-          </div>
-          <div class="mt-2">
-            <div class="flex items-baseline gap-1">
-              <span id="statLatestWeight" class="text-2xl font-extrabold tabular-nums text-slate-900">—</span>
-              <span class="text-xs font-bold text-slate-400">lbs</span>
-            </div>
-            <p id="statWeightDelta" class="text-[11px] font-bold text-slate-400 mt-1">No weigh-ins</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- COMPACT OXFIT & UNEEKOR BENCHMARKS CARD (DEC 2026 ASSESSMENT) -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <div class="flex items-center gap-2">
-              <h2 class="text-sm font-extrabold text-slate-900">OXFIT & Uneekor Benchmarks</h2>
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-forest-50 text-forest-800 border border-forest-100">Dec 2026</span>
-            </div>
-            <p class="text-xs text-slate-500 mt-0.5">Tap any current field to update your re-test numbers</p>
-          </div>
-          <button id="resetBenchmarksBtn" type="button" class="h-8 px-2.5 rounded-lg text-[11px] font-bold text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors shrink-0" title="Reset to Dec 2026 baselines">
-            Reset
           </button>
+
+          <div id="progBody-fitnessKpis" class="p-3.5 border-t border-slate-100 accordion-body">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-slate-500">This Week</span>
+                  <i data-lucide="target" class="w-4 h-4 text-forest-600"></i>
+                </div>
+                <div class="mt-2">
+                  <div class="flex items-baseline gap-1">
+                    <span id="statWeekCount" class="text-2xl font-extrabold tabular-nums text-slate-900">0</span>
+                    <span class="text-xs font-bold text-slate-400">/ 4</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden mt-2">
+                    <div id="statWeekBar" class="h-full bg-forest-600 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-slate-500">Active Streak</span>
+                  <i data-lucide="flame" class="w-4 h-4 text-amber-500"></i>
+                </div>
+                <div class="mt-2">
+                  <div class="flex items-baseline gap-1">
+                    <span id="statStreak" class="text-2xl font-extrabold tabular-nums text-slate-900">0</span>
+                    <span class="text-xs font-bold text-slate-400">wks</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 mt-1">Consecutive weeks</p>
+                </div>
+              </div>
+
+              <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span id="statWorkoutsWindowLabel" class="text-[11px] font-bold text-slate-500">Workouts (30D)</span>
+                  <i data-lucide="award" class="w-4 h-4 text-forest-600"></i>
+                </div>
+                <div class="mt-2">
+                  <div class="flex items-baseline gap-1">
+                    <span id="statTotalWorkouts" class="text-2xl font-extrabold tabular-nums text-slate-900">0</span>
+                    <span class="text-xs font-bold text-slate-400">logged</span>
+                  </div>
+                  <p id="statAvgDuration" class="text-[11px] text-slate-400 mt-1">Avg: —</p>
+                </div>
+              </div>
+
+              <div class="bg-slate-50 rounded-xl border border-slate-200/70 p-3 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-slate-500">Bodyweight</span>
+                  <i data-lucide="scale" class="w-4 h-4 text-slate-500"></i>
+                </div>
+                <div class="mt-2">
+                  <div class="flex items-baseline gap-1">
+                    <span id="statLatestWeight" class="text-2xl font-extrabold tabular-nums text-slate-900">—</span>
+                    <span class="text-xs font-bold text-slate-400">lbs</span>
+                  </div>
+                  <p id="statWeightDelta" class="text-[11px] font-bold text-slate-400 mt-1">No weigh-ins</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div id="benchmarksGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-      </div>
+        <!-- COLLAPSIBLE GROUP 5: OXFIT & UNEEKOR BENCHMARKS CARD -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+          <button type="button" data-toggle-progress-group="benchmarks" class="w-full px-4 py-3 min-h-[58px] flex items-center justify-between gap-2 text-left hover:bg-slate-50/70 transition-colors">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center shrink-0">
+                <i data-lucide="crosshair" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <h2 class="text-sm font-extrabold text-slate-900 truncate">OXFIT & Uneekor Benchmarks</h2>
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-forest-50 text-forest-800 border border-forest-100 shrink-0">Dec 2026</span>
+                </div>
+                <p class="text-[11px] text-slate-500 truncate">Editable assessment re-test metrics</p>
+              </div>
+            </div>
+            <i data-progress-chevron="benchmarks" data-lucide="chevron-down" class="w-4 h-4 text-slate-400 accordion-chevron rotate-180 shrink-0"></i>
+          </button>
 
-      <!-- Quick Daily Weigh-In & Steps Log Bar -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 p-4 space-y-3">
-        <div>
-          <h2 class="text-sm font-extrabold text-slate-900">Daily Weigh-In & Steps Log</h2>
-          <p class="text-xs text-slate-500">Target 8,000–10,000 daily steps & steady ~1 lb/week fat loss</p>
+          <div id="progBody-benchmarks" class="px-4 pb-4 pt-3 border-t border-slate-100 space-y-3 accordion-body">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs text-slate-500">Tap any current field to update your re-test numbers</p>
+              <button id="resetBenchmarksBtn" type="button" class="h-8 px-2.5 rounded-lg text-[11px] font-bold text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors shrink-0" title="Reset to Dec 2026 baselines">
+                Reset
+              </button>
+            </div>
+            <div id="benchmarksGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
         </div>
 
-        <form id="quickWeighInStepsForm" class="grid grid-cols-2 sm:grid-cols-12 gap-2.5 items-end">
-          <div class="col-span-1 sm:col-span-3">
-            <label for="bwDateInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Date</label>
-            <input id="bwDateInput" type="date" required class="w-full h-11 px-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:border-forest-600" />
-          </div>
-          <div class="col-span-1 sm:col-span-3">
-            <label for="bwWeightInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Weight (lbs)</label>
-            <input id="bwWeightInput" type="number" step="0.1" min="80" max="450" inputmode="decimal" required placeholder="196.4" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold tabular-nums text-slate-800 focus:outline-none focus:border-forest-600" />
-          </div>
-          <div class="col-span-1 sm:col-span-3">
-            <label for="bwStepsInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Daily Steps</label>
-            <input id="bwStepsInput" type="number" step="100" min="0" max="100000" inputmode="numeric" placeholder="9500" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold tabular-nums text-slate-800 focus:outline-none focus:border-forest-600" />
-          </div>
-          <div class="col-span-1 sm:col-span-3">
-            <label for="bwNotesInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Notes</label>
-            <input id="bwNotesInput" type="text" placeholder="Morning / stroller walk" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-forest-600" />
-          </div>
-          <div class="col-span-2 sm:col-span-12">
-            <button type="submit" class="w-full h-11 rounded-xl bg-forest-700 hover:bg-forest-800 active:scale-[0.99] text-white text-sm font-bold flex items-center justify-center gap-2 transition-all">
-              <i data-lucide="plus-circle" class="w-4 h-4"></i>
-              <span>Log & Sync Weigh-In</span>
-            </button>
-          </div>
-        </form>
-      </div>
+        <!-- COLLAPSIBLE GROUP 6: Daily Weigh-In & Steps Log -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+          <button type="button" data-toggle-progress-group="weighInForm" class="w-full px-4 py-3 min-h-[58px] flex items-center justify-between gap-2 text-left hover:bg-slate-50/70 transition-colors">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                <i data-lucide="scale" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <h2 class="text-sm font-extrabold text-slate-900">Daily Weigh-In & Steps Log</h2>
+                <p class="text-[11px] text-slate-500 truncate">Target 8,000–10,000 steps & ~1 lb/wk fat loss</p>
+              </div>
+            </div>
+            <i data-progress-chevron="weighInForm" data-lucide="chevron-down" class="w-4 h-4 text-slate-400 accordion-chevron rotate-180 shrink-0"></i>
+          </button>
 
-      <!-- Strength Progression Chart -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 p-4 space-y-3.5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div>
-            <h2 class="text-sm font-extrabold text-slate-900">Strength Progression</h2>
-            <p class="text-xs text-slate-500">Max Working Weight & Est. 1RM (Epley formula)</p>
+          <div id="progBody-weighInForm" class="px-4 pb-4 pt-3 border-t border-slate-100 accordion-body">
+            <form id="quickWeighInStepsForm" class="grid grid-cols-2 sm:grid-cols-12 gap-2.5 items-end">
+              <div class="col-span-1 sm:col-span-3">
+                <label for="bwDateInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Date</label>
+                <input id="bwDateInput" type="date" required class="w-full h-11 px-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:border-forest-600" />
+              </div>
+              <div class="col-span-1 sm:col-span-3">
+                <label for="bwWeightInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Weight (lbs)</label>
+                <input id="bwWeightInput" type="number" step="0.1" min="80" max="450" inputmode="decimal" required placeholder="196.4" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold tabular-nums text-slate-800 focus:outline-none focus:border-forest-600" />
+              </div>
+              <div class="col-span-1 sm:col-span-3">
+                <label for="bwStepsInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Daily Steps</label>
+                <input id="bwStepsInput" type="number" step="100" min="0" max="100000" inputmode="numeric" placeholder="9500" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold tabular-nums text-slate-800 focus:outline-none focus:border-forest-600" />
+              </div>
+              <div class="col-span-1 sm:col-span-3">
+                <label for="bwNotesInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Notes</label>
+                <input id="bwNotesInput" type="text" placeholder="Morning / stroller walk" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-forest-600" />
+              </div>
+              <div class="col-span-2 sm:col-span-12">
+                <button type="submit" class="w-full h-11 rounded-xl bg-forest-700 hover:bg-forest-800 active:scale-[0.99] text-white text-sm font-bold flex items-center justify-center gap-2 transition-all">
+                  <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                  <span>Log & Sync Weigh-In</span>
+                </button>
+              </div>
+            </form>
           </div>
-          <select id="liftChartSelector" class="h-11 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:border-forest-600"></select>
         </div>
 
-        <div class="relative h-64 w-full">
-          <canvas id="strengthChartCanvas"></canvas>
-          <div id="strengthChartEmpty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center px-4 bg-slate-50/80 rounded-xl border border-dashed border-slate-200">
-            <i data-lucide="line-chart" class="w-7 h-7 text-slate-300 mb-2"></i>
-            <p class="text-sm font-bold text-slate-600">No sets logged for this lift yet</p>
-            <p class="text-xs text-slate-400 mt-0.5">Log a workout or load 6-week sample data below to preview.</p>
-          </div>
-        </div>
-      </div>
+        <!-- COLLAPSIBLE GROUP 7: Strength Progression Chart -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+          <button type="button" data-toggle-progress-group="strengthChart" class="w-full px-4 py-3 min-h-[58px] flex items-center justify-between gap-2 text-left hover:bg-slate-50/70 transition-colors">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center shrink-0">
+                <i data-lucide="trending-up" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <h2 class="text-sm font-extrabold text-slate-900">Strength Progression</h2>
+                <p id="strengthChartRangeSub" class="text-[11px] text-slate-500 truncate">Max Working Weight & Est. 1RM</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="strengthHeaderPill" class="text-[11px] font-bold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-full tabular-nums">—</span>
+              <i data-progress-chevron="strengthChart" data-lucide="chevron-down" class="w-4 h-4 text-slate-400 accordion-chevron rotate-180"></i>
+            </div>
+          </button>
 
-      <!-- Bodyweight Trend Chart -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 p-4 space-y-3.5">
-        <div>
-          <h2 class="text-sm font-extrabold text-slate-900">Bodyweight Trend</h2>
-          <p class="text-xs text-slate-500">Weight trajectory over time (lbs)</p>
-        </div>
-        <div class="relative h-56 w-full">
-          <canvas id="bodyweightChartCanvas"></canvas>
-          <div id="bodyweightChartEmpty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center px-4 bg-slate-50/80 rounded-xl border border-dashed border-slate-200">
-            <i data-lucide="scale" class="w-7 h-7 text-slate-300 mb-2"></i>
-            <p class="text-sm font-bold text-slate-600">No weigh-ins logged yet</p>
-            <p class="text-xs text-slate-400 mt-0.5">Use the Daily Weigh-In bar above to start your trend line.</p>
+          <div id="progBody-strengthChart" class="px-4 pb-4 pt-3 border-t border-slate-100 space-y-3.5 accordion-body">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <p class="text-xs text-slate-500">Epley Est. 1RM vs. Max Working Weight</p>
+              <select id="liftChartSelector" class="h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 focus:outline-none focus:border-forest-600"></select>
+            </div>
+
+            <div class="relative h-64 w-full">
+              <canvas id="strengthChartCanvas"></canvas>
+              <div id="strengthChartEmpty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center px-4 bg-slate-50/80 rounded-xl border border-dashed border-slate-200">
+                <i data-lucide="line-chart" class="w-7 h-7 text-slate-300 mb-2"></i>
+                <p class="text-sm font-bold text-slate-600">No sets logged in this window</p>
+                <p class="text-xs text-slate-400 mt-0.5">Try expanding the timeframe or load sample data below.</p>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+
+        <!-- COLLAPSIBLE GROUP 8: Bodyweight Trend Chart -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+          <button type="button" data-toggle-progress-group="bodyweightChart" class="w-full px-4 py-3 min-h-[58px] flex items-center justify-between gap-2 text-left hover:bg-slate-50/70 transition-colors">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center shrink-0">
+                <i data-lucide="line-chart" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <h2 class="text-sm font-extrabold text-slate-900">Bodyweight Trend</h2>
+                <p id="bodyweightChartRangeSub" class="text-[11px] text-slate-500 truncate">Weight trajectory over time (lbs)</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="bodyweightHeaderPill" class="text-[11px] font-bold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-full tabular-nums">—</span>
+              <i data-progress-chevron="bodyweightChart" data-lucide="chevron-down" class="w-4 h-4 text-slate-400 accordion-chevron rotate-180"></i>
+            </div>
+          </button>
+
+          <div id="progBody-bodyweightChart" class="px-4 pb-4 pt-3 border-t border-slate-100 accordion-body">
+            <div class="relative h-56 w-full">
+              <canvas id="bodyweightChartCanvas"></canvas>
+              <div id="bodyweightChartEmpty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center px-4 bg-slate-50/80 rounded-xl border border-dashed border-slate-200">
+                <i data-lucide="scale" class="w-7 h-7 text-slate-300 mb-2"></i>
+                <p class="text-sm font-bold text-slate-600">No weigh-ins in this window</p>
+                <p class="text-xs text-slate-400 mt-0.5">Use the Daily Weigh-In log above or widen the timeframe.</p>
+              </div>
+            </div>
+          </div>
+        </div>
 
       </div>
 
@@ -804,7 +923,7 @@
         </div>
         <div class="flex items-center gap-2">
           <button id="seedDemoBtn" type="button" class="h-10 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors">
-            Load 6-Week Sample Data
+            Load Sample Data
           </button>
           <button id="clearDemoBtn" type="button" class="hidden h-10 px-3.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold transition-colors">
             Clear Sample Data
@@ -1594,10 +1713,22 @@ function doPost(e) {
       lifeSelectedDate: '',
       lifeDraft: null,
       progressSectionFilter: 'all', // 'all' | 'fitness' | 'lifestyle'
-      lifeAnalyticsRange: '30d', // '30d' | '90d' | 'ytd' | 'all'
+      progressRange: '30d', // '30d' | '60d' | '90d' | 'all' (global across Progress tab)
       drinkChartView: 'weekday', // 'weekday' | 'weekly'
       drinkChartMode: 'avg', // 'avg' | 'total'
       consistencyLayer: 'workouts', // 'workouts' | 'golf' | 'drinks'
+      consistencyScope: 'range', // 'range' | 'year'
+      heatmapYear: new Date().getFullYear(),
+      progressExpanded: {
+        golf: true,
+        drinks: true,
+        heatmap: true,
+        fitnessKpis: true,
+        benchmarks: true,
+        weighInForm: true,
+        strengthChart: true,
+        bodyweightChart: true,
+      },
 
       // Expandable log sections
       timerDrawerOpen: false,
@@ -3680,7 +3811,11 @@ function doPost(e) {
           ? 'text-slate-300'
           : d.drinks === 0
             ? 'text-forest-700'
-            : 'text-amber-700';
+            : d.drinks <= 3
+              ? 'text-amber-700'
+              : d.drinks <= 5
+                ? 'text-orange-600'
+                : 'text-rose-600';
 
         return `
           <button type="button" data-life-quick-date="${d.iso}" class="py-2 px-1 rounded-xl border text-center flex flex-col items-center justify-center gap-1 transition-all active:scale-95 ${
@@ -3763,9 +3898,15 @@ function doPost(e) {
       } else if (drinks === 0) {
         drinksBadge.textContent = 'Dry Day (0)';
         drinksBadge.className = 'text-[11px] font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-forest-100 text-forest-800 shrink-0';
-      } else {
+      } else if (drinks <= 3) {
         drinksBadge.textContent = `${drinks} Drink${drinks === 1 ? '' : 's'}`;
         drinksBadge.className = 'text-[11px] font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0';
+      } else if (drinks <= 5) {
+        drinksBadge.textContent = `${drinks} Drinks`;
+        drinksBadge.className = 'text-[11px] font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-800 shrink-0';
+      } else {
+        drinksBadge.textContent = `${drinks} Drinks (5+)`;
+        drinksBadge.className = 'text-[11px] font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 shrink-0';
       }
 
       document.getElementById('lifeDrinkCountValue').textContent = drinks === null ? '—' : String(drinks);
@@ -3777,7 +3918,9 @@ function doPost(e) {
         const isActive = drinks === val;
         const activeStyle = val === 0
           ? 'bg-forest-700 border-forest-700 text-white shadow-xs'
-          : 'bg-amber-600 border-amber-600 text-white shadow-xs';
+          : val <= 3
+            ? 'bg-amber-500 border-amber-500 text-white shadow-xs'
+            : 'bg-orange-500 border-orange-500 text-white shadow-xs';
         return `
           <button type="button" data-life-drink-pill="${val}" class="h-11 rounded-xl border text-sm font-extrabold tabular-nums transition-all active:scale-95 ${
             isActive ? activeStyle : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
@@ -3836,6 +3979,45 @@ function doPost(e) {
     // =========================================================================
     // 11. TAB 2 RENDERING: PROGRESS, BENCHMARKS, CONSISTENCY GRID & CHARTS
     // =========================================================================
+    const PROGRESS_RANGE_LABELS = {
+      '30d': { short: '30D', full: 'Last 30 days' },
+      '60d': { short: '60D', full: 'Last 60 days' },
+      '90d': { short: '90D', full: 'Last 90 days' },
+      'all': { short: 'All', full: 'All logged time' },
+    };
+
+    function getProgressCutoffISO() {
+      const todayISO = getTodayISO();
+      if (state.progressRange === '30d') return shiftISO(todayISO, -29);
+      if (state.progressRange === '60d') return shiftISO(todayISO, -59);
+      if (state.progressRange === '90d') return shiftISO(todayISO, -89);
+      return '1970-01-01';
+    }
+
+    function filterByProgressRange(list) {
+      if (state.progressRange === 'all') return [...(list || [])];
+      const todayISO = getTodayISO();
+      const cutoffISO = getProgressCutoffISO();
+      return (list || []).filter(item => item.date >= cutoffISO && item.date <= todayISO);
+    }
+
+    // 4-tier drink rating scale: 0 (Dry), 1–3, 4–5, 5+ (6 or more)
+    function getDrinkHeatmapClasses(dr) {
+      if (dr === 0) return 'bg-forest-600 text-white hover:bg-forest-700';
+      if (dr <= 3) return 'bg-amber-200 border border-amber-300 text-amber-950 hover:bg-amber-300';
+      if (dr <= 5) return 'bg-orange-500 text-white hover:bg-orange-600';
+      return 'bg-rose-600 text-white hover:bg-rose-700';
+    }
+
+    function applyProgressAccordionsUI() {
+      Object.entries(state.progressExpanded).forEach(([key, isOpen]) => {
+        const body = document.getElementById(`progBody-${key}`);
+        const chev = document.querySelector(`[data-progress-chevron="${key}"]`);
+        if (body) body.classList.toggle('hidden', !isOpen);
+        if (chev) chev.classList.toggle('rotate-180', isOpen);
+      });
+    }
+
     function renderBenchmarksCard() {
       const grid = document.getElementById('benchmarksGrid');
       if (!grid) return;
@@ -3902,19 +4084,20 @@ function doPost(e) {
         cursor.setDate(cursor.getDate() - 7);
       }
 
-      const timed = state.workouts.filter(w => w.durationSeconds >= 60);
+      const rangedWorkouts = filterByProgressRange(state.workouts);
+      const timed = rangedWorkouts.filter(w => w.durationSeconds >= 60);
       const avgDuration = timed.length
         ? Math.round(timed.reduce((sum, w) => sum + w.durationSeconds, 0) / timed.length)
         : 0;
 
-      const sortedBW = [...state.weighins].sort((a, b) => a.date.localeCompare(b.date));
+      const sortedBW = filterByProgressRange(state.weighins).sort((a, b) => a.date.localeCompare(b.date));
       const latestBW = sortedBW.length ? sortedBW[sortedBW.length - 1] : null;
       const firstBW = sortedBW.length ? sortedBW[0] : null;
       const deltaBW = latestBW && firstBW && sortedBW.length > 1
         ? Number((latestBW.weight - firstBW.weight).toFixed(1))
         : null;
 
-      return { workoutsThisWeek, streak, totalWorkouts: state.workouts.length, avgDuration, latestBW, deltaBW };
+      return { workoutsThisWeek, streak, totalWorkouts: rangedWorkouts.length, avgDuration, latestBW, deltaBW };
     }
 
     function renderConsistencyGrid() {
@@ -3923,14 +4106,26 @@ function doPost(e) {
       const todayISO = toISO(today);
       const thisMonday = getStartOfWeekMonday(today);
       const layer = state.consistencyLayer || 'workouts';
+      const scope = state.consistencyScope || 'range';
 
-      // Update layer toggle pill styling
+      // Update layer & scope toggle pill styling
       document.querySelectorAll('.consistency-layer-btn').forEach(btn => {
         const active = btn.dataset.consistencyLayer === layer;
         btn.className = `consistency-layer-btn h-8 rounded-lg text-xs font-bold transition-all ${
           active ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
         }`;
       });
+
+      document.querySelectorAll('.consistency-scope-btn').forEach(btn => {
+        const active = btn.dataset.consistencyScope === scope;
+        btn.className = `consistency-scope-btn h-8 px-2.5 rounded-lg text-[11px] font-bold transition-all ${
+          active ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+        }`;
+      });
+
+      const yearControls = document.getElementById('heatmapYearControls');
+      yearControls.classList.toggle('hidden', scope !== 'year');
+      document.getElementById('heatmapYearLabel').textContent = String(state.heatmapYear);
 
       const workoutsByDate = new Map();
       state.workouts.forEach(w => {
@@ -3943,15 +4138,190 @@ function doPost(e) {
         lifeByDate.set(l.date, l);
       });
 
-      const weeks = [];
-      let workoutSessions8Wk = 0;
-      let golfActiveDays8Wk = 0;
-      let golfRounds8Wk = 0;
-      let drinkTotal8Wk = 0;
-      let drinkLogged8Wk = 0;
-      let drinkDry8Wk = 0;
+      const titleEl = document.getElementById('consistencyTitle');
+      const subtitleEl = document.getElementById('consistencySubtitle');
+      const countEl = document.getElementById('consistencyEightWeekCount');
+      const legendEl = document.getElementById('consistencyLegend');
 
-      for (let wOff = 7; wOff >= 0; wOff--) {
+      if (layer === 'workouts') {
+        legendEl.innerHTML = `
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-forest-600"></span>Workout (D1–D4)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-200"></span>Rest</span>
+        `;
+      } else if (layer === 'golf') {
+        legendEl.innerHTML = `
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-forest-700"></span>Round Played</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-forest-100 border border-forest-300"></span>Practice Only</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-200"></span>None</span>
+        `;
+      } else {
+        legendEl.innerHTML = `
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-forest-600"></span>0 (Dry)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-200 border border-amber-300"></span>1–3</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-orange-500"></span>4–5</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-600"></span>5+</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-200"></span>Unlogged</span>
+        `;
+      }
+
+      const buildDayCellData = (iso, isCompact) => {
+        const wLogged = workoutsByDate.get(iso) || [];
+        const lEntry = lifeByDate.get(iso) || null;
+        const isFuture = iso > todayISO;
+        let tileClasses = isFuture
+          ? 'bg-slate-50 border border-dashed border-slate-200 text-slate-300'
+          : 'bg-slate-100 hover:bg-slate-200 text-slate-400';
+        let tileText = '';
+        let info = '';
+
+        if (layer === 'workouts') {
+          if (wLogged.length > 0) {
+            tileClasses = 'bg-forest-600 text-white hover:bg-forest-700';
+            tileText = isCompact ? String(wLogged[0].dayId) : 'D' + wLogged[0].dayId;
+            info = `${formatDisplayDate(iso)} — ${wLogged.map(x => x.dayCode || 'Day ' + x.dayId).join(', ')}`;
+          } else {
+            info = `${formatDisplayDate(iso)} — Rest / Active Recovery`;
+          }
+        } else if (layer === 'golf') {
+          const g = lEntry?.golf || {};
+          const activeActs = GOLF_ACTIVITIES.filter(a => g[a.key]);
+          if (activeActs.length > 0) {
+            if (g.roundPlayed) {
+              tileClasses = 'bg-forest-700 text-white hover:bg-forest-800';
+              tileText = isCompact ? 'R' : (activeActs.length > 1 ? 'R+' : 'R');
+            } else {
+              tileClasses = 'bg-forest-100 border border-forest-300 text-forest-900 hover:bg-forest-200';
+              tileText = activeActs.length === 1 ? activeActs[0].short.slice(0, 1) : String(activeActs.length);
+            }
+            info = `${formatDisplayDate(iso)} — ${activeActs.map(a => a.label).join(', ')}`;
+          } else {
+            info = `${formatDisplayDate(iso)} — No golf logged`;
+          }
+        } else {
+          const hasDrinks = lEntry && lEntry.drinks !== null && lEntry.drinks !== undefined && lEntry.drinks !== '';
+          if (hasDrinks) {
+            const dr = Number(lEntry.drinks) || 0;
+            tileText = String(dr);
+            tileClasses = getDrinkHeatmapClasses(dr);
+            info = dr === 0
+              ? `${formatDisplayDate(iso)} — 0 drinks (Dry day)`
+              : `${formatDisplayDate(iso)} — ${dr} drink${dr === 1 ? '' : 's'}${lEntry.notes ? ' (' + lEntry.notes + ')' : ''}`;
+          } else {
+            info = `${formatDisplayDate(iso)} — Drinks not logged`;
+          }
+        }
+
+        return { tileClasses, tileText, info, wLogged, lEntry };
+      };
+
+      // ==================== FULL YEAR (ALL 12 MONTHS) VIEW ====================
+      if (scope === 'year') {
+        const yr = state.heatmapYear;
+        const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const headers = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+
+        let yrWorkouts = 0;
+        let yrGolfDays = 0;
+        let yrGolfRounds = 0;
+        let yrDrinkTotal = 0;
+        let yrDrinkLogged = 0;
+        let yrDrinkDry = 0;
+
+        const monthCardsHtml = monthNames.map((mName, mIdx) => {
+          const daysInMonth = new Date(yr, mIdx + 1, 0).getDate();
+          const firstDayDow = new Date(yr, mIdx, 1).getDay(); // 0=Sun..6=Sat
+          const leadingBlanks = firstDayDow === 0 ? 6 : firstDayDow - 1; // Monday-start offset
+
+          let mWorkouts = 0;
+          let mGolfDays = 0;
+          let mDrinks = 0;
+          let mDrinkLogged = 0;
+          let cellsHtml = '';
+
+          for (let b = 0; b < leadingBlanks; b++) {
+            cellsHtml += `<div class="h-5"></div>`;
+          }
+
+          for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+            const iso = `${yr}-${String(mIdx + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+            const cell = buildDayCellData(iso, true);
+            const isToday = iso === todayISO;
+
+            if (cell.wLogged.length) { mWorkouts += cell.wLogged.length; yrWorkouts += cell.wLogged.length; }
+            if (cell.lEntry) {
+              const g = cell.lEntry.golf || {};
+              if (g.fullRange || g.roundPlayed || g.putting || g.shortGame) { mGolfDays++; yrGolfDays++; }
+              if (g.roundPlayed) yrGolfRounds++;
+              if (cell.lEntry.drinks !== null && cell.lEntry.drinks !== undefined && cell.lEntry.drinks !== '') {
+                const dr = Number(cell.lEntry.drinks) || 0;
+                mDrinks += dr;
+                mDrinkLogged++;
+                yrDrinkTotal += dr;
+                yrDrinkLogged++;
+                if (dr === 0) yrDrinkDry++;
+              }
+            }
+
+            cellsHtml += `
+              <button type="button" data-cal-info="${escapeHtml(cell.info)}" class="h-5 w-full rounded-[4px] text-[9px] font-extrabold flex items-center justify-center transition-all active:scale-95 ${cell.tileClasses} ${isToday ? 'ring-1 ring-slate-900 ring-offset-1' : ''}">
+                ${cell.tileText}
+              </button>
+            `;
+          }
+
+          let mStatText = '';
+          if (layer === 'workouts') mStatText = mWorkouts > 0 ? `${mWorkouts}` : '—';
+          else if (layer === 'golf') mStatText = mGolfDays > 0 ? `${mGolfDays}d` : '—';
+          else mStatText = mDrinkLogged > 0 ? `${mDrinks}` : '—';
+
+          return `
+            <div class="rounded-xl border border-slate-200/80 bg-slate-50/50 p-2 space-y-1.5">
+              <div class="flex items-center justify-between px-0.5">
+                <span class="text-[11px] font-extrabold text-slate-800">${mName}</span>
+                <span class="text-[10px] font-bold tabular-nums text-slate-400">${mStatText}</span>
+              </div>
+              <div class="grid grid-cols-7 gap-0.5 text-center">
+                ${headers.map(h => `<div class="text-[8px] font-bold text-slate-400">${h}</div>`).join('')}
+                ${cellsHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        titleEl.textContent = `${yr} Full-Year Heatmap`;
+        if (layer === 'workouts') {
+          subtitleEl.textContent = `All 12 months of ${yr} workout sessions`;
+          countEl.textContent = `${yrWorkouts} session${yrWorkouts === 1 ? '' : 's'} in ${yr}`;
+        } else if (layer === 'golf') {
+          subtitleEl.textContent = `All 12 months of ${yr} golf activity`;
+          countEl.textContent = `${yrGolfDays} golf d (${yrGolfRounds} rd${yrGolfRounds === 1 ? '' : 's'})`;
+        } else {
+          subtitleEl.textContent = `All 12 months of ${yr} drinks (0 / 1–3 / 4–5 / 5+)`;
+          const dryPct = yrDrinkLogged > 0 ? Math.round((yrDrinkDry / yrDrinkLogged) * 100) : 0;
+          countEl.textContent = yrDrinkLogged > 0 ? `${yrDrinkTotal} drinks • ${dryPct}% dry` : `No logs in ${yr}`;
+        }
+
+        grid.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${monthCardsHtml}</div>`;
+        grid.querySelectorAll('[data-cal-info]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.getElementById('consistencyTooltip').textContent = btn.dataset.calInfo;
+          });
+        });
+        return;
+      }
+
+      // ==================== RANGE (WEEKLY GRID) VIEW ====================
+      const weeksCount = state.progressRange === '30d' ? 5 : state.progressRange === '60d' ? 9 : state.progressRange === '90d' ? 13 : 12;
+      const rangeLabel = PROGRESS_RANGE_LABELS[state.progressRange]?.short || '30D';
+      const weeks = [];
+      let workoutSessionsWin = 0;
+      let golfActiveDaysWin = 0;
+      let golfRoundsWin = 0;
+      let drinkTotalWin = 0;
+      let drinkLoggedWin = 0;
+      let drinkDryWin = 0;
+
+      for (let wOff = weeksCount - 1; wOff >= 0; wOff--) {
         const wkStart = new Date(thisMonday);
         wkStart.setDate(thisMonday.getDate() - wOff * 7);
         const days = [];
@@ -3959,56 +4329,35 @@ function doPost(e) {
           const dt = new Date(wkStart);
           dt.setDate(wkStart.getDate() + d);
           const iso = toISO(dt);
-          const wLogged = workoutsByDate.get(iso) || [];
-          const lEntry = lifeByDate.get(iso) || null;
-          if (wLogged.length) workoutSessions8Wk += wLogged.length;
-
-          if (lEntry) {
-            const g = lEntry.golf || {};
-            if (g.fullRange || g.roundPlayed || g.putting || g.shortGame) golfActiveDays8Wk++;
-            if (g.roundPlayed) golfRounds8Wk++;
-            if (lEntry.drinks !== null && lEntry.drinks !== undefined && lEntry.drinks !== '') {
-              const dr = Number(lEntry.drinks) || 0;
-              drinkTotal8Wk += dr;
-              drinkLogged8Wk++;
-              if (dr === 0) drinkDry8Wk++;
+          const cell = buildDayCellData(iso, false);
+          if (cell.wLogged.length) workoutSessionsWin += cell.wLogged.length;
+          if (cell.lEntry) {
+            const g = cell.lEntry.golf || {};
+            if (g.fullRange || g.roundPlayed || g.putting || g.shortGame) golfActiveDaysWin++;
+            if (g.roundPlayed) golfRoundsWin++;
+            if (cell.lEntry.drinks !== null && cell.lEntry.drinks !== undefined && cell.lEntry.drinks !== '') {
+              const dr = Number(cell.lEntry.drinks) || 0;
+              drinkTotalWin += dr;
+              drinkLoggedWin++;
+              if (dr === 0) drinkDryWin++;
             }
           }
-
-          days.push({ iso, wLogged, lEntry, isToday: iso === todayISO, isFuture: iso > todayISO });
+          days.push({ iso, cell, isToday: iso === todayISO });
         }
         weeks.push({ label: formatShortDate(toISO(wkStart)), days });
       }
 
-      const subtitleEl = document.getElementById('consistencySubtitle');
-      const countEl = document.getElementById('consistencyEightWeekCount');
-      const legendEl = document.getElementById('consistencyLegend');
-
+      titleEl.textContent = `Consistency Grid (${weeksCount} Wks)`;
       if (layer === 'workouts') {
-        subtitleEl.textContent = 'Monday through Sunday workout streak tracker';
-        countEl.textContent = `${workoutSessions8Wk} session${workoutSessions8Wk === 1 ? '' : 's'} in 8 wks`;
-        legendEl.innerHTML = `
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-forest-600"></span>Workout (D1–D4)</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-200"></span>Rest</span>
-        `;
+        subtitleEl.textContent = `Monday–Sunday workouts (${rangeLabel})`;
+        countEl.textContent = `${workoutSessionsWin} session${workoutSessionsWin === 1 ? '' : 's'}`;
       } else if (layer === 'golf') {
-        subtitleEl.textContent = 'Rounds & practice touches over the last 8 weeks';
-        countEl.textContent = `${golfActiveDays8Wk} golf day${golfActiveDays8Wk === 1 ? '' : 's'} (${golfRounds8Wk} rd${golfRounds8Wk === 1 ? '' : 's'})`;
-        legendEl.innerHTML = `
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-forest-700"></span>Round Played</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-forest-100 border border-forest-300"></span>Practice Only</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-200"></span>None</span>
-        `;
+        subtitleEl.textContent = `Rounds & practice touches (${rangeLabel})`;
+        countEl.textContent = `${golfActiveDaysWin} golf d (${golfRoundsWin} rd${golfRoundsWin === 1 ? '' : 's'})`;
       } else {
-        subtitleEl.textContent = 'Daily drink heatmap modeled on Buddy Drink Data';
-        const dryPct = drinkLogged8Wk > 0 ? Math.round((drinkDry8Wk / drinkLogged8Wk) * 100) : 0;
-        countEl.textContent = drinkLogged8Wk > 0 ? `${drinkTotal8Wk} drinks • ${dryPct}% dry` : 'No drink logs in 8 wks';
-        legendEl.innerHTML = `
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-forest-600"></span>0 (Dry)</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-200 border border-amber-300"></span>1–2</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-600"></span>3+</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-200"></span>Unlogged</span>
-        `;
+        subtitleEl.textContent = `Daily drink heatmap (${rangeLabel})`;
+        const dryPct = drinkLoggedWin > 0 ? Math.round((drinkDryWin / drinkLoggedWin) * 100) : 0;
+        countEl.textContent = drinkLoggedWin > 0 ? `${drinkTotalWin} drinks • ${dryPct}% dry` : 'No drink logs';
       }
 
       const headers = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
@@ -4018,63 +4367,11 @@ function doPost(e) {
           ${headers.map(h => `<div class="text-[10px] font-bold text-slate-400 text-center">${h}</div>`).join('')}
           ${weeks.map(wk => `
             <div class="text-[10px] font-semibold text-slate-400 tabular-nums text-right pr-1">${wk.label}</div>
-            ${wk.days.map(day => {
-              let tileClasses = day.isFuture
-                ? 'bg-slate-50 border border-dashed border-slate-200 text-slate-300'
-                : 'bg-slate-100 hover:bg-slate-200 text-slate-400';
-              let tileText = '';
-              let info = '';
-
-              if (layer === 'workouts') {
-                const hasLog = day.wLogged.length > 0;
-                if (hasLog) {
-                  tileClasses = 'bg-forest-600 text-white hover:bg-forest-700';
-                  tileText = 'D' + day.wLogged[0].dayId;
-                  info = `${formatDisplayDate(day.iso)} — ${day.wLogged.map(x => x.dayCode || 'Day ' + x.dayId).join(', ')}`;
-                } else {
-                  info = `${formatDisplayDate(day.iso)} — Rest / Active Recovery`;
-                }
-              } else if (layer === 'golf') {
-                const g = day.lEntry?.golf || {};
-                const activeActs = GOLF_ACTIVITIES.filter(a => g[a.key]);
-                if (activeActs.length > 0) {
-                  if (g.roundPlayed) {
-                    tileClasses = 'bg-forest-700 text-white hover:bg-forest-800';
-                    tileText = activeActs.length > 1 ? 'R+' : 'R';
-                  } else {
-                    tileClasses = 'bg-forest-100 border border-forest-300 text-forest-900 hover:bg-forest-200';
-                    tileText = activeActs.length === 1 ? activeActs[0].short.slice(0, 1) : String(activeActs.length);
-                  }
-                  info = `${formatDisplayDate(day.iso)} — ${activeActs.map(a => a.label).join(', ')}`;
-                } else {
-                  info = `${formatDisplayDate(day.iso)} — No golf logged`;
-                }
-              } else {
-                const hasDrinks = day.lEntry && day.lEntry.drinks !== null && day.lEntry.drinks !== undefined && day.lEntry.drinks !== '';
-                if (hasDrinks) {
-                  const dr = Number(day.lEntry.drinks) || 0;
-                  tileText = String(dr);
-                  if (dr === 0) {
-                    tileClasses = 'bg-forest-600 text-white hover:bg-forest-700';
-                    info = `${formatDisplayDate(day.iso)} — 0 drinks (Dry day)`;
-                  } else if (dr <= 2) {
-                    tileClasses = 'bg-amber-200 border border-amber-300 text-amber-950 hover:bg-amber-300';
-                    info = `${formatDisplayDate(day.iso)} — ${dr} drink${dr === 1 ? '' : 's'}${day.lEntry.notes ? ' (' + day.lEntry.notes + ')' : ''}`;
-                  } else {
-                    tileClasses = 'bg-amber-600 text-white hover:bg-amber-700';
-                    info = `${formatDisplayDate(day.iso)} — ${dr} drinks${day.lEntry.notes ? ' (' + day.lEntry.notes + ')' : ''}`;
-                  }
-                } else {
-                  info = `${formatDisplayDate(day.iso)} — Drinks not logged`;
-                }
-              }
-
-              return `
-                <button type="button" data-cal-info="${escapeHtml(info)}" class="h-8 rounded-lg text-[10px] font-extrabold flex items-center justify-center transition-all active:scale-95 ${tileClasses} ${day.isToday ? 'ring-2 ring-slate-900 ring-offset-1' : ''}">
-                  ${tileText}
-                </button>
-              `;
-            }).join('')}
+            ${wk.days.map(day => `
+              <button type="button" data-cal-info="${escapeHtml(day.cell.info)}" class="h-8 rounded-lg text-[10px] font-extrabold flex items-center justify-center transition-all active:scale-95 ${day.cell.tileClasses} ${day.isToday ? 'ring-2 ring-slate-900 ring-offset-1' : ''}">
+                ${day.cell.tileText}
+              </button>
+            `).join('')}
           `).join('')}
         </div>
       `;
@@ -4142,8 +4439,11 @@ function doPost(e) {
       const selectedOpt = allOptions.find(l => l.id === state.selectedChartLiftId);
       const canvas = document.getElementById('strengthChartCanvas');
       const emptyEl = document.getElementById('strengthChartEmpty');
+      const headerPill = document.getElementById('strengthHeaderPill');
+      const rangeMeta = PROGRESS_RANGE_LABELS[state.progressRange] || PROGRESS_RANGE_LABELS['30d'];
+      document.getElementById('strengthChartRangeSub').textContent = `${selectedOpt ? selectedOpt.name : 'Lift'} • ${rangeMeta.full}`;
 
-      const chrono = [...state.workouts].sort((a, b) => a.date.localeCompare(b.date) || (a.createdAt || 0) - (b.createdAt || 0));
+      const chrono = filterByProgressRange(state.workouts).sort((a, b) => a.date.localeCompare(b.date) || (a.createdAt || 0) - (b.createdAt || 0));
       const points = [];
 
       chrono.forEach(w => {
@@ -4164,10 +4464,15 @@ function doPost(e) {
       }
 
       if (points.length === 0) {
+        headerPill.textContent = 'No logs';
         emptyEl.classList.remove('hidden');
         return;
       }
       emptyEl.classList.add('hidden');
+      const latestPt = points[points.length - 1];
+      headerPill.textContent = `${latestPt.maxW} lbs`;
+
+      if (!state.progressExpanded.strengthChart) return;
 
       state.strengthChart = new Chart(canvas.getContext('2d'), {
         type: 'line',
@@ -4220,7 +4525,11 @@ function doPost(e) {
     function renderBodyweightChart() {
       const canvas = document.getElementById('bodyweightChartCanvas');
       const emptyEl = document.getElementById('bodyweightChartEmpty');
-      const sorted = [...state.weighins].sort((a, b) => a.date.localeCompare(b.date));
+      const headerPill = document.getElementById('bodyweightHeaderPill');
+      const rangeMeta = PROGRESS_RANGE_LABELS[state.progressRange] || PROGRESS_RANGE_LABELS['30d'];
+      document.getElementById('bodyweightChartRangeSub').textContent = `Weight trajectory • ${rangeMeta.full}`;
+
+      const sorted = filterByProgressRange(state.weighins).sort((a, b) => a.date.localeCompare(b.date));
 
       if (state.bodyweightChart) {
         state.bodyweightChart.destroy();
@@ -4228,12 +4537,19 @@ function doPost(e) {
       }
 
       if (sorted.length === 0) {
+        headerPill.textContent = 'No logs';
         emptyEl.classList.remove('hidden');
         return;
       }
       emptyEl.classList.add('hidden');
 
       const vals = sorted.map(b => Number(b.weight));
+      const latestVal = vals[vals.length - 1];
+      const delta = vals.length > 1 ? Number((latestVal - vals[0]).toFixed(1)) : null;
+      headerPill.textContent = delta !== null ? `${latestVal.toFixed(1)} (${delta > 0 ? '+' : ''}${delta})` : `${latestVal.toFixed(1)} lbs`;
+
+      if (!state.progressExpanded.bodyweightChart) return;
+
       state.bodyweightChart = new Chart(canvas.getContext('2d'), {
         type: 'line',
         data: {
@@ -4268,35 +4584,28 @@ function doPost(e) {
     }
 
     function getFilteredDailyLogs() {
-      const todayISO = getTodayISO();
-      const range = state.lifeAnalyticsRange;
-      if (range === 'all') return [...state.dailyLogs];
-
-      let cutoffISO = '1970-01-01';
-      if (range === '30d') cutoffISO = shiftISO(todayISO, -29);
-      else if (range === '90d') cutoffISO = shiftISO(todayISO, -89);
-      else if (range === 'ytd') cutoffISO = `${todayISO.slice(0, 4)}-01-01`;
-
-      return state.dailyLogs.filter(item => item.date >= cutoffISO && item.date <= todayISO);
+      return filterByProgressRange(state.dailyLogs);
     }
 
-    // Build chronological Monday-start week buckets for weekly golf & drink trend charts
+    // Build chronological Monday-start week buckets aligned to the global 30D / 60D / 90D / All selector
     function getWeeklyWindowBuckets() {
       const today = new Date();
       const thisMonday = getStartOfWeekMonday(today);
-      let numWeeks = 8;
+      let numWeeks = 5;
 
-      if (state.lifeAnalyticsRange === '90d') {
-        numWeeks = 12;
-      } else if (state.lifeAnalyticsRange === 'ytd') {
-        const jan1 = new Date(today.getFullYear(), 0, 1);
-        const diffWks = Math.ceil((thisMonday - getStartOfWeekMonday(jan1)) / (7 * 86400000)) + 1;
-        numWeeks = Math.min(16, Math.max(8, diffWks));
-      } else if (state.lifeAnalyticsRange === 'all' && state.dailyLogs.length > 0) {
+      if (state.progressRange === '30d') {
+        numWeeks = 5;
+      } else if (state.progressRange === '60d') {
+        numWeeks = 9;
+      } else if (state.progressRange === '90d') {
+        numWeeks = 13;
+      } else if (state.progressRange === 'all' && state.dailyLogs.length > 0) {
         const earliestISO = state.dailyLogs.reduce((min, cur) => (cur.date < min ? cur.date : min), state.dailyLogs[0].date);
         const [ey, em, ed] = earliestISO.split('-').map(Number);
         const diffWks = Math.ceil((thisMonday - getStartOfWeekMonday(new Date(ey, em - 1, ed))) / (7 * 86400000)) + 1;
-        numWeeks = Math.min(16, Math.max(8, diffWks));
+        numWeeks = Math.min(20, Math.max(8, diffWks));
+      } else {
+        numWeeks = 12;
       }
 
       const weeks = [];
@@ -4353,6 +4662,7 @@ function doPost(e) {
         return;
       }
       emptyEl.classList.add('hidden');
+      if (!state.progressExpanded.golf) return;
 
       state.golfWeeklyChart = new Chart(canvas.getContext('2d'), {
         type: 'bar',
@@ -4427,32 +4737,28 @@ function doPost(e) {
       // Section filter visibility & active pill states
       document.querySelectorAll('.progress-filter-btn').forEach(btn => {
         const active = btn.dataset.progressFilter === state.progressSectionFilter;
-        btn.className = `progress-filter-btn h-9 rounded-xl text-xs font-bold transition-all ${
-          active ? 'bg-forest-700 text-white shadow-xs' : 'text-slate-500 hover:bg-slate-100'
+        btn.className = `progress-filter-btn h-8 rounded-lg text-xs font-bold transition-all ${
+          active ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
         }`;
       });
       document.getElementById('progressFitnessGroup').classList.toggle('hidden', state.progressSectionFilter === 'lifestyle');
       document.getElementById('progressLifestyleGroup').classList.toggle('hidden', state.progressSectionFilter === 'fitness');
 
-      // Timeframe range pills
-      const rangeLabels = {
-        '30d': 'Last 30 days',
-        '90d': 'Last 90 days',
-        'ytd': `Year to date (${getTodayISO().slice(0, 4)})`,
-        'all': 'All logged days',
-      };
-      document.getElementById('lifeAnalyticsSubtitle').textContent = rangeLabels[state.lifeAnalyticsRange] || 'Last 30 days';
+      // Global timeframe range pills (30D / 60D / 90D / All)
+      const rangeMeta = PROGRESS_RANGE_LABELS[state.progressRange] || PROGRESS_RANGE_LABELS['30d'];
+      document.getElementById('progressRangeSubtitle').textContent = rangeMeta.full;
+      document.getElementById('golfGroupRangeSub').textContent = rangeMeta.full;
 
-      document.querySelectorAll('.life-range-btn').forEach(btn => {
-        const active = btn.dataset.lifeRange === state.lifeAnalyticsRange;
-        btn.className = `life-range-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all ${
-          active ? 'bg-forest-700 text-white' : 'text-slate-500 hover:bg-slate-100'
+      document.querySelectorAll('.progress-range-btn').forEach(btn => {
+        const active = btn.dataset.progressRange === state.progressRange;
+        btn.className = `progress-range-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all ${
+          active ? 'bg-forest-700 text-white shadow-xs' : 'text-slate-500 hover:text-slate-800'
         }`;
       });
 
       document.querySelectorAll('.drink-view-btn').forEach(btn => {
         const active = btn.dataset.drinkView === state.drinkChartView;
-        btn.className = `drink-view-btn h-7 px-2.5 rounded-lg text-[11px] font-bold transition-all ${
+        btn.className = `drink-view-btn h-6 px-2 rounded-md text-[10px] font-bold transition-all ${
           active ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
         }`;
       });
@@ -4497,7 +4803,8 @@ function doPost(e) {
       const dryDays = drinkLogs.filter(item => Number(item.drinks) === 0).length;
       const dryPct = loggedDays > 0 ? Math.round((dryDays / loggedDays) * 100) : null;
 
-      document.getElementById('statDrinkLoggedDaysMeta').textContent = `${loggedDays} day${loggedDays === 1 ? '' : 's'} logged`;
+      document.getElementById('statDrinkLoggedDaysMeta').textContent = `${loggedDays} day${loggedDays === 1 ? '' : 's'} logged • ${rangeMeta.full}`;
+      document.getElementById('drinksHeaderPill').textContent = loggedDays > 0 ? `${totalDrinks} • ${avgPerDay.toFixed(1)}/d` : '0 total';
       document.getElementById('statDrinksTotal').textContent = String(totalDrinks);
       document.getElementById('statDrinksAvg').textContent = loggedDays > 0 ? avgPerDay.toFixed(1) : '0.0';
       document.getElementById('statDrinksDryPct').textContent = dryPct !== null ? `${dryPct}%` : '—';
@@ -4574,6 +4881,7 @@ function doPost(e) {
           return;
         }
         emptyEl.classList.add('hidden');
+        if (!state.progressExpanded.drinks) return;
 
         state.drinksWeekdayChart = new Chart(canvas.getContext('2d'), {
           type: 'bar',
@@ -4684,6 +4992,7 @@ function doPost(e) {
         return;
       }
       emptyEl.classList.add('hidden');
+      if (!state.progressExpanded.drinks) return;
 
       const dataPoints = buckets.map(b => (state.drinkChartMode === 'avg' ? b.avg : b.total));
       const barColors = dataPoints.map(v => (maxMetric > 0 && v === maxMetric ? '#D97706' : '#1B523B'));
@@ -4728,6 +5037,13 @@ function doPost(e) {
 
     function renderProgressTab() {
       const m = calculateMetrics();
+      const rangeMeta = PROGRESS_RANGE_LABELS[state.progressRange] || PROGRESS_RANGE_LABELS['30d'];
+      document.getElementById('fitnessKpisRangeSub').textContent = rangeMeta.full;
+      document.getElementById('statWorkoutsWindowLabel').textContent = `Workouts (${rangeMeta.short})`;
+      document.getElementById('fitnessKpisHeaderPill').textContent = m.latestBW
+        ? `${m.totalWorkouts} logged · ${m.latestBW.weight.toFixed(1)} lbs`
+        : `${m.totalWorkouts} logged`;
+
       document.getElementById('statWeekCount').textContent = String(m.workoutsThisWeek);
       document.getElementById('statWeekBar').style.width = `${Math.min(100, (m.workoutsThisWeek / 4) * 100)}%`;
       document.getElementById('statStreak').textContent = String(m.streak);
@@ -4738,7 +5054,7 @@ function doPost(e) {
       const deltaEl = document.getElementById('statWeightDelta');
       if (m.deltaBW !== null) {
         const sign = m.deltaBW > 0 ? '+' : '';
-        deltaEl.textContent = `${sign}${m.deltaBW} lbs total`;
+        deltaEl.textContent = `${sign}${m.deltaBW} lbs (${rangeMeta.short})`;
         deltaEl.className = `text-[11px] font-bold mt-1 ${m.deltaBW < 0 ? 'text-forest-700' : m.deltaBW > 0 ? 'text-amber-600' : 'text-slate-500'}`;
       } else if (m.latestBW) {
         deltaEl.textContent = formatShortDate(m.latestBW.date);
@@ -4755,6 +5071,7 @@ function doPost(e) {
       const hasDemo = state.workouts.some(w => w.isDemo) || state.weighins.some(b => b.isDemo) || state.dailyLogs.some(l => l.isDemo);
       document.getElementById('clearDemoBtn').classList.toggle('hidden', !hasDemo);
 
+      applyProgressAccordionsUI();
       renderLifestyleProgressSection();
       renderBenchmarksCard();
       renderConsistencyGrid();
@@ -4989,7 +5306,11 @@ function doPost(e) {
                   ? '<span class="text-slate-300 font-bold">—</span>'
                   : Number(item.drinks) === 0
                     ? '<span class="px-2 py-0.5 rounded-full bg-forest-50 text-forest-700 text-[10px] font-extrabold tabular-nums">0 (Dry)</span>'
-                    : `<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[10px] font-extrabold tabular-nums">${item.drinks}</span>`;
+                    : Number(item.drinks) <= 3
+                      ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold tabular-nums">${item.drinks}</span>`
+                      : Number(item.drinks) <= 5
+                        ? `<span class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 text-[10px] font-extrabold tabular-nums">${item.drinks}</span>`
+                        : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold tabular-nums">${item.drinks}</span>`;
                 return `
                   <tr class="hover:bg-slate-50/70">
                     <td class="py-2.5 px-3 whitespace-nowrap">
@@ -5256,23 +5577,23 @@ function doPost(e) {
         }
       }
 
-      // Seed 8 weeks (56 days) of realistic Golf & Drinks sample data for trends & heatmap
+      // Seed 16 weeks (112 days) of realistic Golf & Drinks sample data across all 4 drink tiers (0, 1–3, 4–5, 5+)
       const sampleDrinksByDow = [
-        [2, 1, 2, 0, 1, 0, 1, 0], // Sun
+        [2, 0, 3, 1, 2, 0, 1, 0], // Sun
         [0, 0, 0, 0, 0, 0, 0, 0], // Mon
         [0, 1, 0, 0, 0, 0, 0, 0], // Tue
-        [1, 0, 1, 0, 0, 1, 0, 0], // Wed
-        [2, 1, 0, 1, 0, 1, 0, 0], // Thu
-        [3, 3, 2, 3, 2, 2, 1, 2], // Fri
-        [4, 3, 4, 2, 3, 2, 2, 2], // Sat
+        [1, 0, 2, 0, 0, 1, 0, 0], // Wed
+        [2, 1, 0, 2, 0, 1, 0, 0], // Thu
+        [4, 3, 5, 3, 4, 2, 3, 2], // Fri
+        [6, 4, 7, 3, 5, 2, 4, 2], // Sat
       ];
-      for (let dOff = 55; dOff >= 0; dOff--) {
+      for (let dOff = 111; dOff >= 0; dOff--) {
         const dt = new Date(today);
         dt.setDate(today.getDate() - dOff);
         const dateISO = toISO(dt);
         if (state.dailyLogs.some(x => x.date === dateISO && !x.isDemo)) continue;
         const dow = dt.getDay();
-        const wkIdx = Math.min(7, Math.floor((55 - dOff) / 7));
+        const wkIdx = Math.floor((111 - dOff) / 7) % 8;
         await persistDailyLog({
           id: dateISO,
           date: dateISO,
@@ -5289,7 +5610,7 @@ function doPost(e) {
           updatedAt: dt.getTime(),
         });
       }
-      showToast('Sample progression & 8-week trends loaded!');
+      showToast('Sample progression & multi-month heatmap loaded!');
     }
 
     async function clearDemoData() {
@@ -5559,12 +5880,40 @@ function doPost(e) {
         });
       });
 
-      document.querySelectorAll('.life-range-btn').forEach(btn => {
+      // Global 30D / 60D / 90D / All Timeframe Selector (drives entire Progress tab)
+      document.querySelectorAll('.progress-range-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.lifeAnalyticsRange = btn.dataset.lifeRange;
-          renderLifestyleProgressSection();
+          state.progressRange = btn.dataset.progressRange;
+          renderProgressTab();
+        });
+      });
+
+      // Collapsible Progress Groups + Expand All / Collapse All
+      document.querySelectorAll('[data-toggle-progress-group]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.toggleProgressGroup;
+          state.progressExpanded[key] = !state.progressExpanded[key];
+          applyProgressAccordionsUI();
+          if (state.progressExpanded[key]) {
+            if (key === 'golf') renderGolfWeeklyChart();
+            if (key === 'drinks') renderLifestyleProgressSection();
+            if (key === 'strengthChart') renderStrengthChart();
+            if (key === 'bodyweightChart') renderBodyweightChart();
+          }
           lucide.createIcons();
         });
+      });
+
+      document.getElementById('expandAllProgressBtn').addEventListener('click', () => {
+        Object.keys(state.progressExpanded).forEach(k => { state.progressExpanded[k] = true; });
+        renderProgressTab();
+        showToast('All progress groups expanded');
+      });
+
+      document.getElementById('collapseAllProgressBtn').addEventListener('click', () => {
+        Object.keys(state.progressExpanded).forEach(k => { state.progressExpanded[k] = false; });
+        applyProgressAccordionsUI();
+        showToast('All progress groups collapsed');
       });
 
       document.querySelectorAll('.drink-view-btn').forEach(btn => {
@@ -5589,6 +5938,24 @@ function doPost(e) {
           renderConsistencyGrid();
           lucide.createIcons();
         });
+      });
+
+      document.querySelectorAll('.consistency-scope-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.consistencyScope = btn.dataset.consistencyScope;
+          renderConsistencyGrid();
+          lucide.createIcons();
+        });
+      });
+
+      document.getElementById('heatmapPrevYearBtn').addEventListener('click', () => {
+        state.heatmapYear--;
+        renderConsistencyGrid();
+      });
+
+      document.getElementById('heatmapNextYearBtn').addEventListener('click', () => {
+        state.heatmapYear++;
+        renderConsistencyGrid();
       });
 
       document.getElementById('resetBenchmarksBtn').addEventListener('click', async () => {
