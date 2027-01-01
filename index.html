@@ -1085,8 +1085,8 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
+  <!-- ==================== MAIN APPLICATION SCRIPT ==================== -->
+  <script>
     // =========================================================================
     // 1. DECEMBER 2026 OXFIT & UNEEKOR ASSESSMENT PROGRAM CONFIGURATION
     // =========================================================================
@@ -1613,13 +1613,6 @@ function doPost(e) {
       setupGuideOpen: true,
       soundEnabled: true,
 
-      // Firebase Persistence State
-      db: null,
-      auth: null,
-      user: null,
-      appId: typeof __app_id !== 'undefined' ? __app_id : 'tour45-golf-tracker',
-      isCloudMode: false,
-
       // Google Sheets Sync State
       sheetsWebAppUrl: '',
       lastSyncedAt: null,
@@ -1923,142 +1916,21 @@ function doPost(e) {
     }
 
     // =========================================================================
-    // 5. FIREBASE PERSISTENCE (WITH CLEAN STANDALONE LOCALSTORAGE FALLBACK)
+    // 5. STANDALONE LOCALSTORAGE PERSISTENCE (PAIRED WITH GOOGLE SHEETS SYNC)
     // =========================================================================
-    async function initPersistence() {
-      try {
-        const rawConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
-        if (!rawConfig) {
-          state.isCloudMode = false;
-          onDataUpdated();
-          return;
-        }
-        const firebaseConfig = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
-        if (!firebaseConfig || !firebaseConfig.apiKey) {
-          state.isCloudMode = false;
-          onDataUpdated();
-          return;
-        }
-
-        const app = initializeApp(firebaseConfig);
-        state.auth = getAuth(app);
-        state.db = getFirestore(app);
-
-        const customToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
-        if (customToken) {
-          const cred = await signInWithCustomToken(state.auth, customToken);
-          state.user = cred.user;
-        } else {
-          const cred = await signInAnonymously(state.auth);
-          state.user = cred.user;
-        }
-
-        if (!state.user) throw new Error('Firebase auth failed');
-        state.isCloudMode = true;
-
-        const uid = state.user.uid;
-        const workoutsRef = collection(state.db, 'artifacts', state.appId, 'users', uid, 'workouts');
-        const weighinsRef = collection(state.db, 'artifacts', state.appId, 'users', uid, 'weighins');
-        const dailyLogsRef = collection(state.db, 'artifacts', state.appId, 'users', uid, 'dailyLogs');
-        const settingsRef = doc(state.db, 'artifacts', state.appId, 'users', uid, 'settings', 'sheets');
-
-        onSnapshot(
-          workoutsRef,
-          (snap) => {
-            const list = [];
-            snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-            if (list.length > 0 || state.workouts.length === 0) {
-              list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
-              state.workouts = list;
-              saveLocalCache();
-            }
-            onDataUpdated();
-          },
-          (err) => console.error('Workouts listener error:', err)
-        );
-
-        onSnapshot(
-          weighinsRef,
-          (snap) => {
-            const list = [];
-            snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-            if (list.length > 0 || state.weighins.length === 0) {
-              list.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-              state.weighins = list;
-              saveLocalCache();
-            }
-            onDataUpdated();
-          },
-          (err) => console.error('Weigh-ins listener error:', err)
-        );
-
-        onSnapshot(
-          dailyLogsRef,
-          (snap) => {
-            const list = [];
-            snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-            if (list.length > 0 || state.dailyLogs.length === 0) {
-              list.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-              state.dailyLogs = list;
-              saveLocalCache();
-            }
-            onDataUpdated();
-          },
-          (err) => console.error('Daily logs listener error:', err)
-        );
-
-        onSnapshot(
-          settingsRef,
-          (docSnap) => {
-            if (docSnap.exists()) {
-              const data = docSnap.data();
-              if (data.sheetsWebAppUrl) state.sheetsWebAppUrl = data.sheetsWebAppUrl;
-              if (data.lastSyncedAt) state.lastSyncedAt = data.lastSyncedAt;
-              if (data.benchmarks) state.benchmarks = { ...getDefaultBenchmarks(), ...data.benchmarks };
-              document.getElementById('appsScriptUrlInput').value = state.sheetsWebAppUrl;
-              saveLocalCache();
-              updateSheetsStatusUI();
-              if (state.activeTab === 'progress') renderBenchmarksCard();
-            }
-          },
-          (err) => console.error('Settings listener error:', err)
-        );
-      } catch (err) {
-        console.error('Persistence fallback to localStorage:', err);
-        state.isCloudMode = false;
-        onDataUpdated();
-      }
+    function initPersistence() {
+      onDataUpdated();
     }
 
     async function persistSettings(url, lastSyncedAt = state.lastSyncedAt) {
       state.sheetsWebAppUrl = (url || '').trim();
       state.lastSyncedAt = lastSyncedAt;
       saveLocalCache();
-      if (state.isCloudMode && state.db && state.user) {
-        const uid = state.user.uid;
-        const settingsRef = doc(state.db, 'artifacts', state.appId, 'users', uid, 'settings', 'sheets');
-        await setDoc(settingsRef, {
-          sheetsWebAppUrl: state.sheetsWebAppUrl,
-          lastSyncedAt: state.lastSyncedAt || null,
-          benchmarks: state.benchmarks,
-          updatedAt: Date.now(),
-        });
-      }
       updateSheetsStatusUI();
     }
 
     async function persistBenchmarks() {
       saveLocalCache();
-      if (state.isCloudMode && state.db && state.user) {
-        const uid = state.user.uid;
-        const settingsRef = doc(state.db, 'artifacts', state.appId, 'users', uid, 'settings', 'sheets');
-        await setDoc(settingsRef, {
-          sheetsWebAppUrl: state.sheetsWebAppUrl,
-          lastSyncedAt: state.lastSyncedAt || null,
-          benchmarks: state.benchmarks,
-          updatedAt: Date.now(),
-        });
-      }
     }
 
     async function persistWorkout(workout) {
@@ -2070,26 +1942,14 @@ function doPost(e) {
       else state.workouts.unshift(record);
       state.workouts.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
       saveLocalCache();
-
-      if (state.isCloudMode && state.db && state.user) {
-        const uid = state.user.uid;
-        const docRef = doc(state.db, 'artifacts', state.appId, 'users', uid, 'workouts', docId);
-        await setDoc(docRef, record);
-      } else {
-        onDataUpdated();
-      }
+      onDataUpdated();
       return record;
     }
 
     async function removeWorkout(docId) {
       state.workouts = state.workouts.filter(w => w.id !== docId);
       saveLocalCache();
-      if (state.isCloudMode && state.db && state.user) {
-        const uid = state.user.uid;
-        await deleteDoc(doc(state.db, 'artifacts', state.appId, 'users', uid, 'workouts', docId));
-      } else {
-        onDataUpdated();
-      }
+      onDataUpdated();
     }
 
     async function persistWeighIn(entry) {
@@ -2110,25 +1970,14 @@ function doPost(e) {
       else state.weighins.push(record);
       state.weighins.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
       saveLocalCache();
-
-      if (state.isCloudMode && state.db && state.user) {
-        const uid = state.user.uid;
-        await setDoc(doc(state.db, 'artifacts', state.appId, 'users', uid, 'weighins', docId), record);
-      } else {
-        onDataUpdated();
-      }
+      onDataUpdated();
       return record;
     }
 
     async function removeWeighIn(docId) {
       state.weighins = state.weighins.filter(w => w.id !== docId);
       saveLocalCache();
-      if (state.isCloudMode && state.db && state.user) {
-        const uid = state.user.uid;
-        await deleteDoc(doc(state.db, 'artifacts', state.appId, 'users', uid, 'weighins', docId));
-      } else {
-        onDataUpdated();
-      }
+      onDataUpdated();
     }
 
     async function persistDailyLog(entry) {
@@ -2159,25 +2008,14 @@ function doPost(e) {
       else state.dailyLogs.unshift(record);
       state.dailyLogs.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
       saveLocalCache();
-
-      if (state.isCloudMode && state.db && state.user) {
-        const uid = state.user.uid;
-        await setDoc(doc(state.db, 'artifacts', state.appId, 'users', uid, 'dailyLogs', docId), record);
-      } else {
-        onDataUpdated();
-      }
+      onDataUpdated();
       return record;
     }
 
     async function removeDailyLog(docId) {
       state.dailyLogs = state.dailyLogs.filter(item => item.id !== docId);
       saveLocalCache();
-      if (state.isCloudMode && state.db && state.user) {
-        const uid = state.user.uid;
-        await deleteDoc(doc(state.db, 'artifacts', state.appId, 'users', uid, 'dailyLogs', docId));
-      } else {
-        onDataUpdated();
-      }
+      onDataUpdated();
     }
 
     // =========================================================================
