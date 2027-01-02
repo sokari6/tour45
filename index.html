@@ -454,6 +454,44 @@
         </div>
       </div>
 
+      <!-- Card 3: Optional Weigh-In & Steps (Collapsed by default; skipped on sync if weight is blank) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <button id="lifeWeighInToggleBtn" type="button" class="w-full px-4 py-3 min-h-[58px] flex items-center justify-between gap-2 text-left hover:bg-slate-50/70 transition-colors">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+              <i data-lucide="scale" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <h2 class="text-sm font-extrabold text-slate-900">Weigh-In & Steps</h2>
+              <p class="text-xs text-slate-500 truncate">Optional — leave blank on non-weigh-in days</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="lifeWeighInStatusBadge" class="text-[11px] font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500">Optional</span>
+            <i id="lifeWeighInChevron" data-lucide="chevron-down" class="w-4 h-4 text-slate-400 accordion-chevron"></i>
+          </div>
+        </button>
+
+        <div id="lifeWeighInContent" class="hidden px-4 pb-4 pt-3 border-t border-slate-100 space-y-2.5 accordion-body">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="lifeBwWeightInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Weight (lbs)</label>
+              <input id="lifeBwWeightInput" type="number" step="0.1" min="80" max="450" inputmode="decimal" placeholder="e.g. 196.4" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold tabular-nums text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-forest-600" />
+            </div>
+            <div>
+              <label for="lifeBwStepsInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Daily Steps</label>
+              <input id="lifeBwStepsInput" type="number" step="100" min="0" max="100000" inputmode="numeric" placeholder="e.g. 9500" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold tabular-nums text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-forest-600" />
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="lifeBwNotesInput" type="text" placeholder="Weigh-in note (e.g. morning / stroller walk)" class="flex-1 h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-forest-600" />
+            <button id="lifeClearBwBtn" type="button" class="h-10 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-500 text-xs font-bold shrink-0 transition-colors" title="Clear weigh-in fields">
+              Clear
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- Primary Save Day CTA -->
       <button id="saveLifeEntryBtn" type="button" class="w-full min-h-[52px] py-3.5 px-4 rounded-2xl bg-forest-700 hover:bg-forest-800 active:scale-[0.99] text-white font-extrabold text-base shadow-md shadow-forest-900/15 flex items-center justify-center gap-2 transition-all">
         <i data-lucide="check-circle-2" class="w-5 h-5"></i>
@@ -776,79 +814,7 @@
           </div>
         </div>
 
-        <!-- COLLAPSIBLE GROUP 5: OXFIT & UNEEKOR BENCHMARKS CARD -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
-          <button type="button" data-toggle-progress-group="benchmarks" class="w-full px-4 py-3 min-h-[58px] flex items-center justify-between gap-2 text-left hover:bg-slate-50/70 transition-colors">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-8 h-8 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center shrink-0">
-                <i data-lucide="crosshair" class="w-4 h-4"></i>
-              </div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <h2 class="text-sm font-extrabold text-slate-900 truncate">OXFIT & Uneekor Benchmarks</h2>
-                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-forest-50 text-forest-800 border border-forest-100 shrink-0">Dec 2026</span>
-                </div>
-                <p class="text-[11px] text-slate-500 truncate">Editable assessment re-test metrics</p>
-              </div>
-            </div>
-            <i data-progress-chevron="benchmarks" data-lucide="chevron-down" class="w-4 h-4 text-slate-400 accordion-chevron rotate-180 shrink-0"></i>
-          </button>
-
-          <div id="progBody-benchmarks" class="px-4 pb-4 pt-3 border-t border-slate-100 space-y-3 accordion-body">
-            <div class="flex items-center justify-between gap-2">
-              <p class="text-xs text-slate-500">Tap any current field to update your re-test numbers</p>
-              <button id="resetBenchmarksBtn" type="button" class="h-8 px-2.5 rounded-lg text-[11px] font-bold text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors shrink-0" title="Reset to Dec 2026 baselines">
-                Reset
-              </button>
-            </div>
-            <div id="benchmarksGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-          </div>
-        </div>
-
-        <!-- COLLAPSIBLE GROUP 6: Daily Weigh-In & Steps Log -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
-          <button type="button" data-toggle-progress-group="weighInForm" class="w-full px-4 py-3 min-h-[58px] flex items-center justify-between gap-2 text-left hover:bg-slate-50/70 transition-colors">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
-                <i data-lucide="scale" class="w-4 h-4"></i>
-              </div>
-              <div class="min-w-0">
-                <h2 class="text-sm font-extrabold text-slate-900">Daily Weigh-In & Steps Log</h2>
-                <p class="text-[11px] text-slate-500 truncate">Target 8,000–10,000 steps & ~1 lb/wk fat loss</p>
-              </div>
-            </div>
-            <i data-progress-chevron="weighInForm" data-lucide="chevron-down" class="w-4 h-4 text-slate-400 accordion-chevron rotate-180 shrink-0"></i>
-          </button>
-
-          <div id="progBody-weighInForm" class="px-4 pb-4 pt-3 border-t border-slate-100 accordion-body">
-            <form id="quickWeighInStepsForm" class="grid grid-cols-2 sm:grid-cols-12 gap-2.5 items-end">
-              <div class="col-span-1 sm:col-span-3">
-                <label for="bwDateInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Date</label>
-                <input id="bwDateInput" type="date" required class="w-full h-11 px-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:border-forest-600" />
-              </div>
-              <div class="col-span-1 sm:col-span-3">
-                <label for="bwWeightInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Weight (lbs)</label>
-                <input id="bwWeightInput" type="number" step="0.1" min="80" max="450" inputmode="decimal" required placeholder="196.4" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold tabular-nums text-slate-800 focus:outline-none focus:border-forest-600" />
-              </div>
-              <div class="col-span-1 sm:col-span-3">
-                <label for="bwStepsInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Daily Steps</label>
-                <input id="bwStepsInput" type="number" step="100" min="0" max="100000" inputmode="numeric" placeholder="9500" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-bold tabular-nums text-slate-800 focus:outline-none focus:border-forest-600" />
-              </div>
-              <div class="col-span-1 sm:col-span-3">
-                <label for="bwNotesInput" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Notes</label>
-                <input id="bwNotesInput" type="text" placeholder="Morning / stroller walk" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-forest-600" />
-              </div>
-              <div class="col-span-2 sm:col-span-12">
-                <button type="submit" class="w-full h-11 rounded-xl bg-forest-700 hover:bg-forest-800 active:scale-[0.99] text-white text-sm font-bold flex items-center justify-center gap-2 transition-all">
-                  <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                  <span>Log & Sync Weigh-In</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-
-        <!-- COLLAPSIBLE GROUP 7: Strength Progression Chart -->
+        <!-- COLLAPSIBLE GROUP 5: Strength Progression Chart -->
         <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
           <button type="button" data-toggle-progress-group="strengthChart" class="w-full px-4 py-3 min-h-[58px] flex items-center justify-between gap-2 text-left hover:bg-slate-50/70 transition-colors">
             <div class="flex items-center gap-2.5 min-w-0">
@@ -907,7 +873,7 @@
               <div id="bodyweightChartEmpty" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center px-4 bg-slate-50/80 rounded-xl border border-dashed border-slate-200">
                 <i data-lucide="scale" class="w-7 h-7 text-slate-300 mb-2"></i>
                 <p class="text-sm font-bold text-slate-600">No weigh-ins in this window</p>
-                <p class="text-xs text-slate-400 mt-0.5">Use the Daily Weigh-In log above or widen the timeframe.</p>
+                <p class="text-xs text-slate-400 mt-0.5">Log a weigh-in in the Life tab or widen the timeframe.</p>
               </div>
             </div>
           </div>
@@ -934,6 +900,35 @@
 
     <!-- ==================== TAB 3: HISTORY ==================== -->
     <section id="tab-history" class="hidden space-y-4">
+
+      <!-- COLLAPSIBLE OXFIT & UNEEKOR BENCHMARKS REFERENCE CARD (DEC 2026) -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+        <button id="historyBenchmarksToggleBtn" type="button" class="w-full px-4 py-3 min-h-[58px] flex items-center justify-between gap-2 text-left hover:bg-slate-50/70 transition-colors">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center shrink-0">
+              <i data-lucide="crosshair" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h2 class="text-sm font-extrabold text-slate-900 truncate">OXFIT & Uneekor Benchmarks</h2>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-forest-50 text-forest-800 border border-forest-100 shrink-0">Dec 2026</span>
+              </div>
+              <p class="text-[11px] text-slate-500 truncate">Tap to view or update your assessment re-test numbers</p>
+            </div>
+          </div>
+          <i id="historyBenchmarksChevron" data-lucide="chevron-down" class="w-4 h-4 text-slate-400 accordion-chevron shrink-0"></i>
+        </button>
+
+        <div id="historyBenchmarksBody" class="hidden px-4 pb-4 pt-3 border-t border-slate-100 space-y-3 accordion-body">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs text-slate-500">Tap any current field to update your re-test numbers</p>
+            <button id="resetBenchmarksBtn" type="button" class="h-8 px-2.5 rounded-lg text-[11px] font-bold text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors shrink-0" title="Reset to Dec 2026 baselines">
+              Reset
+            </button>
+          </div>
+          <div id="benchmarksGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
 
       <!-- Workout History Filter Bar -->
       <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 flex items-center justify-between gap-2 overflow-x-auto">
@@ -1712,6 +1707,8 @@ function doPost(e) {
       // Lifestyle (Golf & Drinks) UI State
       lifeSelectedDate: '',
       lifeDraft: null,
+      lifeWeighInExpanded: false,
+      historyBenchmarksExpanded: false,
       progressSectionFilter: 'all', // 'all' | 'fitness' | 'lifestyle'
       progressRange: '30d', // '30d' | '60d' | '90d' | 'all' (global across Progress tab)
       drinkChartView: 'weekday', // 'weekday' | 'weekly'
@@ -1724,8 +1721,6 @@ function doPost(e) {
         drinks: true,
         heatmap: true,
         fitnessKpis: true,
-        benchmarks: true,
-        weighInForm: true,
         strengthChart: true,
         bodyweightChart: true,
       },
@@ -1802,6 +1797,23 @@ function doPost(e) {
       return getTodayISO();
     }
 
+    function shiftISO(isoDate, deltaDays) {
+      const base = normalizeDateISO(isoDate);
+      const [y, m, d] = base.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() + Number(deltaDays || 0));
+      const yy = dt.getFullYear();
+      const mm = String(dt.getMonth() + 1).padStart(2, '0');
+      const dd = String(dt.getDate()).padStart(2, '0');
+      return `${yy}-${mm}-${dd}`;
+    }
+
+    function getWeekdayIndex(isoDate) {
+      const base = normalizeDateISO(isoDate);
+      const [y, m, d] = base.split('-').map(Number);
+      return new Date(y, m - 1, d).getDay(); // 0=Sun..6=Sat
+    }
+
     function formatClock(totalSeconds) {
       const s = Math.max(0, Math.floor(totalSeconds));
       const mins = Math.floor(s / 60);
@@ -1821,17 +1833,6 @@ function doPost(e) {
       const [y, m, d] = isoDate.split('-').map(Number);
       const dt = new Date(y, m - 1, d);
       return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    }
-
-    function shiftISO(isoDate, deltaDays) {
-      const [y, m, d] = (isoDate || getTodayISO()).split('-').map(Number);
-      const dt = new Date(y, m - 1, d + deltaDays);
-      return toISO(dt);
-    }
-
-    function getWeekdayIndex(isoDate) {
-      const [y, m, d] = (isoDate || getTodayISO()).split('-').map(Number);
-      return new Date(y, m - 1, d).getDay(); // 0 = Sun ... 6 = Sat
     }
 
     function escapeHtml(str) {
@@ -1880,23 +1881,19 @@ function doPost(e) {
         const savedW = localStorage.getItem(LOCAL_KEYS.workouts);
         if (savedW) {
           const parsedW = JSON.parse(savedW);
-          if (Array.isArray(parsedW) && parsedW.length > 0) {
-            state.workouts = parsedW;
-          }
+          if (Array.isArray(parsedW)) state.workouts = parsedW;
         }
+
         const savedB = localStorage.getItem(LOCAL_KEYS.weighins);
         if (savedB) {
           const parsedB = JSON.parse(savedB);
-          if (Array.isArray(parsedB) && parsedB.length > 0) {
-            state.weighins = parsedB;
-          }
+          if (Array.isArray(parsedB)) state.weighins = parsedB;
         }
+
         const savedL = localStorage.getItem(LOCAL_KEYS.dailyLogs);
         if (savedL) {
           const parsedL = JSON.parse(savedL);
-          if (Array.isArray(parsedL) && parsedL.length > 0) {
-            state.dailyLogs = parsedL;
-          }
+          if (Array.isArray(parsedL)) state.dailyLogs = parsedL;
         }
 
         const savedBm = localStorage.getItem(LOCAL_KEYS.benchmarks);
@@ -2043,7 +2040,7 @@ function doPost(e) {
     }
 
     // =========================================================================
-    // 5. STANDALONE LOCALSTORAGE PERSISTENCE (PAIRED WITH GOOGLE SHEETS SYNC)
+    // 5. LOCALSTORAGE PERSISTENCE (OFFLINE-FIRST STANDALONE PWA)
     // =========================================================================
     function initPersistence() {
       onDataUpdated();
@@ -2080,10 +2077,11 @@ function doPost(e) {
     }
 
     async function persistWeighIn(entry) {
-      const docId = entry.id || `${entry.date}_${String(entry.weight).replace('.', '_')}`;
+      const normalizedDate = normalizeDateISO(entry.date);
+      const docId = entry.id || `${normalizedDate}_${String(entry.weight).replace('.', '_')}`;
       const record = {
         id: docId,
-        date: normalizeDateISO(entry.date),
+        date: normalizedDate,
         weight: Number(entry.weight),
         steps: entry.steps !== '' && entry.steps !== null && entry.steps !== undefined ? Number(entry.steps) : '',
         notes: String(entry.notes || '').trim(),
@@ -2104,18 +2102,16 @@ function doPost(e) {
     async function removeWeighIn(docId) {
       state.weighins = state.weighins.filter(w => w.id !== docId);
       saveLocalCache();
+      if (state.lifeSelectedDate) {
+        state.lifeDraft = buildLifeDraftForDate(state.lifeSelectedDate);
+      }
       onDataUpdated();
     }
 
     async function persistDailyLog(entry) {
-      const dateISO = normalizeDateISO(entry.date);
-      const docId = entry.id || dateISO;
-      const drinksVal = entry.drinks === '' || entry.drinks === null || entry.drinks === undefined
-        ? null
-        : Math.max(0, Math.floor(Number(entry.drinks) || 0));
-
+      const dateISO = normalizeDateISO(entry.date || entry.id);
       const record = {
-        id: docId,
+        id: dateISO,
         date: dateISO,
         golf: {
           fullRange: Boolean(entry.golf?.fullRange),
@@ -2123,14 +2119,14 @@ function doPost(e) {
           putting: Boolean(entry.golf?.putting),
           shortGame: Boolean(entry.golf?.shortGame),
         },
-        drinks: drinksVal,
+        drinks: entry.drinks === null || entry.drinks === undefined || entry.drinks === '' ? null : Number(entry.drinks),
         notes: String(entry.notes || '').trim(),
         syncedToSheet: Boolean(entry.syncedToSheet),
         isDemo: Boolean(entry.isDemo),
         updatedAt: entry.updatedAt || Date.now(),
       };
 
-      const idx = state.dailyLogs.findIndex(item => item.id === docId || item.date === dateISO);
+      const idx = state.dailyLogs.findIndex(l => l.date === dateISO || l.id === dateISO);
       if (idx >= 0) state.dailyLogs[idx] = record;
       else state.dailyLogs.unshift(record);
       state.dailyLogs.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
@@ -2140,8 +2136,11 @@ function doPost(e) {
     }
 
     async function removeDailyLog(docId) {
-      state.dailyLogs = state.dailyLogs.filter(item => item.id !== docId);
+      state.dailyLogs = state.dailyLogs.filter(l => l.id !== docId && l.date !== docId);
       saveLocalCache();
+      if (state.lifeSelectedDate === docId) {
+        state.lifeDraft = buildLifeDraftForDate(state.lifeSelectedDate);
+      }
       onDataUpdated();
     }
 
@@ -2225,7 +2224,7 @@ function doPost(e) {
       }`;
     }
 
-    // Flatten a Tour45 workout into exact Workout_Log sheet rows (preserving side tags L1/R1 in Notes for asymmetric lifts)
+    // Flatten a Tour45 workout into exact Workout_Log sheet rows
     function workoutToSheetRows(w) {
       const rows = [];
       const durMin = w.durationSeconds ? Number((w.durationSeconds / 60).toFixed(1)) : '';
@@ -2233,7 +2232,6 @@ function doPost(e) {
       const dayCode = w.dayCode || `Day ${w.dayId}`;
       const dayName = w.dayName || getDayConfig(w.dayId).name;
 
-      // Strict Strength rows
       (w.strengthExercises || []).forEach(ex => {
         (ex.sets || []).forEach((s, idx) => {
           if (!s.completed && !Number(s.weight) && !Number(s.reps)) return;
@@ -2258,7 +2256,6 @@ function doPost(e) {
         });
       });
 
-      // Power Primer summary row
       if (w.powerPrimer && ((w.powerPrimer.setsCompleted || []).some(Boolean) || w.powerPrimer.note)) {
         const doneCount = (w.powerPrimer.setsCompleted || []).filter(Boolean).length;
         rows.push({
@@ -2279,7 +2276,6 @@ function doPost(e) {
         });
       }
 
-      // Metabolic Circuit summary row
       if (w.circuit && (w.circuit.completed || w.circuit.score || w.circuit.notes)) {
         const parts = [w.circuit.score, w.circuit.notes, w.sessionNotes].filter(Boolean).join(' | ');
         rows.push({
@@ -2300,7 +2296,6 @@ function doPost(e) {
         });
       }
 
-      // Fallback row if only mobility was checked
       if (rows.length === 0) {
         rows.push({
           Session_ID: w.sessionId,
@@ -2342,13 +2337,11 @@ function doPost(e) {
         const dateISO = normalizeDateISO(first.Date);
         const durMin = Number(first.Duration_Min) || 0;
 
-        // Mobility parse (e.g. "6/6" or "5/5")
         const mobParts = String(first.Mobility_Done || '0/6').split('/');
         const mobTotal = Math.max(1, Number(mobParts[1]) || UNIVERSAL_MOBILITY.length);
         const mobCount = Math.min(mobTotal, Math.max(0, Number(mobParts[0]) || 0));
         const mobilityCompleted = Array.from({ length: mobCount }, (_, i) => i);
 
-        // Rebuild strict exercises mapped to program IDs + legacy IDs
         const strengthMap = new Map();
         dayCfg.strength.forEach(ex => {
           strengthMap.set(ex.name.toLowerCase(), {
@@ -2360,14 +2353,14 @@ function doPost(e) {
           });
         });
 
-        let powerPrimer = {
+        const powerPrimer = {
           name: dayCfg.powerPrimer.name,
           target: dayCfg.powerPrimer.target,
           setsCompleted: Array(dayCfg.powerPrimer.sets).fill(false),
           note: '',
         };
 
-        let circuit = {
+        const circuit = {
           format: dayCfg.circuit.format,
           score: '',
           notes: '',
@@ -2456,7 +2449,6 @@ function doPost(e) {
       return workouts;
     }
 
-    // Flatten a Tour45 daily check-in into a Lifestyle_Log sheet row
     function dailyLogToSheetRow(l) {
       return {
         Date: l.date,
@@ -2465,46 +2457,36 @@ function doPost(e) {
         Round_Played: l.golf?.roundPlayed ? 1 : 0,
         Putting: l.golf?.putting ? 1 : 0,
         Short_Game: l.golf?.shortGame ? 1 : 0,
-        Drinks: l.drinks === null || l.drinks === undefined ? '' : Number(l.drinks),
+        Drinks: l.drinks === null || l.drinks === undefined || l.drinks === '' ? '' : Number(l.drinks),
         Notes: l.notes || '',
       };
     }
 
-    function parseSheetBool(val) {
-      if (val === true || val === 1) return true;
-      const s = String(val ?? '').trim().toLowerCase();
-      return s === '1' || s === 'true' || s === 'yes' || s === 'x' || s === 'y';
-    }
-
-    // Reconstruct Tour45 dailyLogs from pulled Lifestyle_Log rows
     function sheetRowsToDailyLogs(lifestyleRows) {
+      const toBool = v => v === true || v === 1 || v === '1' || String(v).toLowerCase() === 'true';
       return (lifestyleRows || [])
-        .filter(r => r.Date)
+        .filter(r => r && r.Date)
         .map(r => {
-          const dateISO = normalizeDateISO(r.Date);
-          const rawDrinks = r.Drinks;
-          const drinks = rawDrinks === '' || rawDrinks === null || rawDrinks === undefined
-            ? null
-            : Math.max(0, Math.floor(Number(rawDrinks) || 0));
+          const dt = normalizeDateISO(r.Date);
+          const hasDrinks = r.Drinks !== '' && r.Drinks !== null && r.Drinks !== undefined;
           return {
-            id: dateISO,
-            date: dateISO,
+            id: dt,
+            date: dt,
             golf: {
-              fullRange: parseSheetBool(r.Full_Range),
-              roundPlayed: parseSheetBool(r.Round_Played),
-              putting: parseSheetBool(r.Putting),
-              shortGame: parseSheetBool(r.Short_Game),
+              fullRange: toBool(r.Full_Range),
+              roundPlayed: toBool(r.Round_Played),
+              putting: toBool(r.Putting),
+              shortGame: toBool(r.Short_Game),
             },
-            drinks,
-            notes: String(r.Notes || '').trim(),
+            drinks: hasDrinks ? Number(r.Drinks) : null,
+            notes: String(r.Notes || ''),
             syncedToSheet: true,
             isDemo: false,
-            updatedAt: new Date(dateISO + 'T12:00:00').getTime(),
           };
         });
     }
 
-    // Push specific or all pending workouts, weigh-ins & daily lifestyle check-ins via text/plain POST (avoids CORS preflight)
+    // Push pending workouts, weigh-ins, and daily lifestyle logs via text/plain POST
     async function pushToGoogleSheets(workoutsToPush, weighinsToPush, lifestyleToPush = [], silent = false) {
       if (!state.sheetsWebAppUrl) return { ok: false, reason: 'no_url' };
       const realWorkouts = (workoutsToPush || []).filter(w => !w.isDemo);
@@ -2513,7 +2495,7 @@ function doPost(e) {
 
       if (realWorkouts.length === 0 && realWeighins.length === 0 && realLifestyle.length === 0) {
         if (!silent) showToast('Everything is already synced to Google Sheets!');
-        return { ok: true, addedWorkouts: 0, addedBodyweight: 0, syncedLifestyle: 0 };
+        return { ok: true, addedWorkouts: 0, addedBodyweight: 0, syncedLifestyle: 0, lifestyleSynced: true };
       }
 
       const payload = {
@@ -2541,15 +2523,15 @@ function doPost(e) {
         const json = await res.json();
         if (!json.ok) throw new Error(json.error || 'Apps Script returned error');
 
+        const lifestyleSupported = json.syncedLifestyle !== undefined;
+
         for (const w of realWorkouts) {
           await persistWorkout({ ...w, syncedToSheet: true });
         }
         for (const b of realWeighins) {
           await persistWeighIn({ ...b, syncedToSheet: true });
         }
-        // Only mark daily logs synced if the deployed Apps Script supports Lifestyle_Log
-        const scriptSupportsLifestyle = typeof json.syncedLifestyle === 'number';
-        if (scriptSupportsLifestyle) {
+        if (lifestyleSupported) {
           for (const l of realLifestyle) {
             await persistDailyLog({ ...l, syncedToSheet: true });
           }
@@ -2557,36 +2539,36 @@ function doPost(e) {
         await persistSettings(state.sheetsWebAppUrl, Date.now());
 
         if (!silent) {
-          if (realLifestyle.length > 0 && !scriptSupportsLifestyle) {
-            showToast('Update Code.gs in Google Sheets to sync Golf & Drinks.', 'warn');
+          if (realLifestyle.length > 0 && !lifestyleSupported) {
+            showToast('Redeploy updated Code.gs to sync Life tab.', 'warn');
             showSyncDiagnostic(
               'Workouts & weigh-ins synced, but your deployed Apps Script does not have Lifestyle_Log yet. Copy the updated Code.gs below and redeploy a New version.',
               'error'
             );
           } else {
             const lfCount = json.syncedLifestyle || 0;
-            showToast(`Synced to Google Sheets! (+${json.addedWorkouts} workout, +${json.addedBodyweight} BW, ${lfCount} life)`);
+            showToast(`Synced! (+${json.addedWorkouts} sets, +${json.addedBodyweight} weigh-ins, ${lfCount} life days)`);
             showSyncDiagnostic(
-              `Push succeeded: ${json.addedWorkouts} workout rows, ${json.addedBodyweight} weigh-ins, and ${lfCount} golf/drink check-in${lfCount === 1 ? '' : 's'} synced.`,
+              `Push succeeded: ${json.addedWorkouts} workout rows, ${json.addedBodyweight} weigh-ins, and ${lfCount} lifestyle days synced to your Sheet.`,
               'success'
             );
           }
         }
-        return { ...json, lifestyleSynced: scriptSupportsLifestyle };
+        return { ...json, lifestyleSynced: lifestyleSupported };
       } catch (err) {
         console.error('Google Sheets push error:', err);
         if (!silent) {
           showToast('Saved locally — Sheet sync failed (check URL/deployment).', 'warn');
           showSyncDiagnostic(`Sync failed: ${err.message}. Confirm your Web App is deployed with "Who has access: Anyone".`, 'error');
         }
-        return { ok: false, error: err.message };
+        return { ok: false, error: err.message, lifestyleSynced: false };
       } finally {
         state.isSyncing = false;
         updateSheetsStatusUI();
       }
     }
 
-    // Pull full history from Google Sheets via GET and merge
+    // Pull full history (workouts, weigh-ins & lifestyle logs) from Google Sheets via GET
     async function pullFromGoogleSheets(testOnly = false) {
       if (!state.sheetsWebAppUrl) {
         showToast('Paste your Apps Script Web App URL first.', 'warn');
@@ -2613,7 +2595,8 @@ function doPost(e) {
             syncedToSheet: true,
             isDemo: false,
           }));
-        const pulledLifestyle = sheetRowsToDailyLogs(json.lifestyleRows || []);
+        const hasLifestyleSheet = Array.isArray(json.lifestyleRows);
+        const pulledLife = hasLifestyleSheet ? sheetRowsToDailyLogs(json.lifestyleRows) : [];
 
         if (!testOnly) {
           for (const w of pulledWorkouts) {
@@ -2622,18 +2605,22 @@ function doPost(e) {
           for (const bw of pulledBw) {
             await persistWeighIn(bw);
           }
-          for (const lf of pulledLifestyle) {
+          for (const lf of pulledLife) {
             await persistDailyLog(lf);
+          }
+          if (state.lifeSelectedDate) {
+            state.lifeDraft = buildLifeDraftForDate(state.lifeSelectedDate);
           }
         }
 
         await persistSettings(state.sheetsWebAppUrl, Date.now());
+        const lifeSuffix = hasLifestyleSheet ? ` & ${pulledLife.length} life days` : ' (redeploy Code.gs for Lifestyle_Log)';
         const summary = testOnly
-          ? `Connection verified! Found ${pulledWorkouts.length} sessions, ${pulledBw.length} weigh-ins & ${pulledLifestyle.length} daily check-ins.`
-          : `Pulled ${pulledWorkouts.length} sessions, ${pulledBw.length} weigh-ins & ${pulledLifestyle.length} daily check-ins!`;
+          ? `Connection verified! Found ${pulledWorkouts.length} workouts, ${pulledBw.length} weigh-ins${lifeSuffix}.`
+          : `Pulled ${pulledWorkouts.length} workouts, ${pulledBw.length} weigh-ins${lifeSuffix}!`;
 
-        showToast(summary);
-        showSyncDiagnostic(summary, 'success');
+        showToast(summary, hasLifestyleSheet ? 'success' : 'warn');
+        showSyncDiagnostic(summary, hasLifestyleSheet ? 'success' : 'info');
         return true;
       } catch (err) {
         console.error('Google Sheets pull error:', err);
@@ -2759,7 +2746,6 @@ function doPost(e) {
         const parsed = JSON.parse(raw);
         if (!parsed || !parsed.dayId || !Array.isArray(parsed.strength)) return false;
         const dayCfg = getDayConfig(parsed.dayId);
-        // Validate exercise IDs match updated program
         if (parsed.strength.length !== dayCfg.strength.length) return false;
         const idsMatch = parsed.strength.every((s, idx) => s.id === dayCfg.strength[idx].id && s.sets.length === dayCfg.strength[idx].defaultSets);
         if (!idsMatch) return false;
@@ -3053,11 +3039,8 @@ function doPost(e) {
         const exCfg = dayCfg.strength[exIdx];
         const ref = getLastLiftReference(exCfg);
         const suggestedWeight = ref && ref.maxWeight > 0 ? ref.maxWeight + exCfg.weightStep : null;
-
-        // Default each exercise card to expanded unless user collapsed it
         const isCardOpen = state.exerciseExpandedMap[exCfg.id] !== false;
 
-        // Calculate compact completion counter pill (handles asymmetric L/R sets)
         let completionPillText = '';
         let allDone = false;
         if (exCfg.asymmetricSets) {
@@ -3110,7 +3093,6 @@ function doPost(e) {
 
         return `
           <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-            <!-- Clickable Accordion Header for A1 / A2 / A3 -->
             <button type="button" data-toggle-ex-card="${exCfg.id}" class="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-left hover:bg-slate-50/70 transition-colors">
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2 flex-wrap">
@@ -3134,12 +3116,10 @@ function doPost(e) {
               </div>
             </button>
 
-            <!-- Collapsible Exercise Body -->
             <div class="${isCardOpen ? '' : 'hidden'} px-3.5 pb-3.5 pt-2 border-t border-slate-100 space-y-3 accordion-body">
               <div class="flex items-start justify-between gap-2">
                 <div class="space-y-1.5 min-w-0 flex-1">
                   ${exCfg.cue ? `<p class="text-xs font-medium text-forest-800 bg-forest-50/80 border border-forest-100 rounded-lg px-2.5 py-1">${exCfg.cue}</p>` : ''}
-                  <!-- Last Time Reference + Actionable Level Up Button -->
                   <div class="flex flex-wrap items-center gap-2">
                     ${
                       ref
@@ -3166,10 +3146,8 @@ function doPost(e) {
                 </button>
               </div>
 
-              <!-- Set Rows -->
               ${setsMarkup}
 
-              <!-- Optional Exercise Note -->
               <div class="${exDraft.showNotes || exDraft.notes ? '' : 'hidden'}">
                 <input type="text" data-ex-notes="${exIdx}" value="${escapeHtml(exDraft.notes)}" placeholder="Note for ${exCfg.name}..." class="w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-forest-600" />
               </div>
@@ -3184,7 +3162,6 @@ function doPost(e) {
     function bindStrengthCardEvents() {
       const container = document.getElementById('strengthExercisesContainer');
 
-      // Individual A1 / A2 / A3 card accordion toggle
       container.querySelectorAll('[data-toggle-ex-card]').forEach(btn => {
         btn.addEventListener('click', () => {
           const exId = btn.dataset.toggleExCard;
@@ -3757,29 +3734,31 @@ function doPost(e) {
     }
 
     // =========================================================================
-    // 10B. TAB 1B: LIFE (DAILY GOLF CHECKBOXES & DRINKS ENTRY)
+    // 10B. TAB 1B: LIFE (DAILY GOLF CHECKBOXES, DRINKS & OPTIONAL WEIGH-IN)
     // =========================================================================
     function buildLifeDraftForDate(dateISO) {
       const normalized = normalizeDateISO(dateISO || getTodayISO());
       const existing = state.dailyLogs.find(item => item.date === normalized);
-      if (existing) {
-        return {
-          date: normalized,
-          golf: {
-            fullRange: Boolean(existing.golf?.fullRange),
-            roundPlayed: Boolean(existing.golf?.roundPlayed),
-            putting: Boolean(existing.golf?.putting),
-            shortGame: Boolean(existing.golf?.shortGame),
-          },
-          drinks: existing.drinks === null || existing.drinks === undefined ? null : Number(existing.drinks),
-          notes: existing.notes || '',
-        };
-      }
+      const existingBw = state.weighins.find(item => item.date === normalized && !item.isDemo)
+        || state.weighins.find(item => item.date === normalized);
+
       return {
         date: normalized,
-        golf: { fullRange: false, roundPlayed: false, putting: false, shortGame: false },
-        drinks: null,
-        notes: '',
+        hasExistingLife: Boolean(existing),
+        golf: {
+          fullRange: Boolean(existing?.golf?.fullRange),
+          roundPlayed: Boolean(existing?.golf?.roundPlayed),
+          putting: Boolean(existing?.golf?.putting),
+          shortGame: Boolean(existing?.golf?.shortGame),
+        },
+        drinks: existing && existing.drinks !== null && existing.drinks !== undefined ? Number(existing.drinks) : null,
+        notes: existing ? (existing.notes || '') : '',
+        weighIn: {
+          existingId: existingBw ? existingBw.id : null,
+          weight: existingBw ? String(existingBw.weight) : '',
+          steps: existingBw && existingBw.steps !== '' && existingBw.steps !== null && existingBw.steps !== undefined ? String(existingBw.steps) : '',
+          notes: existingBw ? (existingBw.notes || '') : '',
+        },
       };
     }
 
@@ -3935,6 +3914,24 @@ function doPost(e) {
         });
       });
 
+      // 3. Optional Weigh-In & Steps Accordion Card
+      const bw = state.lifeDraft.weighIn || { weight: '', steps: '', notes: '' };
+      document.getElementById('lifeBwWeightInput').value = bw.weight;
+      document.getElementById('lifeBwStepsInput').value = bw.steps;
+      document.getElementById('lifeBwNotesInput').value = bw.notes;
+      document.getElementById('lifeWeighInContent').classList.toggle('hidden', !state.lifeWeighInExpanded);
+      document.getElementById('lifeWeighInChevron').classList.toggle('rotate-180', state.lifeWeighInExpanded);
+
+      const bwBadge = document.getElementById('lifeWeighInStatusBadge');
+      const parsedWt = bw.weight !== '' ? Number(bw.weight) : NaN;
+      if (!isNaN(parsedWt) && parsedWt > 0) {
+        bwBadge.textContent = `${parsedWt.toFixed(1)} lbs`;
+        bwBadge.className = 'text-[11px] font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-forest-100 text-forest-800';
+      } else {
+        bwBadge.textContent = 'Optional';
+        bwBadge.className = 'text-[11px] font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500';
+      }
+
       renderLifeRecentStrip();
       lucide.createIcons();
     }
@@ -3942,29 +3939,82 @@ function doPost(e) {
     async function handleSaveLifeEntry() {
       if (!state.lifeDraft) return;
       const d = state.lifeDraft;
+      const bw = d.weighIn || { weight: '', steps: '', notes: '' };
+
       const hasGolf = GOLF_ACTIVITIES.some(a => d.golf[a.key]);
       const hasDrinks = d.drinks !== null && d.drinks !== undefined;
-      const saved = await persistDailyLog({
-        id: d.date,
-        date: d.date,
-        golf: d.golf,
-        drinks: d.drinks,
-        notes: d.notes,
-        syncedToSheet: false,
-        isDemo: false,
-      });
+      const hasLifeNotes = Boolean((d.notes || '').trim());
+      const shouldSaveLife = hasGolf || hasDrinks || hasLifeNotes || d.hasExistingLife;
 
-      const golfCount = GOLF_ACTIVITIES.filter(a => d.golf[a.key]).length;
+      const rawWeight = String(bw.weight ?? '').trim();
+      const rawSteps = String(bw.steps ?? '').trim();
+      const hasWeight = rawWeight !== '';
+
+      // Guard: if steps entered without a weight, let the user know instead of pushing an empty weight row
+      if (!hasWeight && rawSteps !== '') {
+        showToast('Enter a bodyweight (lbs) to log a weigh-in, or clear steps.', 'warn');
+        return;
+      }
+
+      let wtNum = null;
+      if (hasWeight) {
+        wtNum = Number(rawWeight);
+        if (!wtNum || wtNum < 80 || wtNum > 450) {
+          showToast('Enter a valid bodyweight between 80 and 450 lbs.', 'warn');
+          return;
+        }
+      }
+
+      if (!shouldSaveLife && !hasWeight) {
+        showToast('Check off golf, tap a drink count, or enter a weight first.', 'warn');
+        return;
+      }
+
+      const lifeToPush = [];
+      const bwToPush = [];
       const summaryParts = [];
-      if (golfCount > 0) summaryParts.push(`${golfCount} golf`);
-      if (hasDrinks) summaryParts.push(d.drinks === 0 ? '0 drinks (dry)' : `${d.drinks} drink${d.drinks === 1 ? '' : 's'}`);
-      const detailStr = summaryParts.join(' • ') || 'Note saved';
+
+      if (shouldSaveLife) {
+        const savedLife = await persistDailyLog({
+          id: d.date,
+          date: d.date,
+          golf: d.golf,
+          drinks: d.drinks,
+          notes: d.notes,
+          syncedToSheet: false,
+          isDemo: false,
+        });
+        lifeToPush.push(savedLife);
+        d.hasExistingLife = true;
+
+        const golfCount = GOLF_ACTIVITIES.filter(a => d.golf[a.key]).length;
+        if (golfCount > 0) summaryParts.push(`${golfCount} golf`);
+        if (hasDrinks) summaryParts.push(d.drinks === 0 ? '0 drinks (dry)' : `${d.drinks} drink${d.drinks === 1 ? '' : 's'}`);
+      }
+
+      // Strictly skip Bodyweight_Log when weight is left blank so zero meaningless rows are created/synced
+      if (hasWeight && wtNum !== null) {
+        const savedBw = await persistWeighIn({
+          id: bw.existingId || undefined,
+          date: d.date,
+          weight: wtNum,
+          steps: rawSteps === '' ? '' : Number(rawSteps),
+          notes: (bw.notes || '').trim(),
+          syncedToSheet: false,
+          isDemo: false,
+        });
+        bw.existingId = savedBw.id;
+        bwToPush.push(savedBw);
+        summaryParts.push(`${wtNum.toFixed(1)} lbs`);
+      }
+
+      const detailStr = summaryParts.join(' • ') || 'Saved';
 
       if (state.sheetsWebAppUrl) {
-        const res = await pushToGoogleSheets([], [], [saved], true);
-        if (res && res.ok && res.lifestyleSynced) {
+        const res = await pushToGoogleSheets([], bwToPush, lifeToPush, true);
+        if (res && res.ok && (lifeToPush.length === 0 || res.lifestyleSynced)) {
           showToast(`Saved & synced ${formatShortDate(d.date)}: ${detailStr}`);
-        } else if (res && res.ok && !res.lifestyleSynced) {
+        } else if (res && res.ok && lifeToPush.length > 0 && !res.lifestyleSynced) {
           showToast('Saved locally — redeploy Code.gs in Sheets tab to sync Life.', 'warn');
         } else {
           showToast(`Saved ${formatShortDate(d.date)} locally (sync pending)`, 'warn');
@@ -5064,16 +5114,11 @@ function doPost(e) {
         deltaEl.className = 'text-[11px] font-semibold text-slate-400 mt-1';
       }
 
-      if (!document.getElementById('bwDateInput').value) {
-        document.getElementById('bwDateInput').value = getTodayISO();
-      }
-
       const hasDemo = state.workouts.some(w => w.isDemo) || state.weighins.some(b => b.isDemo) || state.dailyLogs.some(l => l.isDemo);
       document.getElementById('clearDemoBtn').classList.toggle('hidden', !hasDemo);
 
       applyProgressAccordionsUI();
       renderLifestyleProgressSection();
-      renderBenchmarksCard();
       renderConsistencyGrid();
       renderStrengthChart();
       renderBodyweightChart();
@@ -5081,9 +5126,13 @@ function doPost(e) {
     }
 
     // =========================================================================
-    // 12. TAB 3 RENDERING: HISTORY & BODYWEIGHT TABLE
+    // 12. TAB 3 RENDERING: HISTORY, BENCHMARKS & BODYWEIGHT TABLE
     // =========================================================================
     function renderHistoryTab() {
+      document.getElementById('historyBenchmarksBody').classList.toggle('hidden', !state.historyBenchmarksExpanded);
+      document.getElementById('historyBenchmarksChevron').classList.toggle('rotate-180', state.historyBenchmarksExpanded);
+      renderBenchmarksCard();
+
       document.querySelectorAll('.history-filter-btn').forEach(btn => {
         const active = btn.dataset.filter === state.historyFilter;
         btn.className = `history-filter-btn h-9 px-3 rounded-xl text-xs font-bold transition-colors whitespace-nowrap ${
@@ -5865,7 +5914,45 @@ function doPost(e) {
       document.getElementById('lifeNotesInput').addEventListener('input', e => {
         if (state.lifeDraft) state.lifeDraft.notes = e.target.value;
       });
+      document.getElementById('lifeWeighInToggleBtn').addEventListener('click', () => {
+        state.lifeWeighInExpanded = !state.lifeWeighInExpanded;
+        document.getElementById('lifeWeighInContent').classList.toggle('hidden', !state.lifeWeighInExpanded);
+        document.getElementById('lifeWeighInChevron').classList.toggle('rotate-180', state.lifeWeighInExpanded);
+      });
+      document.getElementById('lifeBwWeightInput').addEventListener('input', e => {
+        if (!state.lifeDraft) return;
+        state.lifeDraft.weighIn.weight = e.target.value;
+        const bwBadge = document.getElementById('lifeWeighInStatusBadge');
+        const val = e.target.value !== '' ? Number(e.target.value) : NaN;
+        if (!isNaN(val) && val > 0) {
+          bwBadge.textContent = `${val.toFixed(1)} lbs`;
+          bwBadge.className = 'text-[11px] font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-forest-100 text-forest-800';
+        } else {
+          bwBadge.textContent = 'Optional';
+          bwBadge.className = 'text-[11px] font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500';
+        }
+      });
+      document.getElementById('lifeBwStepsInput').addEventListener('input', e => {
+        if (state.lifeDraft) state.lifeDraft.weighIn.steps = e.target.value;
+      });
+      document.getElementById('lifeBwNotesInput').addEventListener('input', e => {
+        if (state.lifeDraft) state.lifeDraft.weighIn.notes = e.target.value;
+      });
+      document.getElementById('lifeClearBwBtn').addEventListener('click', () => {
+        if (!state.lifeDraft) return;
+        state.lifeDraft.weighIn.weight = '';
+        state.lifeDraft.weighIn.steps = '';
+        state.lifeDraft.weighIn.notes = '';
+        renderLifeTab();
+      });
       document.getElementById('saveLifeEntryBtn').addEventListener('click', handleSaveLifeEntry);
+
+      // History Tab: Benchmarks Accordion Toggle
+      document.getElementById('historyBenchmarksToggleBtn').addEventListener('click', () => {
+        state.historyBenchmarksExpanded = !state.historyBenchmarksExpanded;
+        document.getElementById('historyBenchmarksBody').classList.toggle('hidden', !state.historyBenchmarksExpanded);
+        document.getElementById('historyBenchmarksChevron').classList.toggle('rotate-180', state.historyBenchmarksExpanded);
+      });
 
       // Progress Tab Events
       document.querySelectorAll('.progress-filter-btn').forEach(btn => {
@@ -5968,39 +6055,6 @@ function doPost(e) {
       document.getElementById('liftChartSelector').addEventListener('change', e => {
         state.selectedChartLiftId = e.target.value;
         renderStrengthChart();
-      });
-
-      document.getElementById('quickWeighInStepsForm').addEventListener('submit', async e => {
-        e.preventDefault();
-        const dt = document.getElementById('bwDateInput').value || getTodayISO();
-        const wt = Number(document.getElementById('bwWeightInput').value);
-        const stepsRaw = document.getElementById('bwStepsInput').value;
-        const notes = document.getElementById('bwNotesInput').value.trim();
-
-        if (!wt || wt < 80 || wt > 450) {
-          showToast('Enter a valid bodyweight between 80 and 450 lbs.', 'warn');
-          return;
-        }
-
-        const saved = await persistWeighIn({
-          date: dt,
-          weight: wt,
-          steps: stepsRaw === '' ? '' : Number(stepsRaw),
-          notes,
-          syncedToSheet: false,
-          isDemo: false,
-        });
-
-        document.getElementById('bwWeightInput').value = '';
-        document.getElementById('bwStepsInput').value = '';
-        document.getElementById('bwNotesInput').value = '';
-
-        if (state.sheetsWebAppUrl) {
-          const res = await pushToGoogleSheets([], [saved], [], true);
-          showToast(res && res.ok ? `Logged ${wt} lbs & synced to Google Sheets!` : `Logged ${wt} lbs locally (sync pending)`, res && res.ok ? 'success' : 'warn');
-        } else {
-          showToast(`Logged ${wt} lbs locally — ready to sync`);
-        }
       });
 
       document.getElementById('seedDemoBtn').addEventListener('click', seedSixWeekDemoData);
